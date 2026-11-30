@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-01 · GitHub Trending 每日分析</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero mini">
+    <div>
+      <a class="kicker" href="../">← 返回首页（含全部 70 期）</a>
+      <h1>2026-12-01<span class="wd" style="font-size:15px;font-weight:400;color:var(--muted);margin-left:10px">周二</span></h1>
+      <p>GitHub Trending 每日分析 · 单日页 · 共收录 1399 个项目</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>20</b><span>本期项目</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar" style="margin-top:22px">
+    <a class="tbtn" href="../">‹ 返回首页</a>
+    <a class="tbtn" href="2026-11-30.html">2026-11-30 ›</a>
+    <a class="tbtn" href="../#d-2026-12-01">在首页中查看</a>
+  </div>
+
+  <main>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="筛选：仓库名 / 语言 / 关键词…">
+      <button class="tbtn on" data-f="all" type="button">全部</button>
+      <button class="tbtn" data-f="daily" type="button">仅日榜</button>
+      <button class="tbtn" data-f="weekly" type="button">仅周榜</button>
+      <button class="tbtn" data-f="news" type="button">仅 AI 动态</button>
+      <button class="tbtn" data-f="agent" type="button">仅 Agent</button>
+    </div>
+    <section class="panel active" id="d-2026-12-01" data-date="2026-12-01" data-loaded="1">
+        <div class="day-head">
+          <h2>2026-12-01<span class="wd">周二</span></h2>
+          <span class="day-sub">日榜 15 · 周榜 5 · 20 个 Trending 项目</span>
+        </div>
+        <details class="notes"><summary>数据说明</summary><ul><li>github.com/trending 今日直连失败（多次重试均 http=000，HTTPS 不可达；r.jina.ai 代理同样超时），因此榜单改为 api.github.com 口径：先对 2026-11-30 日报榜单的 20 个仓库重新拉取 stargazers_count，与昨日快照相减得到真实的 24 小时 star 增量，按增量降序取前 15（source 标 daily，含义为「昨日日榜续测」）；另用 Search API（created:&gt;2026-11-15、stars&gt;400、按 star 降序）取 5 个新晋高星仓库补位（source 标 weekly，无增量数据故 delta 留空）。</li><li>Search API 的 created:&gt;2026-11-29 当日窗口结果被大量刷星垃圾仓库（&quot;Download Free Windows x64&quot;、Roblox executor 类）占满，无法代表真实趋势，故未采用；本期榜单不含这类仓库。</li><li>提交窗口 since=2026-11-29T22:00:00Z（北京时间 11-30 06:00 起 24 小时）：deepseek-ai/deepseek-harness 0 条（最后一次提交 11-28 20:36 北京时间，已在窗口外）；earendil-works/pi 202 条（per_page=100 共三页取全）；anomalyco/opencode 67 条。</li><li>pi 的 202 条提交几乎全部来自 Mario Zechner，集中在插件运行时 p4「family / member」模型的重构、mutation 测试与性能基准（ERNDL-1245），多为同一主题的多轮迭代，故只挑代表性条目。</li><li>AI 前沿：13 个抓取源全部 OK，共 52 条候选。OpenAI Blog 3 条、Google AI Blog 2 条均按「上次日报后新增」判定，已保留；Anthropic News、Google DeepMind、CrewAI Blog 新增为 0（属「无新增」而非抓取失败）。</li><li>Anthropic 密码分析突破为多源转述（HN 三帖 + 量子位），官方论文与细节尚未公开，另有报道称「Claude 攻破 RSA」的解读随后反转，条目中已如实标注，未当作已证实的结论。</li><li>匿名 GitHub API 限额（60 次/小时）在本次抓取后段耗尽，故未再取各仓库 release 列表与第 16-20 名的今日 star 数；已列数据均为抓取成功时取到的真实值，未做任何估算。</li></ul></details>
+        
+          <section class="block">
+            <div class="block-head">
+              <h3><span class="ico">🧩</span>仓库提交简报</h3>
+              <span class="block-sub">过去 24 小时（since 2026-11-29T22:00Z，时间已换算为北京时间）</span>
+            </div>
+            <div class="repo-grid">
+              <div class="repo-block" style="--c:#5B9BFF">
+                <div class="rb-head"><h4>deepseek-ai/deepseek-harness</h4><span class="rb-meta">master · 过去 24 小时无新提交（最后一次提交 11-28 20:36）</span></div>
+                <ul class="timeline">
+                </ul>
+              </div>
+              <div class="repo-block" style="--c:#A06BFF">
+                <div class="rb-head"><h4>earendil-works/pi</h4><span class="rb-meta">main · 24h 内 202 条提交 · 插件运行时 p4「family/member」重构单日推进</span></div>
+                <ul class="timeline">
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(p4): thingFamilyMemberServer(host, Member, part) 让单个插件服务某个 family member 的名字</div>
+                    <div class="c-meta">p4 插件模型核心 API · Mario Zechner · 12-01 05:06</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">fix(p4): family member 的身份由 name + version + declaration fingerprint 共同决定</div>
+                    <div class="c-meta">成员身份与版本判定修复 · Mario Zechner · 12-01 03:06</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">fix(p4): family 的 config、删除、one thing 与 parts 跟随已安装成员的版本</div>
+                    <div class="c-meta">版本一致性修复 · Mario Zechner · 12-01 02:09</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">bench(p4): 用 family holder 对比普通 twin，并对 100 轮 member 做预热后再测量</div>
+                    <div class="c-meta">性能基准补充 · Mario Zechner · 12-01 02:09</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">test(p4): mutation 检查覆盖 round 2/3/4 的 family 规则（配置写入、指纹、版本比较）</div>
+                    <div class="c-meta">变异测试覆盖扩展 · Mario Zechner · 12-01 03:54</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">docs(p4): performance.md 补上 families 的基准数字与 in-place 语义说明</div>
+                    <div class="c-meta">设计文档同步 · Mario Zechner · 12-01 00:49</div>
+                  </div>
+                </li>
+                </ul>
+              </div>
+              <div class="repo-block" style="--c:#2FD6A6">
+                <div class="rb-head"><h4>anomalyco/opencode</h4><span class="rb-meta">dev · 24h 内 67 条提交 · 以 ai/core 模块重构为主，夹杂 MCP 与 CLI 功能</span></div>
+                <ul class="timeline">
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(core): MCP 工具在连接断开后继续保留，并按需重连（#62756）</div>
+                    <div class="c-meta">MCP 稳定性增强 · Aiden Cline · 12-01 05:55</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(cli-rs): 脚本插件改跑 psychoscript，移除 Luau（#67374）</div>
+                    <div class="c-meta">插件运行时换血 · Simon Klee · 12-01 04:07</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">fix(schema): 默认允许 MCP skills 免确认（#67384）</div>
+                    <div class="c-meta">MCP 权限默认值调整 · opencode-agent[bot] · 12-01 03:38</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(core): 按账户偏好过滤 OpenRouter 模型（#67375）</div>
+                    <div class="c-meta">模型选择体验 · Aiden Cline · 12-01 03:36</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(go): Go 套餐新增 Hy4 flash 与 Step 5（#67254）</div>
+                    <div class="c-meta">模型接入扩充 · Jack · 12-01 00:01</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">docs(console): 修正 OpenClaw MCP 登录说明与 harness 文档细节（#67355）</div>
+                    <div class="c-meta">文档修复 · victor · 11-30 23:33</div>
+                  </div>
+                </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        <section class="block">
+          <div class="block-head">
+            <h3><span class="ico">🚀</span>GitHub Trending 分析</h3>
+            <span class="block-sub">20 个项目</span>
+          </div>
+          <ol class="board">
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="elementalsouls/claude-bughunter python 面向 claude code 的漏洞挖掘技能包：85 个 skill、16 个斜杠命令。 仓库描述称其为「bug hunting 与外部红队」的 claude code skill bundle，含 85 个 skills、16 个 slash commands 与 681 条已披露报告的模式库，覆盖 24 类核心漏洞。">
+              <span class="rnk g1">1</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noreferrer">elementalsouls/Claude-BugHunter</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">面向 Claude Code 的漏洞挖掘技能包：85 个 skill、16 个斜杠命令。</p>
+                <p class="row-hl">仓库描述称其为「bug hunting 与外部红队」的 Claude Code skill bundle，含 85 个 skills、16 个 slash commands 与 681 条已披露报告的模式库，覆盖 24 类核心漏洞。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 30,057</span>
+                <span class="delta">+1,587</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#89E051" data-src="daily" data-text="obra/superpowers shell 一套建立在可组合 skills 之上的编码 agent 软件开发方法论。 仓库自述为「agentic skills framework &amp; software development methodology」，昨日刚以 +825 上榜，今日增量继续走高。">
+              <span class="rnk g2">2</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/obra/superpowers" target="_blank" rel="noreferrer">obra/superpowers</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">一套建立在可组合 skills 之上的编码 agent 软件开发方法论。</p>
+                <p class="row-hl">仓库自述为「agentic skills framework &amp; software development methodology」，昨日刚以 +825 上榜，今日增量继续走高。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#89E051">Shell</span>
+                <span class="stat">★ 330,715</span>
+                <span class="delta">+893</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="xiaoyouchr/ghost-downloader-3 python 跨平台下载器「集大成者」，支持多协议与浏览器扩展接管。 readme 自述「the only downloader you need」，中文名「下载器的集大成者」；属于榜单里少数非 ai 项目，增量却排到第三。">
+              <span class="rnk g3">3</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/XiaoYouChR/Ghost-Downloader-3" target="_blank" rel="noreferrer">XiaoYouChR/Ghost-Downloader-3</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">跨平台下载器「集大成者」，支持多协议与浏览器扩展接管。</p>
+                <p class="row-hl">README 自述「The only downloader you need」，中文名「下载器的集大成者」；属于榜单里少数非 AI 项目，增量却排到第三。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 21,915</span>
+                <span class="delta">+847</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#3178C6" data-src="daily" data-text="firecrawl/firecrawl typescript 给 agent 用的网页抓取与搜索基础设施，一个 api 覆盖 550+ 数据源。 描述写明定位是「knowledge infrastructure to make your agents smarter」，提供 search / scrape 与 550+ 数据提供方接入。">
+              <span class="rnk">4</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noreferrer">firecrawl/firecrawl</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">给 agent 用的网页抓取与搜索基础设施，一个 API 覆盖 550+ 数据源。</p>
+                <p class="row-hl">描述写明定位是「knowledge infrastructure to make your agents smarter」，提供 search / scrape 与 550+ 数据提供方接入。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#3178C6">TypeScript</span>
+                <span class="stat">★ 213,702</span>
+                <span class="delta">+796</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="zhouxiaoka/autoclip python 开源版 opusclip：本地优先的长视频自动切片工具，自带 mcp server。 readme 称其为 opusclip 的开源替代，本地优先、零订阅，可把播客/访谈/课程自动剪成短视频并生成字幕与封面；同时提供 mcp server 供 agent 调用。">
+              <span class="rnk">5</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noreferrer">zhouxiaoka/autoclip</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">开源版 OpusClip：本地优先的长视频自动切片工具，自带 MCP server。</p>
+                <p class="row-hl">README 称其为 OpusClip 的开源替代，本地优先、零订阅，可把播客/访谈/课程自动剪成短视频并生成字幕与封面；同时提供 MCP server 供 agent 调用。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 19,377</span>
+                <span class="delta">+775</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="mvanhorn/last30days-skill python 让 agent 跨 reddit、x、youtube、hn、polymarket 做主题调研并汇总的技能。 描述称其「researches any topic across reddit, x, youtube, hn, polymarket, and the web」，再合成有出处的摘要。">
+              <span class="rnk">6</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noreferrer">mvanhorn/last30days-skill</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">让 agent 跨 Reddit、X、YouTube、HN、Polymarket 做主题调研并汇总的技能。</p>
+                <p class="row-hl">描述称其「researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web」，再合成有出处的摘要。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 78,161</span>
+                <span class="delta">+748</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#E34C26" data-src="daily" data-text="cathrynlavery/diagram-design html 给编码 agent 的编辑级图表设计规范：52 种图表类型，纯 html+svg。 readme 列出支持的客户端包括 claude code、codex、github copilot、cursor、factory droid、qoder 与 pi；强调 self-contained html + svg、无阴影。">
+              <span class="rnk">7</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noreferrer">cathrynlavery/diagram-design</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">给编码 agent 的编辑级图表设计规范：52 种图表类型，纯 HTML+SVG。</p>
+                <p class="row-hl">README 列出支持的客户端包括 Claude Code、Codex、GitHub Copilot、Cursor、Factory Droid、Qoder 与 Pi；强调 self-contained HTML + SVG、无阴影。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#E34C26">HTML</span>
+                <span class="stat">★ 76,152</span>
+                <span class="delta">+722</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="jingyaogong/minimind python 两小时从零训练一个 64m 小模型的教程与代码。 仓库简介「🧠 两小时从 0 训出你的 64m 大模型」，是长期霸榜的从零训练教学项目。">
+              <span class="rnk">8</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/jingyaogong/minimind" target="_blank" rel="noreferrer">jingyaogong/minimind</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">两小时从零训练一个 64M 小模型的教程与代码。</p>
+                <p class="row-hl">仓库简介「🧠 两小时从 0 训出你的 64M 大模型」，是长期霸榜的从零训练教学项目。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 73,636</span>
+                <span class="delta">+690</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="hkuds/cli-anything python 把任意软件变成「agent 原生」cli 的项目，配套 cli-hub。 描述为「making all software agent-native」，并指向 clianything.cc 作为 cli-hub 入口。">
+              <span class="rnk">9</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noreferrer">HKUDS/CLI-Anything</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">把任意软件变成「agent 原生」CLI 的项目，配套 CLI-Hub。</p>
+                <p class="row-hl">描述为「Making ALL Software Agent-Native」，并指向 clianything.cc 作为 CLI-Hub 入口。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 68,768</span>
+                <span class="delta">+649</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#89E051" data-src="daily" data-text="mjmirza/app-store-compliance shell app store / google play 上架避坑手册与提交前自检工具。 描述称含 128 条已记录的拒审模式与修复方法，并提供隐私清单等检查；属于「agent 产品化」链条上的合规工具。">
+              <span class="rnk">10</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/mjmirza/app-store-compliance" target="_blank" rel="noreferrer">mjmirza/app-store-compliance</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">App Store / Google Play 上架避坑手册与提交前自检工具。</p>
+                <p class="row-hl">描述称含 128 条已记录的拒审模式与修复方法，并提供隐私清单等检查；属于「agent 产品化」链条上的合规工具。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#89E051">Shell</span>
+                <span class="stat">★ 9,728</span>
+                <span class="delta">+593</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#3178C6" data-src="daily" data-text="google-labs-code/stitch-skills typescript google stitch mcp server 配套的 agent skills 库。 描述称每个 skill 遵循 agent skills 开放标准，兼容支持该标准的编码 agent。">
+              <span class="rnk">11</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noreferrer">google-labs-code/stitch-skills</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">Google Stitch MCP server 配套的 Agent Skills 库。</p>
+                <p class="row-hl">描述称每个 skill 遵循 Agent Skills 开放标准，兼容支持该标准的编码 agent。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#3178C6">TypeScript</span>
+                <span class="stat">★ 14,824</span>
+                <span class="delta">+578</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#3178C6" data-src="daily" data-text="toeverything/affine typescript 把文档、白板与数据库合一的下一代知识库（notion + miro 替代）。 描述强调 planning / sorting / creating 一体化与本地优先、隐私可控。">
+              <span class="rnk">12</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/toeverything/AFFiNE" target="_blank" rel="noreferrer">toeverything/AFFiNE</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">把文档、白板与数据库合一的下一代知识库（Notion + Miro 替代）。</p>
+                <p class="row-hl">描述强调 planning / sorting / creating 一体化与本地优先、隐私可控。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#3178C6">TypeScript</span>
+                <span class="stat">★ 80,807</span>
+                <span class="delta">+495</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#3178C6" data-src="daily" data-text="n8n-io/nod typescript 拥有「自己的电脑」的开源个人 agent，会在真实网站上替你办事。 描述称它会追发票、准备通话、取消订阅，并在动手前先征询同意，运行在你自己的机器上。">
+              <span class="rnk">13</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/n8n-io/nod" target="_blank" rel="noreferrer">n8n-io/nod</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">拥有「自己的电脑」的开源个人 agent，会在真实网站上替你办事。</p>
+                <p class="row-hl">描述称它会追发票、准备通话、取消订阅，并在动手前先征询同意，运行在你自己的机器上。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#3178C6">TypeScript</span>
+                <span class="stat">★ 5,621</span>
+                <span class="delta">+401</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="tracer-cloud/opensre python 面向 ci/cd 可靠性的开源 agent。 仓库一句话定位「the open-source agent for ci/cd reliability」，把 agent 用在运维/故障排查场景。">
+              <span class="rnk">14</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/Tracer-Cloud/opensre" target="_blank" rel="noreferrer">Tracer-Cloud/opensre</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">面向 CI/CD 可靠性的开源 agent。</p>
+                <p class="row-hl">仓库一句话定位「The open-source agent for CI/CD reliability」，把 agent 用在运维/故障排查场景。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 16,992</span>
+                <span class="delta">+309</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#3178C6" data-src="daily" data-text="googlechrome/modern-web-guidance-src typescript 让编码 agent 跟上最新 web 最佳实践的官方资料源。 描述为「keep your coding agent up to date with the latest web best practices」，由 chrome 团队维护。">
+              <span class="rnk">15</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/GoogleChrome/modern-web-guidance-src" target="_blank" rel="noreferrer">GoogleChrome/modern-web-guidance-src</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">让编码 agent 跟上最新 Web 最佳实践的官方资料源。</p>
+                <p class="row-hl">描述为「Keep your coding agent up to date with the latest web best practices」，由 Chrome 团队维护。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#3178C6">TypeScript</span>
+                <span class="stat">★ 12,015</span>
+                <span class="delta">+263</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#DEA584" data-src="weekly" data-text="marvisak/victory rust 「在 pc 上跑 gta vi」的尝试：xbox series 兼容层。 仓库描述直言是一次让 gta vi 在 pc 上运行的尝试；同周还出现 nvidia 调优分支与进度追踪站，形成一个小生态。">
+              <span class="rnk">16</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/Marvisak/VIctory" target="_blank" rel="noreferrer">Marvisak/VIctory</a>
+                  <span class="badge src-weekly">周榜</span>
+                </div>
+                <p class="row-sub">「在 PC 上跑 GTA VI」的尝试：Xbox Series 兼容层。</p>
+                <p class="row-hl">仓库描述直言是一次让 GTA VI 在 PC 上运行的尝试；同周还出现 NVIDIA 调优分支与进度追踪站，形成一个小生态。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#DEA584">Rust</span>
+                <span class="stat">★ 14,592</span>
+                <span class="delta"></span>
+              </div>
+            </li>
+            <li class="row" style="--c:#DEA584" data-src="weekly" data-text="erkamyaman/rust-anything rust 把应用「一块块」重写成 rust，每一步都与原实现对照验证。 描述强调「checked against the original at every step」，即渐进式重写而非一次性重写。">
+              <span class="rnk">17</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/erkamyaman/rust-anything" target="_blank" rel="noreferrer">erkamyaman/rust-anything</a>
+                  <span class="badge src-weekly">周榜</span>
+                </div>
+                <p class="row-sub">把应用「一块块」重写成 Rust，每一步都与原实现对照验证。</p>
+                <p class="row-hl">描述强调「checked against the original at every step」，即渐进式重写而非一次性重写。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#DEA584">Rust</span>
+                <span class="stat">★ 12,013</span>
+                <span class="delta"></span>
+              </div>
+            </li>
+            <li class="row" style="--c:#8b93a7" data-src="weekly" data-text="alesha-pro/llm.asm assembly 12kb 的 qwen3-0.6b 推理实现 + 22kb 裸机可启动 os。 描述称包含 qwen3-0.6b 推理（12 kb）、bare-metal bootable os（22 kb）以及从零实现的 mini-gpt 训练。">
+              <span class="rnk">18</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noreferrer">alesha-pro/llm.asm</a>
+                  <span class="badge src-weekly">周榜</span>
+                </div>
+                <p class="row-sub">12KB 的 Qwen3-0.6B 推理实现 + 22KB 裸机可启动 OS。</p>
+                <p class="row-hl">描述称包含 Qwen3-0.6B 推理（12 KB）、bare-metal bootable OS（22 KB）以及从零实现的 Mini-GPT 训练。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#8b93a7">Assembly</span>
+                <span class="stat">★ 4,162</span>
+                <span class="delta"></span>
+              </div>
+            </li>
+            <li class="row" style="--c:#3178C6" data-src="weekly" data-text="nexu-io/opengame typescript 「超级游戏 agent」：面向 unity/unreal 的 ai 游戏开发流水线。 描述定位为帮开发者用 ai 做出第一款「10 万美元级」游戏，覆盖 20+ 编码 agent 的接入。">
+              <span class="rnk">19</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/nexu-io/opengame" target="_blank" rel="noreferrer">nexu-io/opengame</a>
+                  <span class="badge src-weekly">周榜</span>
+                </div>
+                <p class="row-sub">「超级游戏 agent」：面向 Unity/Unreal 的 AI 游戏开发流水线。</p>
+                <p class="row-hl">描述定位为帮开发者用 AI 做出第一款「10 万美元级」游戏，覆盖 20+ 编码 agent 的接入。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#3178C6">TypeScript</span>
+                <span class="stat">★ 4,091</span>
+                <span class="delta"></span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="weekly" data-text="sybil-solutions/inference-optimisation-skill python 给 agent 的推理优化技能：用爬山法榨本地 llm 服务速度。 描述称覆盖 decode、speculative decoding、prefix caching 等方向的自动调优，属于「skill 化」的性能工程。">
+              <span class="rnk">20</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/sybil-solutions/inference-optimisation-skill" target="_blank" rel="noreferrer">sybil-solutions/inference-optimisation-skill</a>
+                  <span class="badge src-weekly">周榜</span>
+                </div>
+                <p class="row-sub">给 agent 的推理优化技能：用爬山法榨本地 LLM 服务速度。</p>
+                <p class="row-hl">描述称覆盖 decode、speculative decoding、prefix caching 等方向的自动调优，属于「skill 化」的性能工程。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 3,000</span>
+                <span class="delta"></span>
+              </div>
+            </li>
+          </ol>
+        </section>
+        
+          <section class="block">
+            <div class="block-head"><h3><span class="ico">🔭</span>趋势观察</h3></div>
+            <ul class="obs"><li style="--c:#5B9BFF"><span class="num">1</span><p>榜单仍由「编码 agent 的技能与配套」主导：Claude-BugHunter（+1,587）与 superpowers（+893）占据前二，diagram-design、stitch-skills、last30days-skill、modern-web-guidance 分别从设计、图表、调研、Web 规范四个方向把 skill 做成产品。</p></li><li style="--c:#A06BFF"><span class="num">2</span><p>「agent 要能操作真实世界」是第二条主线：autoclip 与 nod 都主打本地运行 + 直接操作网站/视频，firecrawl 继续以「给 agent 的网页基础设施」稳居高增量，说明数据可达性仍是刚需。</p></li><li style="--c:#2FD6A6"><span class="num">3</span><p>官方博客同日给出两个方向性信号：Google 让 Antigravity 负责人谈 agent 重塑软件工程，GitHub 则公开 Copilot code review 的「多 agent 互相补盲」架构——多 agent 协作已从实验进入产品默认形态。</p></li><li style="--c:#FFB13B"><span class="num">4</span><p>成本与可信度同时被摆上台面：DoorDash 把 LLM 搜索成本砍掉 98%，arXiv 的 MultiVerse 则专测「用户经 harness 下发的不完整指令」——一个压成本，一个测可靠性，都是 agent 落地必须跨过的门槛。</p></li><li style="--c:#FF7AB6"><span class="num">5</span><p>新仓库侧的风向偏「重写与裸机」：VIctory 系（GTA VI on PC）与 rust-anything 一周内各拿一万余星，llm.asm 把 Qwen3-0.6B 推理压进 12KB 并做成 22KB 可启动 OS，性能与底层掌控欲重新成为流量密码。</p></li>
+            </ul>
+          </section>
+        
+          <section class="block">
+            <div class="block-head">
+              <h3><span class="ico">🧠</span>AI 前沿动态</h3>
+              <span class="block-sub">过去 24 小时（arXiv 因索引滞后回看至 11-27 提交）· 官方博客按「上次日报后新增」判定 · 已单列「智能体/Agent」分类 · 源：Hacker News / arXiv / OpenAI Blog / Google AI Blog / Simon Willison / 量子位 / GitHub Blog / Latent Space / GitHub AI/ML Blog / GitHub Releases(agent 生态)</span>
+            </div>
+            <div class="grid">
+            <article class="card news" style="--c:#FF8A4C" data-src="news" data-text="anthropic 称在理论密码分析上取得重大突破，论文细节仍未公开 anthropic 宣布在理论密码分析方向取得重大成果，论文标题已在社区泄漏、正文尚未发布；mit 密码学工作坊为此专门加设「理解 anthropic 成果」讨论环节，量子位则报道「claude 攻破 rsa」的说法随后出现反转。 若属实，这是 ai 直接产出密码学理论成果的首个标志性案例；但目前仍属未证实传闻，值得跟踪而非采信。 hacker news / 量子位（多源）">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://twitter.com/justalexoki/status/2127397764250456277" target="_blank" rel="noreferrer">Anthropic 称在理论密码分析上取得重大突破，论文细节仍未公开</a>
+                  <span class="badge cat">行业动态</span>
+                </div>
+                <p class="summary">Anthropic 宣布在理论密码分析方向取得重大成果，论文标题已在社区泄漏、正文尚未发布；MIT 密码学工作坊为此专门加设「理解 Anthropic 成果」讨论环节，量子位则报道「Claude 攻破 RSA」的说法随后出现反转。</p>
+                <p class="hl">为什么重要：若属实，这是 AI 直接产出密码学理论成果的首个标志性案例；但目前仍属未证实传闻，值得跟踪而非采信。</p>
+                <div class="meta"><span>Hacker News / 量子位（多源）</span><span>11/30 23:41</span><span>HN 三帖 631 / 400 / 689 分</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#22D3EE" data-src="news" data-text="google 官方：antigravity 负责人谈 agent 如何重塑软件工程 google antigravity 负责人 varun mohan 在官方博客谈自主 agent 与 gemini 4 如何改变日常软件工程的工作方式。 这是 google 对「编码 agent 下一形态」的官方定调，antigravity 正是其 agent 战略的载体。 google ai blog">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/" target="_blank" rel="noreferrer">Google 官方：Antigravity 负责人谈 agent 如何重塑软件工程</a>
+                  <span class="badge cat">智能体/Agent</span>
+                </div>
+                <p class="summary">Google Antigravity 负责人 Varun Mohan 在官方博客谈自主 agent 与 Gemini 4 如何改变日常软件工程的工作方式。</p>
+                <p class="hl">为什么重要：这是 Google 对「编码 agent 下一形态」的官方定调，Antigravity 正是其 agent 战略的载体。</p>
+                <div class="meta"><span>Google AI Blog</span><span>12/01 01:00</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#22D3EE" data-src="news" data-text="github 官方：copilot code review 用多个独立 agent 互相补盲 github 详解 copilot code review 的内部机制：并行跑多个独立 ai reviewer，再合并结果以在减少噪音的同时发现更多 bug。 「多 agent 评审 + 结果聚合」从论文走进了日活产品，是可复用的工程范式。 github ai/ml blog">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/" target="_blank" rel="noreferrer">GitHub 官方：Copilot code review 用多个独立 agent 互相补盲</a>
+                  <span class="badge cat">智能体/Agent</span>
+                </div>
+                <p class="summary">GitHub 详解 Copilot code review 的内部机制：并行跑多个独立 AI reviewer，再合并结果以在减少噪音的同时发现更多 bug。</p>
+                <p class="hl">为什么重要：「多 agent 评审 + 结果聚合」从论文走进了日活产品，是可复用的工程范式。</p>
+                <div class="meta"><span>GitHub AI/ML Blog</span><span>12/01 01:30</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#FF8A4C" data-src="news" data-text="openai 官方提出「人必须保持对未来的控制」的共享安全标准起点 openai 发布政策文章，提议一套共享的 ai 安全标准起点，目标是模型能力提升后人类仍保有控制权。 前沿实验室开始抢先把「控制权/安全标准」写成行业框架，会直接影响后续监管与采购口径。 openai blog">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://openai.com/index/people-must-remain-in-control-of-the-future" target="_blank" rel="noreferrer">OpenAI 官方提出「人必须保持对未来的控制」的共享安全标准起点</a>
+                  <span class="badge cat">行业动态</span>
+                </div>
+                <p class="summary">OpenAI 发布政策文章，提议一套共享的 AI 安全标准起点，目标是模型能力提升后人类仍保有控制权。</p>
+                <p class="hl">为什么重要：前沿实验室开始抢先把「控制权/安全标准」写成行业框架，会直接影响后续监管与采购口径。</p>
+                <div class="meta"><span>OpenAI Blog</span><span>11/30 08:00</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#5B9BFF" data-src="news" data-text="范式智能开源首批自研基础模型 phai-a1 / phai-m1 范式智能（前第四范式）开源 phai-a1 与 phai-m1，权重已上线 hugging face 与 modelscope。 国内 to-b 起家的厂商加入开源权重阵营，企业侧可自托管的模型选项又多一组。 量子位">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://www.qbitai.com/2026/11/513820.html" target="_blank" rel="noreferrer">范式智能开源首批自研基础模型 Phai-A1 / Phai-M1</a>
+                  <span class="badge cat">模型/产品</span>
+                </div>
+                <p class="summary">范式智能（前第四范式）开源 Phai-A1 与 Phai-M1，权重已上线 Hugging Face 与 ModelScope。</p>
+                <p class="hl">为什么重要：国内 to-B 起家的厂商加入开源权重阵营，企业侧可自托管的模型选项又多一组。</p>
+                <div class="meta"><span>量子位</span><span>11/30 11:41</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#A06BFF" data-src="news" data-text="量子位：黎曼猜想的「升级版」被 ai 攻破，成果来自 00 后华人女生创业公司 据量子位报道，一家由 00 后华人女生创办的公司用 ai 在黎曼猜想的加强版本上取得突破性结果。 数学是检验推理能力最硬的场景，此类成果若被同行验证，会再次抬高「ai 做研究」的想象空间。 量子位">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://www.qbitai.com/2026/11/513824.html" target="_blank" rel="noreferrer">量子位：黎曼猜想的「升级版」被 AI 攻破，成果来自 00 后华人女生创业公司</a>
+                  <span class="badge cat">研究/论文</span>
+                </div>
+                <p class="summary">据量子位报道，一家由 00 后华人女生创办的公司用 AI 在黎曼猜想的加强版本上取得突破性结果。</p>
+                <p class="hl">为什么重要：数学是检验推理能力最硬的场景，此类成果若被同行验证，会再次抬高「AI 做研究」的想象空间。</p>
+                <div class="meta"><span>量子位</span><span>11/30 11:49</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#22D3EE" data-src="news" data-text="arxiv：multiverse——面向真实任务委派的工具调用可信基准 论文指出现有评测忽略了「用户经 harness（如 hermes、openclaw）下发不完整指令」的真实情形，提出覆盖多服务连续工具调用、需追问澄清的 multiverse 基准。 工具调用评测开始对齐真实 harness 场景，直接关系到 agent 在端到端任务里的可信度。 arxiv (cs.cl)">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="http://arxiv.org/abs/2611.37957v1" target="_blank" rel="noreferrer">arXiv：MultiVerse——面向真实任务委派的工具调用可信基准</a>
+                  <span class="badge cat">智能体/Agent</span>
+                </div>
+                <p class="summary">论文指出现有评测忽略了「用户经 harness（如 Hermes、OpenClaw）下发不完整指令」的真实情形，提出覆盖多服务连续工具调用、需追问澄清的 MultiVerse 基准。</p>
+                <p class="hl">为什么重要：工具调用评测开始对齐真实 harness 场景，直接关系到 agent 在端到端任务里的可信度。</p>
+                <div class="meta"><span>arXiv (cs.CL)</span><span>11-27 提交</span><span>新论文</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#FF8A4C" data-src="news" data-text="doordash 把 llm 搜索成本降了 98%，且未损失准确率 doordash 工程博客披露其 llm 搜索链路的降本改造，在保持准确率的前提下把成本削减 98%。 「不牺牲效果的成本优化」是今年最实用的工程主题，对任何跑 llm 检索的团队都可直接借鉴。 hacker news">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/" target="_blank" rel="noreferrer">DoorDash 把 LLM 搜索成本降了 98%，且未损失准确率</a>
+                  <span class="badge cat">行业动态</span>
+                </div>
+                <p class="summary">DoorDash 工程博客披露其 LLM 搜索链路的降本改造，在保持准确率的前提下把成本削减 98%。</p>
+                <p class="hl">为什么重要：「不牺牲效果的成本优化」是今年最实用的工程主题，对任何跑 LLM 检索的团队都可直接借鉴。</p>
+                <div class="meta"><span>Hacker News</span><span>12/01 02:11</span><span>143 分 · 113 评论</span></div>
+              </div>
+            </article>
+            </div>
+          </section>
+    </section>
+  </main>
+
+  <footer>
+    <span>生成时间：2026-11-30T22:04:30.833Z · 数据：<code>../data/2026-12-01.json</code></span>
+    <span>Generated by OpenClaw · <a href="https://github.com/chengjiangpo/github-trending-daily-report">仓库源码</a></span>
+  </footer>
+</div>
+<script>
+(function(){
+
+  var q = document.getElementById('q');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.tbtn'));
+  var mode = 'all';
+  function applyFilter(){
+    var scope = document.querySelector('.panel.active') || document;
+    var term = (q.value || '').trim().toLowerCase();
+    scope.querySelectorAll('.card, .row').forEach(function(c){
+      var okMode = mode === 'all' || c.getAttribute('data-src') === mode;
+      var okText = !term || (c.getAttribute('data-text') || '').indexOf(term) > -1;
+      c.classList.toggle('hide', !(okMode && okText));
+    });
+    scope.querySelectorAll('.block').forEach(function(sec){
+      var holder = sec.querySelector('.grid, .board');
+      if (!holder) return;
+      sec.style.display = holder.querySelectorAll('.card:not(.hide), .row:not(.hide)').length ? '' : 'none';
+    });
+  }
+  q.addEventListener('input', applyFilter);
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      mode = b.getAttribute('data-f');
+      btns.forEach(function(x){ x.classList.toggle('on', x === b); });
+      applyFilter();
+    });
+  });
+  window.__applyFilter = applyFilter;
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
