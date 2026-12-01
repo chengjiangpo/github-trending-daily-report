@@ -1,0 +1,451 @@
+{
+  "date": "2026-12-02",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "gh CLI 未登录，仓库与提交数据走 curl 直连 api.github.com 公共 API；GitHub Trending 页面本次抓取成功（HTTP 200），星标总数另用 api.github.com/repos 交叉核对。",
+    "Trending 日榜页面今日仅返回 16 条（GitHub 自身页面渲染结果），故用周榜补足至 20 条：plannotator、n8n-io/nod、alibaba/open-code-review、chrome-devtools-mcp，source 标注 weekly；周榜中与日榜重复的 stitch-skills、last30days-skill 已剔除，未重复计数。",
+    "deepseek-ai/deepseek-harness 过去 24 小时无新提交（仓库最后 push 为 2026-11-28）；earendil-works/pi 与 anomalyco/opencode 均达到 per_page=30 上限，实际提交数可能多于所列。",
+    "AI 前沿动态：arXiv 源抓取失败（HTTP 403），本次无 arXiv 论文条目；其余 12 个源正常返回。OpenAI Blog 与 Google DeepMind 条目为脚本按「新增」判定，属上一次日报之后新发布。",
+    "所有条目均来自实际抓取结果，未做估算；星标增量为 Trending 页面自报的 stars today / this week。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-11-30T22:00Z，时间已换算为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 过去 24 小时无新提交",
+        "items": []
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 30+ 条提交（per_page 上限）· 主线为 p3 对话输入框与 chord 有序数据源",
+        "items": [
+          {
+            "title": "feat(p3)：transcript composer 落在 Elanor's Composer 上",
+            "desc": "新的对话输入框组件落地",
+            "author": "Ramiz Wachtler",
+            "time": "12-02 05:33"
+          },
+          {
+            "title": "refactor(p3)：max-roam 模式下重新安置 transcript composer",
+            "desc": "输入框布局重构",
+            "author": "Ramiz Wachtler",
+            "time": "12-02 05:34"
+          },
+          {
+            "title": "fix(ai, mcp, p2)：回环服务器关闭时关闭遗留的浏览器连接（#12744）",
+            "desc": "修 MCP 浏览器连接泄漏",
+            "author": "Petr Houška",
+            "time": "12-02 05:33"
+          },
+          {
+            "title": "fix(tui, coding-agent)：Input 与 /tree 中的 Shift+Backspace/Delete（#12740）",
+            "desc": "终端输入与快捷键修复",
+            "author": "Petr Houška",
+            "time": "12-02 04:34"
+          },
+          {
+            "title": "fix(tui)：@ 文件补全查询前用 -- 终止 fd 选项（#12720）",
+            "desc": "修以连字符开头的查询失效",
+            "author": "Gangqiang Yao",
+            "time": "12-02 04:22"
+          },
+          {
+            "title": "feat(chord)：基于 owner values 的有序数据源，每个窗口独立投影",
+            "desc": "响应式数据层新能力",
+            "author": "Mario Zechner",
+            "time": "12-02 03:26"
+          },
+          {
+            "title": "docs(chord)：§11 有序数据源的规则、失败上报与移动顺序补全",
+            "desc": "大量规范文档同步",
+            "author": "Mario Zechner",
+            "time": "12-02 04:31"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 30+ 条提交（per_page 上限）· 插件通知、Code Mode、登录与模型选择",
+        "items": [
+          {
+            "title": "fix(core)：子 agent 上报确认后恢复父 agent 唤醒（#63416）",
+            "desc": "多 agent 编排可靠性修复",
+            "author": "James Long",
+            "time": "12-02 05:53"
+          },
+          {
+            "title": "feat(app)：会话深链查找超时并提示未找到（#67608）",
+            "desc": "桌面端体验修复",
+            "author": "James Long",
+            "time": "12-02 05:25"
+          },
+          {
+            "title": "feat(plugin)：插件可发送与清除手机推送通知（#67461、#67460）",
+            "desc": "插件系统扩权到通知通道",
+            "author": "Dan Smolsky",
+            "time": "12-02 02:07"
+          },
+          {
+            "title": "feat(browser)：新标签页展示会话链接与 PR 状态（#67580）",
+            "desc": "浏览器入口整合会话上下文",
+            "author": "Aarav Sareen",
+            "time": "12-02 02:51"
+          },
+          {
+            "title": "feat(codemode)：Code Mode shell 运行至退出，不设超时（#65769）",
+            "desc": "长任务执行模型调整",
+            "author": "Aiden Cline",
+            "time": "12-02 01:07"
+          },
+          {
+            "title": "feat(core)：由 Sign in with ChatGPT 账号的模型列表决定可用模型与速度（#67469）",
+            "desc": "账号体系与模型目录打通",
+            "author": "Aiden Cline",
+            "time": "12-02 00:14"
+          },
+          {
+            "title": "fix(cli)：登录时把 Google AI Ultra 套餐排在首位（#67597）",
+            "desc": "认证流程排序修复",
+            "author": "Aiden Cline",
+            "time": "12-02 03:53"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 16,
+      "weekly": 4
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "elementalsouls/Claude-BugHunter",
+        "url": "https://github.com/elementalsouls/Claude-BugHunter",
+        "lang": "Python",
+        "stars": "31,594",
+        "delta": "+1,590",
+        "source": "daily",
+        "summary": "给 Claude Code 用的漏洞挖掘 skill 合集：85 个 skill、16 个 slash 命令、681 条已披露报告模式。",
+        "highlight": "README 写明覆盖 24 类核心漏洞、含企业身份与基础设施攻击矩阵，并集成 Burp MCP；作者称已在授权红队项目与 DVWA、OWASP Juice Shop、Hacker101 等公开靶场实测。"
+      },
+      {
+        "rank": 2,
+        "repo": "obra/superpowers",
+        "url": "https://github.com/obra/superpowers",
+        "lang": "Shell",
+        "stars": "330,507",
+        "delta": "+1,020",
+        "source": "daily",
+        "summary": "一套面向编码 agent 的完整软件开发方法论，由可组合 skills 加初始指令构成。",
+        "highlight": "README 的安装清单已覆盖 Claude Code、Codex CLI/App、Cursor、Gemini CLI、Copilot CLI、OpenCode、Pi、Qwen Code 等 18 种 agent 入口，是这个生态里少见的跨 harness 方案。"
+      },
+      {
+        "rank": 3,
+        "repo": "HKUDS/CLI-Anything",
+        "url": "https://github.com/HKUDS/CLI-Anything",
+        "lang": "Python",
+        "stars": "69,378",
+        "delta": "+617",
+        "source": "daily",
+        "summary": "港大数据智能实验室的「让所有软件都成为 agent 原生」项目，配套 CLI-Hub 分发。",
+        "highlight": "口号是 Making ALL Software Agent-Native，仓库带 Trendshift 与 star-history 当日趋势徽章；星标近 7 万、fork 6,519。"
+      },
+      {
+        "rank": 4,
+        "repo": "jingyaogong/minimind",
+        "url": "https://github.com/jingyaogong/minimind",
+        "lang": "Python",
+        "stars": "74,247",
+        "delta": "+696",
+        "source": "daily",
+        "summary": "两小时从零训练一个 64M 参数小模型的完整教程与代码。",
+        "highlight": "定位是「从 0 训出你的 64M 大模型」，星标 7.4 万、fork 9,850，是中文社区最常被引用的入门级预训练实操仓库。"
+      },
+      {
+        "rank": 5,
+        "repo": "cursor/plugins",
+        "url": "https://github.com/cursor/plugins",
+        "lang": "TypeScript",
+        "stars": "20,828",
+        "delta": "+231",
+        "source": "daily",
+        "summary": "Cursor 官方插件规范与官方插件集合，每个插件是根目录下独立目录加 plugin.json 清单。",
+        "highlight": "已收录 continual-learning（把对话增量写回 AGENTS.md 的记忆插件）、thermos（并行子 agent 做分支安全审查）等；官方把插件格式公开，等于开放了 IDE 侧 agent 扩展标准。"
+      },
+      {
+        "rank": 6,
+        "repo": "firecrawl/firecrawl",
+        "url": "https://github.com/firecrawl/firecrawl",
+        "lang": "TypeScript",
+        "stars": "214,442",
+        "delta": "+814",
+        "source": "daily",
+        "summary": "给 agent 用的网页抓取与知识基础设施，把网站转成可用的结构化上下文。",
+        "highlight": "自述已从单纯爬虫扩展为「agent 的知识基础设施」，除网页外还接 Alexandria 内容库；21.4 万星、1.1 万 fork。"
+      },
+      {
+        "rank": 7,
+        "repo": "nginx/nginx",
+        "url": "https://github.com/nginx/nginx",
+        "lang": "C",
+        "stars": "34,131",
+        "delta": "+145",
+        "source": "daily",
+        "summary": "NGINX 开源版官方仓库。",
+        "highlight": "老牌反向代理/网关项目，单日仍净增 145 星；AI 服务部署回落到传统基础设施，这类项目重新被翻出来看。"
+      },
+      {
+        "rank": 8,
+        "repo": "openvinotoolkit/openvino",
+        "url": "https://github.com/openvinotoolkit/openvino",
+        "lang": "C++",
+        "stars": "13,454",
+        "delta": "+165",
+        "source": "daily",
+        "summary": "Intel 主导的开源推理优化与部署工具包。",
+        "highlight": "定位是优化并部署 AI 推理，覆盖 CPU/GPU/NPU 多后端；在边缘与本地推理场景一直是主要选项之一。"
+      },
+      {
+        "rank": 9,
+        "repo": "cathrynlavery/diagram-design",
+        "url": "https://github.com/cathrynlavery/diagram-design",
+        "lang": "HTML",
+        "stars": "77,110",
+        "delta": "+893",
+        "source": "daily",
+        "summary": "让 agent 画出「编辑级」图表的 skill：输出单个自包含 HTML + SVG 文件。",
+        "highlight": "README 标榜 53 种图表类型、不用阴影、拒绝「Mermaid 味」，并宣称兼容 Claude Code、Codex、Copilot、Cursor、Factory Droid、Qoder、Pi 等 7 种 agent。"
+      },
+      {
+        "rank": 10,
+        "repo": "mvanhorn/last30days-skill",
+        "url": "https://github.com/mvanhorn/last30days-skill",
+        "lang": "Python",
+        "stars": "78,882",
+        "delta": "+754",
+        "source": "daily",
+        "summary": "跨 Reddit、X、YouTube、HN、Polymarket 与网页做主题调研并生成有据可依摘要的 agent skill。",
+        "highlight": "卖点是多平台交叉取证后合成「grounded summary」，而不是单源摘要；7.9 万星、7,140 fork。"
+      },
+      {
+        "rank": 11,
+        "repo": "google-labs-code/stitch-skills",
+        "url": "https://github.com/google-labs-code/stitch-skills",
+        "lang": "TypeScript",
+        "stars": "15,240",
+        "delta": "+468",
+        "source": "daily",
+        "summary": "配合 Stitch MCP server 使用的 Agent Skills 库，遵循 Agent Skills 开放标准。",
+        "highlight": "明确声明兼容 Antigravity、Gemini CLI、Claude Code、Cursor 等编码 agent，是 Google 侧对开放 skill 标准的实际落子。"
+      },
+      {
+        "rank": 12,
+        "repo": "mjmirza/app-store-compliance",
+        "url": "https://github.com/mjmirza/app-store-compliance",
+        "lang": "Shell",
+        "stars": "10,164",
+        "delta": "+569",
+        "source": "daily",
+        "summary": "App Store / Google Play 过审 playbook：128 条被拒模式与修法，外加给 AI agent 用的 skill。",
+        "highlight": "README 列出隐私清单与 Data safety 检查，并跟踪 117 个合规截止日（EU AI Act、DSA、COPPA、年龄相关法规）；把法规变成可执行检查项。"
+      },
+      {
+        "rank": 13,
+        "repo": "Tracer-Cloud/opensre",
+        "url": "https://github.com/Tracer-Cloud/opensre",
+        "lang": "Python",
+        "stars": "17,295",
+        "delta": "+316",
+        "source": "daily",
+        "summary": "面向 CI/CD 可靠性的开源 agent。",
+        "highlight": "定位单一但明确——用 agent 处理流水线可靠性问题；1.7 万星、2,380 fork。"
+      },
+      {
+        "rank": 14,
+        "repo": "toeverything/AFFiNE",
+        "url": "https://github.com/toeverything/AFFiNE",
+        "lang": "TypeScript",
+        "stars": "81,250",
+        "delta": "+489",
+        "source": "daily",
+        "summary": "把文档、白板与规划合一的下一代知识库，Notion + Miro 的开源替代。",
+        "highlight": "主打隐私优先、可自托管、可定制；8.1 万星、6,106 fork，是榜单里少见的非 agent 类通用生产力项目。"
+      },
+      {
+        "rank": 15,
+        "repo": "XiaoYouChR/Ghost-Downloader-3",
+        "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+        "lang": "Python",
+        "stars": "22,652",
+        "delta": "+826",
+        "source": "daily",
+        "summary": "多协议下载器，自称「下载器的集大成者」。",
+        "highlight": "单日 +826 星，是日榜里涨幅靠前的非 AI 工具类项目。"
+      },
+      {
+        "rank": 16,
+        "repo": "zhouxiaoka/autoclip",
+        "url": "https://github.com/zhouxiaoka/autoclip",
+        "lang": "Python",
+        "stars": "20,143",
+        "delta": "+796",
+        "source": "daily",
+        "summary": "开源的 OpusClip 替代：本地优先的 AI 长视频切片工具，附带 MCP server。",
+        "highlight": "一个链接即可把播客/访谈/课程切成短视频，自动出字幕、封面与发布文案，适配抖音、小红书、TikTok、Reels、YouTube Shorts；强调零订阅、本地运行。"
+      },
+      {
+        "rank": 17,
+        "repo": "backnotprop/plannotator",
+        "url": "https://github.com/backnotprop/plannotator",
+        "lang": "TypeScript",
+        "stars": "16,046",
+        "delta": "+1,258",
+        "source": "weekly",
+        "summary": "在 agent 干活时保持「人在环上」的工作台：标注计划、审 diff、一键把反馈发回 agent。",
+        "highlight": "支持对 plan/spec/markdown/HTML 等产物标注并审 PR，README 列出 Amp、Claude Code、Codex、Copilot CLI、Droid、Gemini CLI 等接入图标；周榜 +1,258。"
+      },
+      {
+        "rank": 18,
+        "repo": "n8n-io/nod",
+        "url": "https://github.com/n8n-io/nod",
+        "lang": "TypeScript",
+        "stars": "5,960",
+        "delta": "+2,264",
+        "source": "weekly",
+        "summary": "n8n 出品的开源个人 agent，有自己的「电脑」，在真实网站上替你办事。",
+        "highlight": "官方描述：追发票、准备通话、取消试用，全部在真实网站操作，跑在你自己机器上、用你选的模型，且动手前会先问你；周榜 +2,264 为本次最高。"
+      },
+      {
+        "rank": 19,
+        "repo": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "lang": "Go",
+        "stars": "57,687",
+        "delta": "+1,889",
+        "source": "weekly",
+        "summary": "阿里开源的代码审查工具：确定性流水线 + LLM Agent 的混合架构。",
+        "highlight": "强调行级精确评论、内置多语言规则集（空指针、线程安全、XSS、SQL 注入），兼容 OpenAI 与 Anthropic 接口，自称在阿里规模上久经考验；周榜 +1,889。"
+      },
+      {
+        "rank": 20,
+        "repo": "ChromeDevTools/chrome-devtools-mcp",
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "lang": "TypeScript",
+        "stars": "60,082",
+        "delta": "+1,006",
+        "source": "weekly",
+        "summary": "把 Chrome DevTools 暴露给编码 agent 的 MCP 服务器。",
+        "highlight": "官方 Chrome DevTools 团队维护，让 agent 能直接读控制台、网络与性能数据；6 万星、4,847 fork，周榜 +1,006。"
+      }
+    ]
+  },
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（arXiv 源今日抓取失败，本期无 arXiv 条目）· 已单列「智能体/Agent」分类",
+    "sourcesUsed": [
+      "Hacker News",
+      "OpenAI Blog",
+      "Google DeepMind",
+      "量子位",
+      "GitHub AI/ML Blog",
+      "GitHub Releases(agent 生态)",
+      "Simon Willison",
+      "Latent Space",
+      "GitHub Blog"
+    ],
+    "items": [
+      {
+        "category": "industry",
+        "title": "OpenAI 与 AWS 在 re:Invent 上扩大合作",
+        "summary": "OpenAI 官方宣布扩大与 AWS 的合作，重点是帮企业强化网络防御、把 AI 推进生产环境。",
+        "why": "OpenAI 在云侧的盟友继续加码，企业采购路径与「模型 + 云」绑定更深。",
+        "url": "https://openai.com/index/openai-aws-reinvent-2026",
+        "source": "OpenAI Blog",
+        "time": "12-02 00:30",
+        "heat": ""
+      },
+      {
+        "category": "research",
+        "title": "Anthropic 模型连发 4 篇密码学论文，385 个定理通过 Lean 验证",
+        "summary": "量子位报道 Claude 内部模型连发 4 篇论文、385 个定理全部通过 Lean 验证，直接瞄准后量子密码；HN 上 CIRG 同期发布对 Anthropic 格密码发现的初步评估（793 分 / 436 评论）。",
+        "why": "AI 参与前沿数学证明并接受形式化验证，是「AI 做科研」少见的可核验样本；同时引发密码学界独立复核。",
+        "url": "https://www.qbitai.com/2026/12/514115.html",
+        "source": "量子位 / Hacker News（多源）",
+        "time": "12-01 12:01",
+        "heat": "HN 793 分 · 436 评论"
+      },
+      {
+        "category": "release",
+        "title": "阶跃星辰发布旗舰模型 Step 5",
+        "summary": "阶跃发布新旗舰 Step 5，官方口径为 1T 参数以下全球第一，主打更少 Token 兑现更强智能。",
+        "why": "国产旗舰继续在「参数效率」上对标，价格与推理成本成为发布会的核心卖点。",
+        "url": "https://www.qbitai.com/2026/12/514193.html",
+        "source": "量子位",
+        "time": "12-01 17:39",
+        "heat": ""
+      },
+      {
+        "category": "release",
+        "title": "亚马逊发布首个开放权重模型 Ergo",
+        "summary": "TechCrunch 报道 Amazon 推出其第一个开放权重模型 Ergo，定位是保护企业侧数据与「企业 exhaust」。",
+        "why": "AWS 从卖算力/托管走到自研开放权重模型，企业私有化部署多了一个大厂选项。",
+        "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+        "source": "Hacker News",
+        "time": "12-02 01:52",
+        "heat": "172 分 · 4 评论"
+      },
+      {
+        "category": "release",
+        "title": "Google DeepMind 发布 CellGemma",
+        "summary": "DeepMind 新模型用于预测细胞响应，目标是把癌症研究中的实验筛选加速。",
+        "why": "Gemma 系列向科研垂直场景延伸，生物基础模型开始以「可下载的开放模型」形态出现。",
+        "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+        "source": "Google DeepMind",
+        "time": "12-02 01:01",
+        "heat": ""
+      },
+      {
+        "category": "agent",
+        "title": "GitHub 详解 Copilot 代码审查的多 agent 架构",
+        "summary": "GitHub 官方博客说明 Copilot code review 如何组合多个互相独立的 AI 审查者，在更少噪音下发现更多 bug。",
+        "why": "「多 agent 互相独立审查」从论文走向 GitHub 主产品，是 agent 编排在真实高流量场景的落地样本。",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+        "source": "GitHub AI/ML Blog",
+        "time": "12-01 01:30",
+        "heat": ""
+      },
+      {
+        "category": "agent",
+        "title": "openai-agents-python 发布 v0.26.2",
+        "summary": "新版本修复一处安全风险：工具审批默认值被修改后，此前已被拒绝的工具调用可能被重新执行。",
+        "why": "agent SDK 的「审批状态」是权限边界，这类修复直接关系到工具调用会不会越权。",
+        "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+        "source": "GitHub Releases(agent 生态)",
+        "time": "12-02 02:40",
+        "heat": "新版发布"
+      },
+      {
+        "category": "industry",
+        "title": "DoorDash 把 LLM 搜索成本降了 98% 且不掉准确率",
+        "summary": "DoorDash 工程博客复盘如何在不损失准确率的前提下，把 LLM 搜索成本削减 98%。",
+        "why": "检索 + LLM 的成本结构被公开拆解，是「上生产后怎么把账单压下来」的少见的实操复盘。",
+        "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/",
+        "source": "Hacker News",
+        "time": "12-01 02:11",
+        "heat": "259 分 · 210 评论"
+      }
+    ]
+  },
+  "observation": [
+    "Agent「技能包」彻底占据榜单：前 20 里有 superpowers、Claude-BugHunter、last30days-skill、diagram-design、stitch-skills、app-store-compliance、plannotator 等近半数是 skill / plugin 形态，竞争已经从模型能力转到「给 agent 装什么手艺」。",
+    "垂直行业 playbook 正在被 skill 化：Claude-BugHunter 以单日 +1,590 登顶，app-store-compliance 把 128 条被拒模式与 117 个合规截止日做成检查项——卖的不再是工具，而是「可执行的行业经验」。",
+    "编码 agent 的周边工具链在补齐「人机接口」：plannotator 做标注与反馈回路，cursor/plugins 把 IDE 插件格式标准化，chrome-devtools-mcp 让 agent 看见浏览器运行时，open-code-review 把审查拆成确定性流水线 + LLM。",
+    "老基础设施与新入口同榜：nginx、openvino 靠部署与推理优化回榜，firecrawl 则继续做 agent 的「互联网眼睛」——说明 agent 落地卡点仍在数据可达性与推理成本。",
+    "个人 agent 开始强调「有自己的电脑 + 动手前先问」：n8n 的 nod 周榜 +2,264 为全场最高，把权限确认写进产品定位，隐私与可控性正成为卖点而非附加项。"
+  ]
+}
