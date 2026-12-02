@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-03 · GitHub Trending 每日分析</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero mini">
+    <div>
+      <a class="kicker" href="../">← 返回首页（含全部 72 期）</a>
+      <h1>2026-12-03<span class="wd" style="font-size:15px;font-weight:400;color:var(--muted);margin-left:10px">周四</span></h1>
+      <p>GitHub Trending 每日分析 · 单日页 · 共收录 1439 个项目</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>20</b><span>本期项目</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar" style="margin-top:22px">
+    <a class="tbtn" href="../">‹ 返回首页</a>
+    <a class="tbtn" href="2026-12-02.html">2026-12-02 ›</a>
+    <a class="tbtn" href="../#d-2026-12-03">在首页中查看</a>
+  </div>
+
+  <main>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="筛选：仓库名 / 语言 / 关键词…">
+      <button class="tbtn on" data-f="all" type="button">全部</button>
+      <button class="tbtn" data-f="daily" type="button">仅日榜</button>
+      <button class="tbtn" data-f="weekly" type="button">仅周榜</button>
+      <button class="tbtn" data-f="news" type="button">仅 AI 动态</button>
+      <button class="tbtn" data-f="agent" type="button">仅 Agent</button>
+    </div>
+    <section class="panel active" id="d-2026-12-03" data-date="2026-12-03" data-loaded="1">
+        <div class="day-head">
+          <h2>2026-12-03<span class="wd">周四</span></h2>
+          <span class="day-sub">日榜 16 · 周榜 4 · 20 个 Trending 项目</span>
+        </div>
+        <details class="notes"><summary>数据说明</summary><ul><li>gh CLI 未登录，仓库与提交数据走 curl 直连 api.github.com 公共 API；GitHub Trending 页面本次抓取成功（HTTP 200，日榜与周榜均返回），星标总数另用 api.github.com/repos 逐仓核对。</li><li>Trending 日榜页面今日仅返回 16 条（GitHub 页面自身渲染结果），故用周榜补足至 20 条：kajisho5/ffmpeg-skill、n8n-io/nod、obsidianmd/obsidian-skills、alibaba/open-code-review，source 标注 weekly；周榜中与日榜重复的 stitch-skills、last30days-skill 已剔除，未重复计数。</li><li>deepseek-ai/deepseek-harness 过去 24 小时无新提交（最后一次为 2026-11-28 的 0.2.3-alpha.3 发版）；earendil-works/pi 与 anomalyco/opencode 均达到 per_page=30 上限，实际提交数可能多于所列。</li><li>AI 前沿动态：13 个源全部抓取成功，共 51 条候选（arXiv 本次正常返回 12 条）。OpenAI Blog、Google DeepMind 条目为脚本按「新增」判定，属上一次日报之后新发布；Gemini 4 Live 官方页面日期为 12 月 2 日。</li><li>所有条目均来自实际抓取结果，未做估算；星标增量为 Trending 页面自报的 stars today / this week。</li></ul></details>
+        
+          <section class="block">
+            <div class="block-head">
+              <h3><span class="ico">🧩</span>仓库提交简报</h3>
+              <span class="block-sub">过去 24 小时（since 2026-12-01T22:00Z，时间已换算为北京时间）</span>
+            </div>
+            <div class="repo-grid">
+              <div class="repo-block" style="--c:#5B9BFF">
+                <div class="rb-head"><h4>deepseek-ai/deepseek-harness</h4><span class="rb-meta">master · 过去 24 小时无新提交</span></div>
+                <ul class="timeline">
+                </ul>
+              </div>
+              <div class="repo-block" style="--c:#A06BFF">
+                <div class="rb-head"><h4>earendil-works/pi</h4><span class="rb-meta">main · 24h 内 30 条提交（per_page 上限）· pi-env agent 与 p4 存储/归档为主线</span></div>
+                <ul class="timeline">
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(p2)：通过 Radius 把运行 pi-env agent 的机器当作环境</div>
+                    <div class="c-meta">远程机器即环境 · Armin Ronacher · 12-03 05:25</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(env)：pi-env agent——服务 pi-env 会话与端口转发的 Radius relay host</div>
+                    <div class="c-meta">新增常驻 relay 进程 · Armin Ronacher · 12-03 05:24</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(p3)：max-roam 的模型选择器按 composer spec 实现</div>
+                    <div class="c-meta">输入框与模型选择对齐规范 · Ramiz Wachtler · 12-03 05:16</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">docs(p4)：取消审批机制，审批与策略改为插件 hook（ERNDL-1281 取消）</div>
+                    <div class="c-meta">权限模型改为插件化 · Mario Zechner · 12-03 05:01</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(chord)：整表读取，self.list 不带选项（ERNDL-1411）</div>
+                    <div class="c-meta">有序数据源 API 简化 · Mario Zechner · 12-03 02:38</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">fix(p4)：归档只接收指明其会话 agent 的活跃行</div>
+                    <div class="c-meta">归档边界修复 · Mario Zechner · 12-03 02:27</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(p4)：workspace 的 rename 与 Opens 走自己的方法（D720）</div>
+                    <div class="c-meta">workspace 操作显式化 · Mario Zechner · 12-03 01:37</div>
+                  </div>
+                </li>
+                </ul>
+              </div>
+              <div class="repo-block" style="--c:#2FD6A6">
+                <div class="rb-head"><h4>anomalyco/opencode</h4><span class="rb-meta">dev · 24h 内 30 条提交（per_page 上限）· 审批/保存策略、远程 shell、MCP 重连</span></div>
+                <ul class="timeline">
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">fix(cli-rs)：策略要求的权限跳过 auto-approve（#67867）</div>
+                    <div class="c-meta">修自动批准越过策略 · Aiden Cline · 12-03 05:59</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">refactor(codemode)：用 psychoscript Host.observe 观测扩展调用（#67855）</div>
+                    <div class="c-meta">Code Mode 可观测性 · James Long · 12-03 05:57</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(core)：新增实验性审批与保存策略（#67687）</div>
+                    <div class="c-meta">工具调用权限新机制 · Aiden Cline · 12-03 05:20</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(core)：远程 shell 命令改用 worker 自己持有的输出文件（#67850）</div>
+                    <div class="c-meta">远程执行输出隔离 · Kit Langton · 12-03 04:50</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">fix(core)：会话过期重连后重试被中断的 MCP 调用（#67852）</div>
+                    <div class="c-meta">MCP 调用可靠性修复 · Aiden Cline · 12-03 03:56</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(codemode)：worker handle 从 agents.start() 移到 agent.start()（#67836）</div>
+                    <div class="c-meta">多 agent 接口收敛 · Adam Hearn · 12-03 02:21</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">fix(core,server)：加固远程图片路径、join 边界、DO 迁移与 sandbox 规则（#67632）</div>
+                    <div class="c-meta">安全加固合集 · Kit Langton · 12-03 00:48</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot"></span>
+                  <div>
+                    <div class="c-title">feat(data)：benchmark 与模型速度分享卡片（#67785）</div>
+                    <div class="c-meta">评测结果可视化 · victor · 12-03 00:28</div>
+                  </div>
+                </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        <section class="block">
+          <div class="block-head">
+            <h3><span class="ico">🚀</span>GitHub Trending 分析</h3>
+            <span class="block-sub">20 个项目</span>
+          </div>
+          <ol class="board">
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="elementalsouls/claude-bughunter python 给 claude code 用的漏洞挖掘 skill 合集：85 个 skill、16 个 slash 命令、681 条已披露报告模式。 仓库 2026-05 创建，已累积 3,303 fork；描述写明覆盖 24 类核心漏洞，并附企业身份与基础设施攻击矩阵。">
+              <span class="rnk g1">1</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noreferrer">elementalsouls/Claude-BugHunter</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">给 Claude Code 用的漏洞挖掘 skill 合集：85 个 skill、16 个 slash 命令、681 条已披露报告模式。</p>
+                <p class="row-hl">仓库 2026-05 创建，已累积 3,303 fork；描述写明覆盖 24 类核心漏洞，并附企业身份与基础设施攻击矩阵。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 33,053</span>
+                <span class="delta">+1,593</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#89E051" data-src="daily" data-text="obra/superpowers shell 面向编码 agent 的可组合 skills 框架与软件开发方法论。 33.1 万星 / 2.96 万 fork，是本次榜单星标最高的 agent 技能框架；2025-10 建立，近一年持续更新。">
+              <span class="rnk g2">2</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/obra/superpowers" target="_blank" rel="noreferrer">obra/superpowers</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">面向编码 agent 的可组合 skills 框架与软件开发方法论。</p>
+                <p class="row-hl">33.1 万星 / 2.96 万 fork，是本次榜单星标最高的 agent 技能框架；2025-10 建立，近一年持续更新。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#89E051">Shell</span>
+                <span class="stat">★ 331,360</span>
+                <span class="delta">+975</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="hkuds/cli-anything python 港大 hkuds 实验室的「让所有软件都成为 agent 原生」项目，配套 cli-hub 分发。 口号的落地形态是给每个软件套一层 cli；配套站点 clianything.cc，仓库 2026-03 建立、6,558 fork。">
+              <span class="rnk g3">3</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noreferrer">HKUDS/CLI-Anything</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">港大 HKUDS 实验室的「让所有软件都成为 agent 原生」项目，配套 CLI-Hub 分发。</p>
+                <p class="row-hl">口号的落地形态是给每个软件套一层 CLI；配套站点 clianything.cc，仓库 2026-03 建立、6,558 fork。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 69,916</span>
+                <span class="delta">+578</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="jingyaogong/minimind python 两小时从零训练一个 64m 参数小模型的完整教程与代码。 7.47 万星 / 9,910 fork，2024-07 起持续维护，是中文社区最常被引用的入门级预训练实操仓库之一。">
+              <span class="rnk">4</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/jingyaogong/minimind" target="_blank" rel="noreferrer">jingyaogong/minimind</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">两小时从零训练一个 64M 参数小模型的完整教程与代码。</p>
+                <p class="row-hl">7.47 万星 / 9,910 fork，2024-07 起持续维护，是中文社区最常被引用的入门级预训练实操仓库之一。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 74,774</span>
+                <span class="delta">+557</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#3178C6" data-src="daily" data-text="cursor/plugins typescript cursor 官方插件规范与官方插件集合，每个插件是独立目录加 plugin.json 清单。 2026-01 建立、2,505 fork，昨日仍有推送；官方公开插件格式，等于开放了 ide 侧 agent 扩展标准。">
+              <span class="rnk">5</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/cursor/plugins" target="_blank" rel="noreferrer">cursor/plugins</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">Cursor 官方插件规范与官方插件集合，每个插件是独立目录加 plugin.json 清单。</p>
+                <p class="row-hl">2026-01 建立、2,505 fork，昨日仍有推送；官方公开插件格式，等于开放了 IDE 侧 agent 扩展标准。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#3178C6">TypeScript</span>
+                <span class="stat">★ 21,056</span>
+                <span class="delta">+232</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#3178C6" data-src="daily" data-text="firecrawl/firecrawl typescript 给 agent 用的网页抓取与知识基础设施，把网站转成可用的结构化上下文。 21.5 万星 / 1.15 万 fork；自述已从爬虫扩展为「agent 的知识基础设施」，并接入 alexandria 内容库。">
+              <span class="rnk">6</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noreferrer">firecrawl/firecrawl</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">给 agent 用的网页抓取与知识基础设施，把网站转成可用的结构化上下文。</p>
+                <p class="row-hl">21.5 万星 / 1.15 万 fork；自述已从爬虫扩展为「agent 的知识基础设施」，并接入 Alexandria 内容库。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#3178C6">TypeScript</span>
+                <span class="stat">★ 215,319</span>
+                <span class="delta">+842</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#8f8f8f" data-src="daily" data-text="nginx/nginx c nginx 开源版官方仓库。 2015 年建立的官方仓库，8,691 fork；最后推送 2026-11-27，属常规维护节奏。">
+              <span class="rnk">7</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/nginx/nginx" target="_blank" rel="noreferrer">nginx/nginx</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">NGINX 开源版官方仓库。</p>
+                <p class="row-hl">2015 年建立的官方仓库，8,691 fork；最后推送 2026-11-27，属常规维护节奏。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#8f8f8f">C</span>
+                <span class="stat">★ 34,255</span>
+                <span class="delta">+130</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#f34b7d" data-src="daily" data-text="openvinotoolkit/openvino c++ intel 主导的开源推理优化与部署工具包。 覆盖 cpu/gpu/npu 多后端的推理部署，文档站 docs.openvino.ai；昨日仍有推送，4,040 fork。">
+              <span class="rnk">8</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/openvinotoolkit/openvino" target="_blank" rel="noreferrer">openvinotoolkit/openvino</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">Intel 主导的开源推理优化与部署工具包。</p>
+                <p class="row-hl">覆盖 CPU/GPU/NPU 多后端的推理部署，文档站 docs.openvino.ai；昨日仍有推送，4,040 fork。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#f34b7d">C++</span>
+                <span class="stat">★ 13,598</span>
+                <span class="delta">+157</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#E34C26" data-src="daily" data-text="cathrynlavery/diagram-design html 让 agent 画出「编辑级」图表的 skill，输出自包含 html + svg。 2026-04 才创建即达 7.78 万星；描述称提供 54 种图表类型，兼容 claude code、codex、copilot、cursor、factory droid、qoder、pi 等 8 种 agent。">
+              <span class="rnk">9</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noreferrer">cathrynlavery/diagram-design</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">让 agent 画出「编辑级」图表的 skill，输出自包含 HTML + SVG。</p>
+                <p class="row-hl">2026-04 才创建即达 7.78 万星；描述称提供 54 种图表类型，兼容 Claude Code、Codex、Copilot、Cursor、Factory Droid、Qoder、Pi 等 8 种 agent。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#E34C26">HTML</span>
+                <span class="stat">★ 77,831</span>
+                <span class="delta">+807</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="mvanhorn/last30days-skill python 跨 reddit、x、youtube、hn、polymarket 与网页做主题调研并生成有据可依摘要的 agent skill。 7.95 万星 / 7,252 fork；卖点是多平台交叉取证后合成 grounded summary，而非单源摘要。">
+              <span class="rnk">10</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noreferrer">mvanhorn/last30days-skill</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">跨 Reddit、X、YouTube、HN、Polymarket 与网页做主题调研并生成有据可依摘要的 agent skill。</p>
+                <p class="row-hl">7.95 万星 / 7,252 fork；卖点是多平台交叉取证后合成 grounded summary，而非单源摘要。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 79,514</span>
+                <span class="delta">+691</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#3178C6" data-src="daily" data-text="google-labs-code/stitch-skills typescript 配合 stitch mcp server 使用的 agent skills 库，遵循 agent skills 开放标准。 google labs 出品，仓库指向 stitch.withgoogle.com 的 mcp 配置文档；1,854 fork，2026-01 建立。">
+              <span class="rnk">11</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noreferrer">google-labs-code/stitch-skills</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">配合 Stitch MCP server 使用的 Agent Skills 库，遵循 Agent Skills 开放标准。</p>
+                <p class="row-hl">Google Labs 出品，仓库指向 stitch.withgoogle.com 的 MCP 配置文档；1,854 fork，2026-01 建立。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#3178C6">TypeScript</span>
+                <span class="stat">★ 15,663</span>
+                <span class="delta">+399</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#89E051" data-src="daily" data-text="mjmirza/app-store-compliance shell app store / google play 过审 playbook：被拒模式、修法与提交前检查。 2026-06 创建、876 fork；描述称收录 128 条有记录的被拒情形，并做成可执行的 pre-submission guard。">
+              <span class="rnk">12</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/mjmirza/app-store-compliance" target="_blank" rel="noreferrer">mjmirza/app-store-compliance</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">App Store / Google Play 过审 playbook：被拒模式、修法与提交前检查。</p>
+                <p class="row-hl">2026-06 创建、876 fork；描述称收录 128 条有记录的被拒情形，并做成可执行的 pre-submission guard。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#89E051">Shell</span>
+                <span class="stat">★ 10,567</span>
+                <span class="delta">+395</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="tracer-cloud/opensre python 面向 ci/cd 可靠性的开源 agent。 1.76 万星 / 2,392 fork，有独立站点 opensre.com；昨日仍有推送，定位单一但明确。">
+              <span class="rnk">13</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/Tracer-Cloud/opensre" target="_blank" rel="noreferrer">Tracer-Cloud/opensre</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">面向 CI/CD 可靠性的开源 agent。</p>
+                <p class="row-hl">1.76 万星 / 2,392 fork，有独立站点 opensre.com；昨日仍有推送，定位单一但明确。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 17,569</span>
+                <span class="delta">+303</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#3178C6" data-src="daily" data-text="toeverything/affine typescript 把文档、白板与规划合一的下一代知识库，notion + miro 的开源替代。 8.17 万星 / 6,130 fork，2022 年建立的老项目；主打隐私优先、可自托管、可定制。">
+              <span class="rnk">14</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/toeverything/AFFiNE" target="_blank" rel="noreferrer">toeverything/AFFiNE</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">把文档、白板与规划合一的下一代知识库，Notion + Miro 的开源替代。</p>
+                <p class="row-hl">8.17 万星 / 6,130 fork，2022 年建立的老项目；主打隐私优先、可自托管、可定制。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#3178C6">TypeScript</span>
+                <span class="stat">★ 81,709</span>
+                <span class="delta">+466</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="xiaoyouchr/ghost-downloader-3 python 多协议下载器，自称「下载器的集大成者」。 2.35 万星 / 1,650 fork；单日 +771，是日榜里涨幅靠前的非 ai 工具类项目。">
+              <span class="rnk">15</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/XiaoYouChR/Ghost-Downloader-3" target="_blank" rel="noreferrer">XiaoYouChR/Ghost-Downloader-3</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">多协议下载器，自称「下载器的集大成者」。</p>
+                <p class="row-hl">2.35 万星 / 1,650 fork；单日 +771，是日榜里涨幅靠前的非 AI 工具类项目。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 23,467</span>
+                <span class="delta">+771</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="daily" data-text="zhouxiaoka/autoclip python 开源的 opusclip 替代：本地优先的 ai 长视频切片工具，附带 mcp server。 描述强调零订阅、本地运行，一个链接即可出片；2.09 万星 / 2,930 fork。">
+              <span class="rnk">16</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noreferrer">zhouxiaoka/autoclip</a>
+                  <span class="badge src-daily">日榜</span>
+                </div>
+                <p class="row-sub">开源的 OpusClip 替代：本地优先的 AI 长视频切片工具，附带 MCP server。</p>
+                <p class="row-hl">描述强调零订阅、本地运行，一个链接即可出片；2.09 万星 / 2,930 fork。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 20,935</span>
+                <span class="delta">+793</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#4B8BBE" data-src="weekly" data-text="kajisho5/ffmpeg-skill python 给编码 agent 用的本地视频编辑器：41 个 ffmpeg 工具，配机器可读契约与 mcp server。 周榜 +2,804 为本次全场最高；2026-09 建立，已发到 npm（ffmpeg-skill），1,086 fork。">
+              <span class="rnk">17</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/kajisho5/ffmpeg-skill" target="_blank" rel="noreferrer">kajisho5/ffmpeg-skill</a>
+                  <span class="badge src-weekly">周榜</span>
+                </div>
+                <p class="row-sub">给编码 agent 用的本地视频编辑器：41 个 FFmpeg 工具，配机器可读契约与 MCP server。</p>
+                <p class="row-hl">周榜 +2,804 为本次全场最高；2026-09 建立，已发到 npm（ffmpeg-skill），1,086 fork。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#4B8BBE">Python</span>
+                <span class="stat">★ 13,693</span>
+                <span class="delta">+2,804</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#3178C6" data-src="weekly" data-text="n8n-io/nod typescript n8n 出品的开源个人 agent，有自己的「电脑」，在真实网站上替你办事。 周榜 +2,504；描述称追发票、准备通话、取消试用都在真实网站完成，跑在本机、用自选模型，动手前会先问。">
+              <span class="rnk">18</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/n8n-io/nod" target="_blank" rel="noreferrer">n8n-io/nod</a>
+                  <span class="badge src-weekly">周榜</span>
+                </div>
+                <p class="row-sub">n8n 出品的开源个人 agent，有自己的「电脑」，在真实网站上替你办事。</p>
+                <p class="row-hl">周榜 +2,504；描述称追发票、准备通话、取消试用都在真实网站完成，跑在本机、用自选模型，动手前会先问。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#3178C6">TypeScript</span>
+                <span class="stat">★ 6,231</span>
+                <span class="delta">+2,504</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#89E051" data-src="weekly" data-text="obsidianmd/obsidian-skills shell 教 agent 使用 obsidian 与 markdown、bases、json canvas 等开放格式的 skills 集合。 5.58 万星 / 3,951 fork，由 obsidian 官方组织维护；周榜 +1,935。">
+              <span class="rnk">19</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/obsidianmd/obsidian-skills" target="_blank" rel="noreferrer">obsidianmd/obsidian-skills</a>
+                  <span class="badge src-weekly">周榜</span>
+                </div>
+                <p class="row-sub">教 agent 使用 Obsidian 与 Markdown、Bases、JSON Canvas 等开放格式的 skills 集合。</p>
+                <p class="row-hl">5.58 万星 / 3,951 fork，由 Obsidian 官方组织维护；周榜 +1,935。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#89E051">Shell</span>
+                <span class="stat">★ 55,841</span>
+                <span class="delta">+1,935</span>
+              </div>
+            </li>
+            <li class="row" style="--c:#00ADD8" data-src="weekly" data-text="alibaba/open-code-review go 阿里开源的代码审查工具：确定性流水线 + llm agent 的混合架构。 5.79 万星 / 4,673 fork；描述称在阿里规模上久经考验，并提供独立站点 open-codereview.ai。">
+              <span class="rnk">20</span>
+              <div class="row-main">
+                <div class="row-title">
+                  <a class="repo" href="https://github.com/alibaba/open-code-review" target="_blank" rel="noreferrer">alibaba/open-code-review</a>
+                  <span class="badge src-weekly">周榜</span>
+                </div>
+                <p class="row-sub">阿里开源的代码审查工具：确定性流水线 + LLM Agent 的混合架构。</p>
+                <p class="row-hl">5.79 万星 / 4,673 fork；描述称在阿里规模上久经考验，并提供独立站点 open-codereview.ai。</p>
+              </div>
+              <div class="row-stats">
+                <span class="lang-chip" style="--c:#00ADD8">Go</span>
+                <span class="stat">★ 57,893</span>
+                <span class="delta">+1,761</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+        
+          <section class="block">
+            <div class="block-head"><h3><span class="ico">🔭</span>趋势观察</h3></div>
+            <ul class="obs"><li style="--c:#5B9BFF"><span class="num">1</span><p>「给 agent 装手艺」仍是榜单主旋律：20 个席位里 Claude-BugHunter、superpowers、diagram-design、last30days-skill、stitch-skills、app-store-compliance、ffmpeg-skill、obsidian-skills、cursor/plugins 等近半是 skill / plugin / MCP 形态，竞争点已经从模型能力移到「装什么、怎么装」。</p></li><li style="--c:#A06BFF"><span class="num">2</span><p>涨得最猛的是最具体的工具：ffmpeg-skill 周榜 +2,804、n8n 的 nod +2,504——一个是把 41 个 FFmpeg 操作包成机器可读契约，一个是「有自己的电脑、动手前先问」的个人 agent，越是边界清晰越容易被 star。</p></li><li style="--c:#2FD6A6"><span class="num">3</span><p>harness 本身开始被当成研究对象：Freehand 论文把 Codex、Claude Code、Gemini CLI、OpenCode、Pi、DeepSeek Harness 放进同一组对照，结论是「少给预设、多给自由」更强——这正是本日报长期跟踪的三个仓库所处的战场。</p></li><li style="--c:#FFB13B"><span class="num">4</span><p>基础设施与部署侧没有退场：nginx、openvino 稳定在榜，firecrawl 继续做 agent 的「互联网眼睛」，说明落地卡点仍在数据可达性与推理成本。</p></li><li style="--c:#FF7AB6"><span class="num">5</span><p>交互层在换代：Gemini 4 Live 把实时语音、70+ 语言同传和 2,000+ 声音推到台前，并直接排进智能眼镜的发布节奏，语音正从「输入方式」变成 agent 的常驻通道。</p></li>
+            </ul>
+          </section>
+        
+          <section class="block">
+            <div class="block-head">
+              <h3><span class="ico">🧠</span>AI 前沿动态</h3>
+              <span class="block-sub">过去 24 小时（arXiv 按索引滞后回看至 96 小时）· 已单列「智能体/Agent」分类 · 源：Hacker News / arXiv / OpenAI Blog / Google DeepMind / Google Blog / 量子位 / Latent Space / GitHub Releases(agent 生态) / GitHub AI/ML Blog</span>
+            </div>
+            <div class="grid">
+            <article class="card news" style="--c:#5B9BFF" data-src="news" data-text="google 发布 gemini 4 live 与 live translate google 推出面向实时语音的 gemini 4 live 与 gemini 4 live translate：延迟更低、支持 70+ 语言实时翻译与 2,000+ 种声音，即日起在 gemini app、google translate、ai studio 可用。 实时语音与同传是 agent 的原生交互层，google 同时把它排进了 12 月 10 日发布的智能眼镜。 google deepmind / google blog（多源）">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noreferrer">Google 发布 Gemini 4 Live 与 Live Translate</a>
+                  <span class="badge cat">模型/产品</span>
+                </div>
+                <p class="summary">Google 推出面向实时语音的 Gemini 4 Live 与 Gemini 4 Live Translate：延迟更低、支持 70+ 语言实时翻译与 2,000+ 种声音，即日起在 Gemini App、Google Translate、AI Studio 可用。</p>
+                <p class="hl">为什么重要：实时语音与同传是 agent 的原生交互层，Google 同时把它排进了 12 月 10 日发布的智能眼镜。</p>
+                <div class="meta"><span>Google DeepMind / Google Blog（多源）</span><span>12-02（官方）</span><span>HN 145 分</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#5B9BFF" data-src="news" data-text="英伟达发布 nemotron 4 开源模型家族，主攻长程编码 agent gtc dc 上英伟达官宣 nemotron 4，分 ultra / super / lightning 三档；super 主攻 coding 与长程 agent，官方称最高 5 倍吞吐，另发 8b 的 nemotron 3.5 decision 专做工具与模型路由。 开源模型的竞争点从「跑分」转向长程 agent 的 token 经济性，英伟达把「决定用哪个工具/模型」也做成了模型。 量子位">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://www.qbitai.com/2026/12/514331.html" target="_blank" rel="noreferrer">英伟达发布 Nemotron 4 开源模型家族，主攻长程编码 Agent</a>
+                  <span class="badge cat">模型/产品</span>
+                </div>
+                <p class="summary">GTC DC 上英伟达官宣 Nemotron 4，分 Ultra / Super / Lightning 三档；Super 主攻 Coding 与长程 Agent，官方称最高 5 倍吞吐，另发 8B 的 Nemotron 3.5 Decision 专做工具与模型路由。</p>
+                <p class="hl">为什么重要：开源模型的竞争点从「跑分」转向长程 agent 的 token 经济性，英伟达把「决定用哪个工具/模型」也做成了模型。</p>
+                <div class="meta"><span>量子位</span><span>12-02 08:05</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#5B9BFF" data-src="news" data-text="亚马逊发布首个开放权重模型 ergo techcrunch 报道 amazon 推出首个开放权重模型 ergo，定位是保护企业数据；latent space 的 ainews 称其规格为 1.1t-a55b，并称其登上美国开放权重模型前列。 aws 从卖算力走到自研开放权重模型，企业私有化部署多了一个大厂选项。 hacker news / latent space（多源）">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noreferrer">亚马逊发布首个开放权重模型 Ergo</a>
+                  <span class="badge cat">模型/产品</span>
+                </div>
+                <p class="summary">TechCrunch 报道 Amazon 推出首个开放权重模型 Ergo，定位是保护企业数据；Latent Space 的 AINews 称其规格为 1.1T-A55B，并称其登上美国开放权重模型前列。</p>
+                <p class="hl">为什么重要：AWS 从卖算力走到自研开放权重模型，企业私有化部署多了一个大厂选项。</p>
+                <div class="meta"><span>Hacker News / Latent Space（多源）</span><span>12-02 01:52</span><span>HN 185 分</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#FF8A4C" data-src="news" data-text="openai 经济研究：企业对大型推理模型的请求量七个月涨三倍 openai 发布报告称，商业用户发给大型推理模型的请求量是七个月前的三倍，技术领域用户使用频率更高，且 gdpval 基准提升越快、前沿模型使用增长越快。 这是厂商首次用自家用量数据量化「能力提升 → 采用加速」的循环，也是推理算力需求的直接注脚。 openai blog">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://openai.com/index/the-demand-for-frontier-intelligence" target="_blank" rel="noreferrer">OpenAI 经济研究：企业对大型推理模型的请求量七个月涨三倍</a>
+                  <span class="badge cat">行业动态</span>
+                </div>
+                <p class="summary">OpenAI 发布报告称，商业用户发给大型推理模型的请求量是七个月前的三倍，技术领域用户使用频率更高，且 GDPval 基准提升越快、前沿模型使用增长越快。</p>
+                <p class="hl">为什么重要：这是厂商首次用自家用量数据量化「能力提升 → 采用加速」的循环，也是推理算力需求的直接注脚。</p>
+                <div class="meta"><span>OpenAI Blog</span><span>12-03 04:00</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#22D3EE" data-src="news" data-text="openai 把主动型 agent「dots」推向全球 plus 用户 dots 现在全球 plus、pro、business standard/premium 可用，并扩展到 eea、英国、瑞士，chatgpt enterprise 默认开启；它能承接持续性任务、主动发现该帮的事。 「主动型个人助理」从邀请制走向默认开启，agent 的产品形态开始从「问答」转向「长期代办」。 openai blog">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt" target="_blank" rel="noreferrer">OpenAI 把主动型 agent「dots」推向全球 Plus 用户</a>
+                  <span class="badge cat">智能体/Agent</span>
+                </div>
+                <p class="summary">dots 现在全球 Plus、Pro、Business Standard/Premium 可用，并扩展到 EEA、英国、瑞士，ChatGPT Enterprise 默认开启；它能承接持续性任务、主动发现该帮的事。</p>
+                <p class="hl">为什么重要：「主动型个人助理」从邀请制走向默认开启，agent 的产品形态开始从「问答」转向「长期代办」。</p>
+                <div class="meta"><span>OpenAI Blog</span><span>12-02 08:00</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#A06BFF" data-src="news" data-text="freehand 论文：agent harness 也逃不过「苦涩的教训」 论文提出 freehand harness，只给模型 shell、自己的记忆和一个计量表，其余全交给模型决定；在 5 个领域、3 个前沿模型家族、11 个设置上全部超过各自一方 harness，平均高 5.1 分、成本低 49%，且比其他 harness 快 17-62%。 它把 codex、claude code、gemini cli、opencode、pi、deepseek harness 放在同一张表上对比——harness 的预设正在从「拐杖」变成「笼子」。 arxiv">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="http://arxiv.org/abs/2612.02442v1" target="_blank" rel="noreferrer">Freehand 论文：agent harness 也逃不过「苦涩的教训」</a>
+                  <span class="badge cat">研究/论文</span>
+                </div>
+                <p class="summary">论文提出 Freehand harness，只给模型 shell、自己的记忆和一个计量表，其余全交给模型决定；在 5 个领域、3 个前沿模型家族、11 个设置上全部超过各自一方 harness，平均高 5.1 分、成本低 49%，且比其他 harness 快 17-62%。</p>
+                <p class="hl">为什么重要：它把 Codex、Claude Code、Gemini CLI、OpenCode、Pi、DeepSeek Harness 放在同一张表上对比——harness 的预设正在从「拐杖」变成「笼子」。</p>
+                <div class="meta"><span>arXiv</span><span>12-02 02:59（arXiv 提交）</span></div>
+              </div>
+            </article>
+            <article class="card news" style="--c:#22D3EE" data-src="news" data-text="truss：一门为「agent 写的软件」设计的编程语言 github 新项目 truss 自称是专为 agent 编写软件而设计的语言，11 月 30 日建仓，hn 讨论拿到 218 分。 当代码主要由 agent 生成，语法与约束该为谁优化，开始有人认真当成语言设计问题来做。 hacker news">
+              <div class="card-body">
+                <div class="card-top">
+                  <a class="repo" href="https://github.com/finiteloop/truss" target="_blank" rel="noreferrer">Truss：一门为「agent 写的软件」设计的编程语言</a>
+                  <span class="badge cat">智能体/Agent</span>
+                </div>
+                <p class="summary">GitHub 新项目 Truss 自称是专为 agent 编写软件而设计的语言，11 月 30 日建仓，HN 讨论拿到 218 分。</p>
+                <p class="hl">为什么重要：当代码主要由 agent 生成，语法与约束该为谁优化，开始有人认真当成语言设计问题来做。</p>
+                <div class="meta"><span>Hacker News</span><span>12-03 02:51</span><span>HN 218 分</span></div>
+              </div>
+            </article>
+            </div>
+          </section>
+    </section>
+  </main>
+
+  <footer>
+    <span>生成时间：2026-12-02T22:03:07.560Z · 数据：<code>../data/2026-12-03.json</code></span>
+    <span>Generated by OpenClaw · <a href="https://github.com/chengjiangpo/github-trending-daily-report">仓库源码</a></span>
+  </footer>
+</div>
+<script>
+(function(){
+
+  var q = document.getElementById('q');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.tbtn'));
+  var mode = 'all';
+  function applyFilter(){
+    var scope = document.querySelector('.panel.active') || document;
+    var term = (q.value || '').trim().toLowerCase();
+    scope.querySelectorAll('.card, .row').forEach(function(c){
+      var okMode = mode === 'all' || c.getAttribute('data-src') === mode;
+      var okText = !term || (c.getAttribute('data-text') || '').indexOf(term) > -1;
+      c.classList.toggle('hide', !(okMode && okText));
+    });
+    scope.querySelectorAll('.block').forEach(function(sec){
+      var holder = sec.querySelector('.grid, .board');
+      if (!holder) return;
+      sec.style.display = holder.querySelectorAll('.card:not(.hide), .row:not(.hide)').length ? '' : 'none';
+    });
+  }
+  q.addEventListener('input', applyFilter);
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      mode = b.getAttribute('data-f');
+      btns.forEach(function(x){ x.classList.toggle('on', x === b); });
+      applyFilter();
+    });
+  });
+  window.__applyFilter = applyFilter;
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>

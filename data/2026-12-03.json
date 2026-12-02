@@ -1,0 +1,447 @@
+{
+  "date": "2026-12-03",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "gh CLI 未登录，仓库与提交数据走 curl 直连 api.github.com 公共 API；GitHub Trending 页面本次抓取成功（HTTP 200，日榜与周榜均返回），星标总数另用 api.github.com/repos 逐仓核对。",
+    "Trending 日榜页面今日仅返回 16 条（GitHub 页面自身渲染结果），故用周榜补足至 20 条：kajisho5/ffmpeg-skill、n8n-io/nod、obsidianmd/obsidian-skills、alibaba/open-code-review，source 标注 weekly；周榜中与日榜重复的 stitch-skills、last30days-skill 已剔除，未重复计数。",
+    "deepseek-ai/deepseek-harness 过去 24 小时无新提交（最后一次为 2026-11-28 的 0.2.3-alpha.3 发版）；earendil-works/pi 与 anomalyco/opencode 均达到 per_page=30 上限，实际提交数可能多于所列。",
+    "AI 前沿动态：13 个源全部抓取成功，共 51 条候选（arXiv 本次正常返回 12 条）。OpenAI Blog、Google DeepMind 条目为脚本按「新增」判定，属上一次日报之后新发布；Gemini 4 Live 官方页面日期为 12 月 2 日。",
+    "所有条目均来自实际抓取结果，未做估算；星标增量为 Trending 页面自报的 stars today / this week。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-01T22:00Z，时间已换算为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 过去 24 小时无新提交",
+        "items": []
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 30 条提交（per_page 上限）· pi-env agent 与 p4 存储/归档为主线",
+        "items": [
+          {
+            "title": "feat(p2)：通过 Radius 把运行 pi-env agent 的机器当作环境",
+            "desc": "远程机器即环境",
+            "author": "Armin Ronacher",
+            "time": "12-03 05:25"
+          },
+          {
+            "title": "feat(env)：pi-env agent——服务 pi-env 会话与端口转发的 Radius relay host",
+            "desc": "新增常驻 relay 进程",
+            "author": "Armin Ronacher",
+            "time": "12-03 05:24"
+          },
+          {
+            "title": "feat(p3)：max-roam 的模型选择器按 composer spec 实现",
+            "desc": "输入框与模型选择对齐规范",
+            "author": "Ramiz Wachtler",
+            "time": "12-03 05:16"
+          },
+          {
+            "title": "docs(p4)：取消审批机制，审批与策略改为插件 hook（ERNDL-1281 取消）",
+            "desc": "权限模型改为插件化",
+            "author": "Mario Zechner",
+            "time": "12-03 05:01"
+          },
+          {
+            "title": "feat(chord)：整表读取，self.list 不带选项（ERNDL-1411）",
+            "desc": "有序数据源 API 简化",
+            "author": "Mario Zechner",
+            "time": "12-03 02:38"
+          },
+          {
+            "title": "fix(p4)：归档只接收指明其会话 agent 的活跃行",
+            "desc": "归档边界修复",
+            "author": "Mario Zechner",
+            "time": "12-03 02:27"
+          },
+          {
+            "title": "feat(p4)：workspace 的 rename 与 Opens 走自己的方法（D720）",
+            "desc": "workspace 操作显式化",
+            "author": "Mario Zechner",
+            "time": "12-03 01:37"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 30 条提交（per_page 上限）· 审批/保存策略、远程 shell、MCP 重连",
+        "items": [
+          {
+            "title": "fix(cli-rs)：策略要求的权限跳过 auto-approve（#67867）",
+            "desc": "修自动批准越过策略",
+            "author": "Aiden Cline",
+            "time": "12-03 05:59"
+          },
+          {
+            "title": "refactor(codemode)：用 psychoscript Host.observe 观测扩展调用（#67855）",
+            "desc": "Code Mode 可观测性",
+            "author": "James Long",
+            "time": "12-03 05:57"
+          },
+          {
+            "title": "feat(core)：新增实验性审批与保存策略（#67687）",
+            "desc": "工具调用权限新机制",
+            "author": "Aiden Cline",
+            "time": "12-03 05:20"
+          },
+          {
+            "title": "feat(core)：远程 shell 命令改用 worker 自己持有的输出文件（#67850）",
+            "desc": "远程执行输出隔离",
+            "author": "Kit Langton",
+            "time": "12-03 04:50"
+          },
+          {
+            "title": "fix(core)：会话过期重连后重试被中断的 MCP 调用（#67852）",
+            "desc": "MCP 调用可靠性修复",
+            "author": "Aiden Cline",
+            "time": "12-03 03:56"
+          },
+          {
+            "title": "feat(codemode)：worker handle 从 agents.start() 移到 agent.start()（#67836）",
+            "desc": "多 agent 接口收敛",
+            "author": "Adam Hearn",
+            "time": "12-03 02:21"
+          },
+          {
+            "title": "fix(core,server)：加固远程图片路径、join 边界、DO 迁移与 sandbox 规则（#67632）",
+            "desc": "安全加固合集",
+            "author": "Kit Langton",
+            "time": "12-03 00:48"
+          },
+          {
+            "title": "feat(data)：benchmark 与模型速度分享卡片（#67785）",
+            "desc": "评测结果可视化",
+            "author": "victor",
+            "time": "12-03 00:28"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 16,
+      "weekly": 4
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "elementalsouls/Claude-BugHunter",
+        "url": "https://github.com/elementalsouls/Claude-BugHunter",
+        "lang": "Python",
+        "stars": "33,053",
+        "delta": "+1,593",
+        "source": "daily",
+        "summary": "给 Claude Code 用的漏洞挖掘 skill 合集：85 个 skill、16 个 slash 命令、681 条已披露报告模式。",
+        "highlight": "仓库 2026-05 创建，已累积 3,303 fork；描述写明覆盖 24 类核心漏洞，并附企业身份与基础设施攻击矩阵。"
+      },
+      {
+        "rank": 2,
+        "repo": "obra/superpowers",
+        "url": "https://github.com/obra/superpowers",
+        "lang": "Shell",
+        "stars": "331,360",
+        "delta": "+975",
+        "source": "daily",
+        "summary": "面向编码 agent 的可组合 skills 框架与软件开发方法论。",
+        "highlight": "33.1 万星 / 2.96 万 fork，是本次榜单星标最高的 agent 技能框架；2025-10 建立，近一年持续更新。"
+      },
+      {
+        "rank": 3,
+        "repo": "HKUDS/CLI-Anything",
+        "url": "https://github.com/HKUDS/CLI-Anything",
+        "lang": "Python",
+        "stars": "69,916",
+        "delta": "+578",
+        "source": "daily",
+        "summary": "港大 HKUDS 实验室的「让所有软件都成为 agent 原生」项目，配套 CLI-Hub 分发。",
+        "highlight": "口号的落地形态是给每个软件套一层 CLI；配套站点 clianything.cc，仓库 2026-03 建立、6,558 fork。"
+      },
+      {
+        "rank": 4,
+        "repo": "jingyaogong/minimind",
+        "url": "https://github.com/jingyaogong/minimind",
+        "lang": "Python",
+        "stars": "74,774",
+        "delta": "+557",
+        "source": "daily",
+        "summary": "两小时从零训练一个 64M 参数小模型的完整教程与代码。",
+        "highlight": "7.47 万星 / 9,910 fork，2024-07 起持续维护，是中文社区最常被引用的入门级预训练实操仓库之一。"
+      },
+      {
+        "rank": 5,
+        "repo": "cursor/plugins",
+        "url": "https://github.com/cursor/plugins",
+        "lang": "TypeScript",
+        "stars": "21,056",
+        "delta": "+232",
+        "source": "daily",
+        "summary": "Cursor 官方插件规范与官方插件集合，每个插件是独立目录加 plugin.json 清单。",
+        "highlight": "2026-01 建立、2,505 fork，昨日仍有推送；官方公开插件格式，等于开放了 IDE 侧 agent 扩展标准。"
+      },
+      {
+        "rank": 6,
+        "repo": "firecrawl/firecrawl",
+        "url": "https://github.com/firecrawl/firecrawl",
+        "lang": "TypeScript",
+        "stars": "215,319",
+        "delta": "+842",
+        "source": "daily",
+        "summary": "给 agent 用的网页抓取与知识基础设施，把网站转成可用的结构化上下文。",
+        "highlight": "21.5 万星 / 1.15 万 fork；自述已从爬虫扩展为「agent 的知识基础设施」，并接入 Alexandria 内容库。"
+      },
+      {
+        "rank": 7,
+        "repo": "nginx/nginx",
+        "url": "https://github.com/nginx/nginx",
+        "lang": "C",
+        "stars": "34,255",
+        "delta": "+130",
+        "source": "daily",
+        "summary": "NGINX 开源版官方仓库。",
+        "highlight": "2015 年建立的官方仓库，8,691 fork；最后推送 2026-11-27，属常规维护节奏。"
+      },
+      {
+        "rank": 8,
+        "repo": "openvinotoolkit/openvino",
+        "url": "https://github.com/openvinotoolkit/openvino",
+        "lang": "C++",
+        "stars": "13,598",
+        "delta": "+157",
+        "source": "daily",
+        "summary": "Intel 主导的开源推理优化与部署工具包。",
+        "highlight": "覆盖 CPU/GPU/NPU 多后端的推理部署，文档站 docs.openvino.ai；昨日仍有推送，4,040 fork。"
+      },
+      {
+        "rank": 9,
+        "repo": "cathrynlavery/diagram-design",
+        "url": "https://github.com/cathrynlavery/diagram-design",
+        "lang": "HTML",
+        "stars": "77,831",
+        "delta": "+807",
+        "source": "daily",
+        "summary": "让 agent 画出「编辑级」图表的 skill，输出自包含 HTML + SVG。",
+        "highlight": "2026-04 才创建即达 7.78 万星；描述称提供 54 种图表类型，兼容 Claude Code、Codex、Copilot、Cursor、Factory Droid、Qoder、Pi 等 8 种 agent。"
+      },
+      {
+        "rank": 10,
+        "repo": "mvanhorn/last30days-skill",
+        "url": "https://github.com/mvanhorn/last30days-skill",
+        "lang": "Python",
+        "stars": "79,514",
+        "delta": "+691",
+        "source": "daily",
+        "summary": "跨 Reddit、X、YouTube、HN、Polymarket 与网页做主题调研并生成有据可依摘要的 agent skill。",
+        "highlight": "7.95 万星 / 7,252 fork；卖点是多平台交叉取证后合成 grounded summary，而非单源摘要。"
+      },
+      {
+        "rank": 11,
+        "repo": "google-labs-code/stitch-skills",
+        "url": "https://github.com/google-labs-code/stitch-skills",
+        "lang": "TypeScript",
+        "stars": "15,663",
+        "delta": "+399",
+        "source": "daily",
+        "summary": "配合 Stitch MCP server 使用的 Agent Skills 库，遵循 Agent Skills 开放标准。",
+        "highlight": "Google Labs 出品，仓库指向 stitch.withgoogle.com 的 MCP 配置文档；1,854 fork，2026-01 建立。"
+      },
+      {
+        "rank": 12,
+        "repo": "mjmirza/app-store-compliance",
+        "url": "https://github.com/mjmirza/app-store-compliance",
+        "lang": "Shell",
+        "stars": "10,567",
+        "delta": "+395",
+        "source": "daily",
+        "summary": "App Store / Google Play 过审 playbook：被拒模式、修法与提交前检查。",
+        "highlight": "2026-06 创建、876 fork；描述称收录 128 条有记录的被拒情形，并做成可执行的 pre-submission guard。"
+      },
+      {
+        "rank": 13,
+        "repo": "Tracer-Cloud/opensre",
+        "url": "https://github.com/Tracer-Cloud/opensre",
+        "lang": "Python",
+        "stars": "17,569",
+        "delta": "+303",
+        "source": "daily",
+        "summary": "面向 CI/CD 可靠性的开源 agent。",
+        "highlight": "1.76 万星 / 2,392 fork，有独立站点 opensre.com；昨日仍有推送，定位单一但明确。"
+      },
+      {
+        "rank": 14,
+        "repo": "toeverything/AFFiNE",
+        "url": "https://github.com/toeverything/AFFiNE",
+        "lang": "TypeScript",
+        "stars": "81,709",
+        "delta": "+466",
+        "source": "daily",
+        "summary": "把文档、白板与规划合一的下一代知识库，Notion + Miro 的开源替代。",
+        "highlight": "8.17 万星 / 6,130 fork，2022 年建立的老项目；主打隐私优先、可自托管、可定制。"
+      },
+      {
+        "rank": 15,
+        "repo": "XiaoYouChR/Ghost-Downloader-3",
+        "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+        "lang": "Python",
+        "stars": "23,467",
+        "delta": "+771",
+        "source": "daily",
+        "summary": "多协议下载器，自称「下载器的集大成者」。",
+        "highlight": "2.35 万星 / 1,650 fork；单日 +771，是日榜里涨幅靠前的非 AI 工具类项目。"
+      },
+      {
+        "rank": 16,
+        "repo": "zhouxiaoka/autoclip",
+        "url": "https://github.com/zhouxiaoka/autoclip",
+        "lang": "Python",
+        "stars": "20,935",
+        "delta": "+793",
+        "source": "daily",
+        "summary": "开源的 OpusClip 替代：本地优先的 AI 长视频切片工具，附带 MCP server。",
+        "highlight": "描述强调零订阅、本地运行，一个链接即可出片；2.09 万星 / 2,930 fork。"
+      },
+      {
+        "rank": 17,
+        "repo": "kajisho5/ffmpeg-skill",
+        "url": "https://github.com/kajisho5/ffmpeg-skill",
+        "lang": "Python",
+        "stars": "13,693",
+        "delta": "+2,804",
+        "source": "weekly",
+        "summary": "给编码 agent 用的本地视频编辑器：41 个 FFmpeg 工具，配机器可读契约与 MCP server。",
+        "highlight": "周榜 +2,804 为本次全场最高；2026-09 建立，已发到 npm（ffmpeg-skill），1,086 fork。"
+      },
+      {
+        "rank": 18,
+        "repo": "n8n-io/nod",
+        "url": "https://github.com/n8n-io/nod",
+        "lang": "TypeScript",
+        "stars": "6,231",
+        "delta": "+2,504",
+        "source": "weekly",
+        "summary": "n8n 出品的开源个人 agent，有自己的「电脑」，在真实网站上替你办事。",
+        "highlight": "周榜 +2,504；描述称追发票、准备通话、取消试用都在真实网站完成，跑在本机、用自选模型，动手前会先问。"
+      },
+      {
+        "rank": 19,
+        "repo": "obsidianmd/obsidian-skills",
+        "url": "https://github.com/obsidianmd/obsidian-skills",
+        "lang": "Shell",
+        "stars": "55,841",
+        "delta": "+1,935",
+        "source": "weekly",
+        "summary": "教 agent 使用 Obsidian 与 Markdown、Bases、JSON Canvas 等开放格式的 skills 集合。",
+        "highlight": "5.58 万星 / 3,951 fork，由 Obsidian 官方组织维护；周榜 +1,935。"
+      },
+      {
+        "rank": 20,
+        "repo": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "lang": "Go",
+        "stars": "57,893",
+        "delta": "+1,761",
+        "source": "weekly",
+        "summary": "阿里开源的代码审查工具：确定性流水线 + LLM Agent 的混合架构。",
+        "highlight": "5.79 万星 / 4,673 fork；描述称在阿里规模上久经考验，并提供独立站点 open-codereview.ai。"
+      }
+    ]
+  },
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（arXiv 按索引滞后回看至 96 小时）· 已单列「智能体/Agent」分类",
+    "sourcesUsed": [
+      "Hacker News",
+      "arXiv",
+      "OpenAI Blog",
+      "Google DeepMind",
+      "Google Blog",
+      "量子位",
+      "Latent Space",
+      "GitHub Releases(agent 生态)",
+      "GitHub AI/ML Blog"
+    ],
+    "items": [
+      {
+        "category": "release",
+        "title": "Google 发布 Gemini 4 Live 与 Live Translate",
+        "summary": "Google 推出面向实时语音的 Gemini 4 Live 与 Gemini 4 Live Translate：延迟更低、支持 70+ 语言实时翻译与 2,000+ 种声音，即日起在 Gemini App、Google Translate、AI Studio 可用。",
+        "why": "实时语音与同传是 agent 的原生交互层，Google 同时把它排进了 12 月 10 日发布的智能眼镜。",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "source": "Google DeepMind / Google Blog（多源）",
+        "time": "12-02（官方）",
+        "heat": "HN 145 分"
+      },
+      {
+        "category": "release",
+        "title": "英伟达发布 Nemotron 4 开源模型家族，主攻长程编码 Agent",
+        "summary": "GTC DC 上英伟达官宣 Nemotron 4，分 Ultra / Super / Lightning 三档；Super 主攻 Coding 与长程 Agent，官方称最高 5 倍吞吐，另发 8B 的 Nemotron 3.5 Decision 专做工具与模型路由。",
+        "why": "开源模型的竞争点从「跑分」转向长程 agent 的 token 经济性，英伟达把「决定用哪个工具/模型」也做成了模型。",
+        "url": "https://www.qbitai.com/2026/12/514331.html",
+        "source": "量子位",
+        "time": "12-02 08:05",
+        "heat": ""
+      },
+      {
+        "category": "release",
+        "title": "亚马逊发布首个开放权重模型 Ergo",
+        "summary": "TechCrunch 报道 Amazon 推出首个开放权重模型 Ergo，定位是保护企业数据；Latent Space 的 AINews 称其规格为 1.1T-A55B，并称其登上美国开放权重模型前列。",
+        "why": "AWS 从卖算力走到自研开放权重模型，企业私有化部署多了一个大厂选项。",
+        "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+        "source": "Hacker News / Latent Space（多源）",
+        "time": "12-02 01:52",
+        "heat": "HN 185 分"
+      },
+      {
+        "category": "industry",
+        "title": "OpenAI 经济研究：企业对大型推理模型的请求量七个月涨三倍",
+        "summary": "OpenAI 发布报告称，商业用户发给大型推理模型的请求量是七个月前的三倍，技术领域用户使用频率更高，且 GDPval 基准提升越快、前沿模型使用增长越快。",
+        "why": "这是厂商首次用自家用量数据量化「能力提升 → 采用加速」的循环，也是推理算力需求的直接注脚。",
+        "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+        "source": "OpenAI Blog",
+        "time": "12-03 04:00",
+        "heat": ""
+      },
+      {
+        "category": "agent",
+        "title": "OpenAI 把主动型 agent「dots」推向全球 Plus 用户",
+        "summary": "dots 现在全球 Plus、Pro、Business Standard/Premium 可用，并扩展到 EEA、英国、瑞士，ChatGPT Enterprise 默认开启；它能承接持续性任务、主动发现该帮的事。",
+        "why": "「主动型个人助理」从邀请制走向默认开启，agent 的产品形态开始从「问答」转向「长期代办」。",
+        "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+        "source": "OpenAI Blog",
+        "time": "12-02 08:00",
+        "heat": ""
+      },
+      {
+        "category": "research",
+        "title": "Freehand 论文：agent harness 也逃不过「苦涩的教训」",
+        "summary": "论文提出 Freehand harness，只给模型 shell、自己的记忆和一个计量表，其余全交给模型决定；在 5 个领域、3 个前沿模型家族、11 个设置上全部超过各自一方 harness，平均高 5.1 分、成本低 49%，且比其他 harness 快 17-62%。",
+        "why": "它把 Codex、Claude Code、Gemini CLI、OpenCode、Pi、DeepSeek Harness 放在同一张表上对比——harness 的预设正在从「拐杖」变成「笼子」。",
+        "url": "http://arxiv.org/abs/2612.02442v1",
+        "source": "arXiv",
+        "time": "12-02 02:59（arXiv 提交）",
+        "heat": ""
+      },
+      {
+        "category": "agent",
+        "title": "Truss：一门为「agent 写的软件」设计的编程语言",
+        "summary": "GitHub 新项目 Truss 自称是专为 agent 编写软件而设计的语言，11 月 30 日建仓，HN 讨论拿到 218 分。",
+        "why": "当代码主要由 agent 生成，语法与约束该为谁优化，开始有人认真当成语言设计问题来做。",
+        "url": "https://github.com/finiteloop/truss",
+        "source": "Hacker News",
+        "time": "12-03 02:51",
+        "heat": "HN 218 分"
+      }
+    ]
+  },
+  "observation": [
+    "「给 agent 装手艺」仍是榜单主旋律：20 个席位里 Claude-BugHunter、superpowers、diagram-design、last30days-skill、stitch-skills、app-store-compliance、ffmpeg-skill、obsidian-skills、cursor/plugins 等近半是 skill / plugin / MCP 形态，竞争点已经从模型能力移到「装什么、怎么装」。",
+    "涨得最猛的是最具体的工具：ffmpeg-skill 周榜 +2,804、n8n 的 nod +2,504——一个是把 41 个 FFmpeg 操作包成机器可读契约，一个是「有自己的电脑、动手前先问」的个人 agent，越是边界清晰越容易被 star。",
+    "harness 本身开始被当成研究对象：Freehand 论文把 Codex、Claude Code、Gemini CLI、OpenCode、Pi、DeepSeek Harness 放进同一组对照，结论是「少给预设、多给自由」更强——这正是本日报长期跟踪的三个仓库所处的战场。",
+    "基础设施与部署侧没有退场：nginx、openvino 稳定在榜，firecrawl 继续做 agent 的「互联网眼睛」，说明落地卡点仍在数据可达性与推理成本。",
+    "交互层在换代：Gemini 4 Live 把实时语音、70+ 语言同传和 2,000+ 声音推到台前，并直接排进智能眼镜的发布节奏，语音正从「输入方式」变成 agent 的常驻通道。"
+  ]
+}
