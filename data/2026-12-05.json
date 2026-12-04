@@ -1,0 +1,441 @@
+{
+  "date": "2026-12-05",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "gh CLI 未登录，仓库与提交数据走 curl 直连 api.github.com 公共 API；GitHub Trending 页面本次抓取成功（HTTP 200），日榜返回 10 条、周榜返回 14 条。",
+    "日榜只有 10 条，按周榜顺序补入 10 个未在日榜出现的项目，source 标 weekly；周榜中的 cursor/plugins 与日榜重复，已剔除不重复计数，合计 20 条。",
+    "deepseek-ai/deepseek-harness 过去 24 小时无新提交（仓库 pushed_at 为 2026-11-28）；earendil-works/pi 与 anomalyco/opencode 均达到 per_page=30 上限，实际提交可能更多，简报只挑功能/修复类主要提交。",
+    "AI 前沿动态：13 个源全部抓取成功，共 51 条候选（arXiv 本次正常返回，未触发限流）；Anthropic News、Google DeepMind、Google AI Blog、CrewAI Blog、GitHub AI/ML Blog 本次无新增条目。",
+    "OpenAI Blog 条目为脚本按「新增」判定，属上一次日报之后新发布，按规则保留，不受 24 小时窗口限制。",
+    "MiniMax M4 一条来自量子位实测稿，原文打不开（解析到内网地址被拦截），仅依据候选里的标题与摘要写「3T 级开源旗舰」这一说法，未补充参数与权重细节。",
+    "OpenAI 融资/营收承压一条合并了 Hacker News 上的 Futurism、The Guardian 两篇与量子位同题报道，source 记为多源；具体数字以原文为准，本条未复述未经核实的金额。",
+    "星标数与日增/周增均取自 Trending 页面当次渲染结果，未做估算；andrewyng/openworker 与 anthropics/formal-math 页面无简介，功能描述取自各自 README。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-03T22:00Z，时间已换算为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 过去 24 小时无新提交",
+        "items": []
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 30 条提交（per_page 上限）· p4 的密钥架构收口与人员/owner 列表为主线",
+        "items": [
+          {
+            "title": "不可读凭据不再阻塞 provider 恢复",
+            "desc": "ERNDL-1282 收尾，坏凭据只跳过不拖死恢复流程",
+            "author": "Caren Thomas",
+            "time": "12-05 01:14"
+          },
+          {
+            "title": "只刷新已结算的 provider 凭据",
+            "desc": "避免刷新过程中把未落盘的凭据覆盖",
+            "author": "Caren Thomas",
+            "time": "12-05 00:58"
+          },
+          {
+            "title": "跨 provider 重载保留待处理凭据",
+            "desc": "重载不再丢进行中的授权状态",
+            "author": "Caren Thomas",
+            "time": "12-05 00:12"
+          },
+          {
+            "title": "密钥架构文档定稿",
+            "desc": "ERNDL-1282 的文档侧收口",
+            "author": "Caren Thomas",
+            "time": "12-04 18:35"
+          },
+          {
+            "title": "所有人员列表都显示 owner",
+            "desc": "PartyRow.owner 标记，人员页不再隐藏所有者",
+            "author": "Mario Zechner",
+            "time": "12-04 18:25"
+          },
+          {
+            "title": "Guests 分组的 tick 行纳入计数",
+            "desc": "以 Everyone here 为上限，按分组默认值取行",
+            "author": "Mario Zechner",
+            "time": "12-04 19:03"
+          },
+          {
+            "title": "agent 写入时 transcript 只占已测量空间",
+            "desc": "流式行的估算只计自身文本，避免尾部抖动",
+            "author": "Mario Zechner",
+            "time": "12-04 18:15"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 30 条提交（per_page 上限）· Code Mode 可恢复执行、MCP 清理与机器文件路由",
+        "items": [
+          {
+            "title": "Code Mode 脚本可在重启后恢复",
+            "desc": "挂起的脚本从快照续跑（#68172）",
+            "author": "James Long",
+            "time": "12-05 03:44"
+          },
+          {
+            "title": "durable agent() 子任务随脚本续跑存活",
+            "desc": "脚本恢复时不再杀掉子 agent（#68338）",
+            "author": "James Long",
+            "time": "12-05 03:51"
+          },
+          {
+            "title": "MCP server 消失后清掉其已存工具",
+            "desc": "断开即删，避免调用幽灵工具（#68357）",
+            "author": "Aiden Cline",
+            "time": "12-05 03:50"
+          },
+          {
+            "title": "无终端 ticket 也能宣告 Code Mode 交接",
+            "desc": "handoff 信号与 ticket 解耦（#68329）",
+            "author": "James Long",
+            "time": "12-05 03:52"
+          },
+          {
+            "title": "/api/shell 按 cwd 指定的机器执行",
+            "desc": "shell 命令跟随工作目录落到对应主机（#68368）",
+            "author": "James Long",
+            "time": "12-05 05:25"
+          },
+          {
+            "title": "TUI 渲染行内与 Markdown 数学公式",
+            "desc": "终端里直接显示公式（#68341）",
+            "author": "opencode-agent[bot]",
+            "time": "12-05 02:10"
+          },
+          {
+            "title": "机器文件走签名 ticket URL",
+            "desc": "媒体文件用签名链接读取（#68279）",
+            "author": "Sebastian",
+            "time": "12-05 00:35"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 10,
+      "weekly": 10
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills",
+        "lang": "Shell",
+        "stars": "339,453",
+        "delta": "+743",
+        "source": "daily",
+        "summary": "作者从自己的 .agents 目录直接导出的工程用 skill 集合。",
+        "highlight": "日榜第一，单日 +743；「把 agent 技能目录原样开源」成了新的仓库形态。"
+      },
+      {
+        "rank": 2,
+        "repo": "bitcoin/bitcoin",
+        "url": "https://github.com/bitcoin/bitcoin",
+        "lang": "C++",
+        "stars": "90,997",
+        "delta": "+47",
+        "source": "daily",
+        "summary": "Bitcoin Core 的集成与暂存仓库。",
+        "highlight": "老牌基础设施仍在日榜前列，单日 +47，热度不靠 AI 话题。"
+      },
+      {
+        "rank": 3,
+        "repo": "thesysdev/openui",
+        "url": "https://github.com/thesysdev/openui",
+        "lang": "TypeScript",
+        "stars": "17,122",
+        "delta": "+222",
+        "source": "daily",
+        "summary": "面向生成式 UI 的开放标准，让模型输出可渲染的界面描述。",
+        "highlight": "把自己定位为「Open Standard」而非单一组件库，单日 +222。"
+      },
+      {
+        "rank": 4,
+        "repo": "andrewyng/openworker",
+        "url": "https://github.com/andrewyng/openworker",
+        "lang": "Python",
+        "stars": "20,370",
+        "delta": "+291",
+        "source": "daily",
+        "summary": "OpenWorker 桌面应用 + Harness SDK：日常办公用现成 app，也可用 SDK 自建 agent 桌面/Web 应用。",
+        "highlight": "README 写明可自带云端或本地模型，并按 agent 逐项设置权限与需人工批准的动作。"
+      },
+      {
+        "rank": 5,
+        "repo": "Universidade-Livre/ciencia-da-computacao",
+        "url": "https://github.com/Universidade-Livre/ciencia-da-computacao",
+        "lang": "",
+        "stars": "21,292",
+        "delta": "+58",
+        "source": "daily",
+        "summary": "葡萄牙语的计算机科学自学路线与课程资源合集。",
+        "highlight": "非 AI 项目里少见的长期霸榜者，靠课程清单而非代码取胜。"
+      },
+      {
+        "rank": 6,
+        "repo": "ravindu644/Droidspaces-OSS",
+        "url": "https://github.com/ravindu644/Droidspaces-OSS",
+        "lang": "Kotlin",
+        "stars": "3,046",
+        "delta": "+134",
+        "source": "daily",
+        "summary": "Android 与 Linux 上类 LXC 的轻量容器运行时，可原生跑完整 Linux 发行版。",
+        "highlight": "3,046 星的小体量项目单日 +134，涨幅比例在日榜里最高。"
+      },
+      {
+        "rank": 7,
+        "repo": "Infisical/infisical",
+        "url": "https://github.com/Infisical/infisical",
+        "lang": "TypeScript",
+        "stars": "31,295",
+        "delta": "+102",
+        "source": "daily",
+        "summary": "开源密钥、证书与访问管理平台，简介已把 AI agent 列为保护对象。",
+        "highlight": "「给 agent 发凭据」正在变成密钥管理产品的标准需求。"
+      },
+      {
+        "rank": 8,
+        "repo": "cursor/plugins",
+        "url": "https://github.com/cursor/plugins",
+        "lang": "TypeScript",
+        "stars": "21,636",
+        "delta": "+279",
+        "source": "daily",
+        "summary": "Cursor 的插件规范与官方插件集合。",
+        "highlight": "规范与官方插件同仓发布，编辑器侧也在抢 agent 扩展的分发口。"
+      },
+      {
+        "rank": 9,
+        "repo": "ChromeDevTools/chrome-devtools-mcp",
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "lang": "TypeScript",
+        "stars": "60,575",
+        "delta": "+156",
+        "source": "daily",
+        "summary": "把 Chrome DevTools 能力通过 MCP 暴露给编码 agent。",
+        "highlight": "官方维护、6 万星，浏览器调试成为 agent 可调用工具里的常备项。"
+      },
+      {
+        "rank": 10,
+        "repo": "TauricResearch/TradingAgents",
+        "url": "https://github.com/TauricResearch/TradingAgents",
+        "lang": "TypeScript",
+        "stars": "125,043",
+        "delta": "+212",
+        "source": "daily",
+        "summary": "面向「agent 化金融研究」的多智能体交易研究框架。",
+        "highlight": "12.5 万星、单日 +212，垂直领域多智能体仍是吸星主力。"
+      },
+      {
+        "rank": 11,
+        "repo": "anthropics/formal-math",
+        "url": "https://github.com/anthropics/formal-math",
+        "lang": "Lean",
+        "stars": "1,906",
+        "delta": "+757",
+        "source": "weekly",
+        "summary": "Anthropic 发布的 Lean 4 机器可验证形式化项目集合，按 Palomar 提交模板组织。",
+        "highlight": "README 列出 zeta23（Riemann zeta 超过三分之二零点单根且落在临界线）等项目，周增 757 接近总星数的四成。"
+      },
+      {
+        "rank": 12,
+        "repo": "p-e-w/heretic",
+        "url": "https://github.com/p-e-w/heretic",
+        "lang": "Python",
+        "stars": "45,468",
+        "delta": "+2,043",
+        "source": "weekly",
+        "summary": "免训练的语言模型改造工具：去审查、压 slop、降低讨好倾向。",
+        "highlight": "简介直接写「training-free」，周增 +2,043。"
+      },
+      {
+        "rank": 13,
+        "repo": "elementalsouls/Claude-BugHunter",
+        "url": "https://github.com/elementalsouls/Claude-BugHunter",
+        "lang": "Python",
+        "stars": "35,253",
+        "delta": "+10,237",
+        "source": "weekly",
+        "summary": "给 Claude Code 用的漏洞挖掘 skill 合集：85 个 skill、16 个 slash 命令、681 条披露报告模式。",
+        "highlight": "周增 +10,237，是本周榜单里绝对增量最大的项目。"
+      },
+      {
+        "rank": 14,
+        "repo": "zhouxiaoka/autoclip",
+        "url": "https://github.com/zhouxiaoka/autoclip",
+        "lang": "Python",
+        "stars": "22,061",
+        "delta": "+4,778",
+        "source": "weekly",
+        "summary": "本地优先的 AI 视频切片工具，开源版 OpusClip 替代，自带 MCP server。",
+        "highlight": "强调零订阅、本地运行，周增 +4,778。"
+      },
+      {
+        "rank": 15,
+        "repo": "mvanhorn/last30days-skill",
+        "url": "https://github.com/mvanhorn/last30days-skill",
+        "lang": "Python",
+        "stars": "80,660",
+        "delta": "+4,623",
+        "source": "weekly",
+        "summary": "跨 Reddit、X、YouTube、TikTok 等平台做主题调研的 agent skill。",
+        "highlight": "自称「#1 agentic social search engine」，靠 skill 形态周增 +4,623。"
+      },
+      {
+        "rank": 16,
+        "repo": "HKUDS/CLI-Anything",
+        "url": "https://github.com/HKUDS/CLI-Anything",
+        "lang": "Python",
+        "stars": "70,951",
+        "delta": "+4,253",
+        "source": "weekly",
+        "summary": "「让所有软件都变成 agent 原生」：把 CLI 能力包装给 agent 使用，并配套 CLI-Hub。",
+        "highlight": "口号与 CLI-Hub 站点同时给出，周增 +4,253。"
+      },
+      {
+        "rank": 17,
+        "repo": "obra/superpowers",
+        "url": "https://github.com/obra/superpowers",
+        "lang": "Shell",
+        "stars": "332,795",
+        "delta": "+6,302",
+        "source": "weekly",
+        "summary": "面向编码 agent 的可组合 skills 框架与开发方法论。",
+        "highlight": "33.2 万星仍是同类第一梯队，周增 +6,302 说明方法论型仓库没退潮。"
+      },
+      {
+        "rank": 18,
+        "repo": "google-labs-code/stitch-skills",
+        "url": "https://github.com/google-labs-code/stitch-skills",
+        "lang": "TypeScript",
+        "stars": "16,454",
+        "delta": "+2,852",
+        "source": "weekly",
+        "summary": "配合 Stitch MCP server 使用的 Agent Skills 库，遵循 Agent Skills 规范。",
+        "highlight": "从周榜次席掉到第 18，仍单周 +2,852，说明官方 skill 库有持续需求。"
+      },
+      {
+        "rank": 19,
+        "repo": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "lang": "TypeScript",
+        "stars": "156,362",
+        "delta": "+14,192",
+        "source": "weekly",
+        "summary": "用自有订阅批量跑 bot 舰队的工具，支持 Claude Code、Grok、Codex 等。",
+        "highlight": "周增 +14,192，是本周第二大增量，15.6 万星。"
+      },
+      {
+        "rank": 20,
+        "repo": "yc-software/qm",
+        "url": "https://github.com/yc-software/qm",
+        "lang": "TypeScript",
+        "stars": "16,258",
+        "delta": "+436",
+        "source": "weekly",
+        "summary": "面向团队的多人在线 agent harness。",
+        "highlight": "YC 软件线出品，「多人共用一套 agent 运行时」开始产品化。"
+      }
+    ]
+  },
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（官方博客按「新增」判定，不受 24 小时限制；arXiv 回看 96 小时内的提交）· 已单列「智能体/Agent」分类",
+    "sourcesUsed": [
+      "Hacker News",
+      "OpenAI Blog",
+      "arXiv",
+      "GitHub Releases(agent 生态)",
+      "Latent Space",
+      "量子位"
+    ],
+    "items": [
+      {
+        "category": "release",
+        "title": "量子位实测 MiniMax M4：3T 级开源旗舰正面对标硅谷",
+        "summary": "量子位发布 MiniMax M4 的深度实测，标题称其为 3T 级开源旗舰、并称「撕碎算力封锁」，正面对标硅谷前沿模型。",
+        "why": "若 3T 级开源权重真能落地，开源阵营与闭源前沿的参数/能力差距会再被压一轮。",
+        "url": "https://www.qbitai.com/2026/12/515034.html",
+        "source": "量子位",
+        "time": "12-04 16:56",
+        "heat": "量子位实测"
+      },
+      {
+        "category": "industry",
+        "title": "OpenAI 营收不及预期传闻发酵，科技股遭抛售",
+        "summary": "多家媒体同日报道 OpenAI 未达营收目标、融资不顺，Futurism 引述「泡沫里的空气被放出来了」，Guardian 称相关担忧直接触发科技股抛售，量子位同题跟进。",
+        "why": "市场开始用收入而非模型能力给 AI 公司定价，融资环境收紧会传导到算力与人才投入。",
+        "url": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off",
+        "source": "Hacker News / Futurism / The Guardian / 量子位（多源）",
+        "time": "12-04 13:52（Guardian）",
+        "heat": "HN 350 分 + 231 分（两帖）"
+      },
+      {
+        "category": "industry",
+        "title": "OpenAI 向加州公共部门开放 ChatGPT Enterprise 优惠",
+        "summary": "加州州与地方机构可免每用户月平台费使用 ChatGPT Enterprise，用量另享五折，需按流程申请报价。",
+        "why": "政府成为大模型厂商的规模化渠道，采购与数据合规条款会被其他地区照抄。",
+        "url": "https://openai.com/index/expanding-ai-access-california-government",
+        "source": "OpenAI Blog",
+        "time": "12-05 00:00（官方新增）",
+        "heat": "官方发布"
+      },
+      {
+        "category": "agent",
+        "title": "OpenAI Agents SDK v1.0.0-alpha.4：自定义指令替换 Codex 基础提示",
+        "summary": "给 Agent 传 instructions 时默认替换 Codex 基础提示；设 instructions_mode=\"codex\" 才像 alpha.3 那样追加；本版还加了 finish 校验等改动。",
+        "why": "agent 的提示拼装从「固定底座 + 追加」变成可切换策略，直接影响行为可复现性。",
+        "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4",
+        "source": "GitHub Releases",
+        "time": "12-04 11:46",
+        "heat": "新版发布"
+      },
+      {
+        "category": "research",
+        "title": "Agentic Geometric Perception：让 agent 自己组合几何感知工具",
+        "summary": "论文把几何感知（从图像/视频恢复 3D 结构与运动）交给 agent：动态组合工具、检查中间结果、按场景证据调整策略，而不是走固定流水线。",
+        "why": "agent 的价值从「调用一次模型」转向「按证据编排异构工具」，这是三维视觉这类脏数据的现实解法。",
+        "url": "http://arxiv.org/abs/2612.06322v1",
+        "source": "arXiv",
+        "time": "12-04 02:59（12-03 提交）",
+        "heat": "新论文"
+      },
+      {
+        "category": "agent",
+        "title": "Learning to Learn Experiential Knowledge：把任务轨迹沉淀成可复用经验",
+        "summary": "研究「经验知识积累」：把此前的任务轨迹转成自由文本形式的可复用知识以提升后续任务；作者指出单靠 memory harness 与 workflow 不够，模型常抽象不出规则与流程。",
+        "why": "agent 记忆的关键不在存多少，而在能否从轨迹里抽出可迁移的规则。",
+        "url": "http://arxiv.org/abs/2612.06319v1",
+        "source": "arXiv",
+        "time": "12-04 02:59（12-03 提交）",
+        "heat": "新论文"
+      },
+      {
+        "category": "industry",
+        "title": "Cognition 估值 78B、Baseten 30B：bot 赛道单日吸金超 60 亿美元",
+        "summary": "Latent Space 的 AINews 记录 12 月 3 日两笔大额融资：Devin 背后的 Cognition 估值达 780 亿美元，推理服务商 Baseten 达 300 亿美元，合计融资逾 60 亿美元。",
+        "why": "资本正同时押注「做 agent 的」和「给 agent 供推理的」，应用层与算力层估值一起抬升。",
+        "url": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
+        "source": "Latent Space",
+        "time": "12-04 12:47",
+        "heat": "AINews"
+      }
+    ]
+  },
+  "observation": [
+    "榜单几乎被「给 agent 装能力」占满：20 个席位里 15 个是 skill / plugin / MCP / harness 形态，从漏洞挖掘、社会调研、视频切片到浏览器调试，竞争点仍是装什么、怎么装。",
+    "与此同时「让 agent 可管」在补课：opencode 一天内把 Code Mode 做成可跨重启恢复的持久执行、MCP server 消失即清工具；pi 则把凭据刷新与人员权限收口到可测的状态机。",
+    "官方开始亲自下场做 skill 与形式化：Google 的 stitch-skills、Anthropic 的 formal-math（含 Riemann zeta 零点结果）同周上榜，说明「官方出规范 + 官方出样例」正在替代社区自发整理。",
+    "资本侧给出另一条信号：Cognition 78B、Baseten 30B 的单日融资，与 OpenAI 营收不及预期引发的抛售同时出现——钱在从「通用模型公司」转向「能交付结果的 agent 与推理基础设施」。",
+    "模型侧，MiniMax M4 被国内媒体按 3T 级开源旗舰实测，开源与闭源的能力差距仍是每天都要重算一遍的问题。"
+  ]
+}
