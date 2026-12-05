@@ -1,0 +1,470 @@
+{
+  "date": "2026-12-06",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "gh CLI 未登录，仓库元数据与提交走 curl 直连 api.github.com；GitHub Trending 日榜抓取成功（14 条），周榜首次请求 TLS 握手失败，改用 HTTP/1.1 重试后成功（13 条），补入 6 个日榜未出现的项目并标 source=weekly，合计 20 条。",
+    "deepseek-ai/deepseek-harness 24h 内 11 条提交；earendil-works/pi 与 anomalyco/opencode 均触到 per_page=30 上限，真实提交数可能更多，简报只挑功能/修复类主要提交，跳过 CI、测试微调与格式噪音。",
+    "AI 前沿动态：13 个源中 12 个抓取成功，共 55 条候选；Google AI Blog 抓取失败（fetch failed），其余失败源为 0 条新增（Google DeepMind、CrewAI Blog、GitHub AI/ML Blog 本次无新增条目）。",
+    "OpenAI Blog、Anthropic News 条目由脚本按「新增」判定，属上次日报之后新发布，按规则保留、不受 24 小时窗口限制；Anthropic 无官方 RSS，走 /news 新 slug 发现。",
+    "密码学联合声明一条合并了 OpenAI Blog、Hacker News（指向 anthropic.com 原文）与 Simon Willison 三个来源；四维光滑庞加莱猜想一条合并 Hacker News 与量子位两源，故 source 记为多源。",
+    "arXiv 候选本次发布时间均为 12-04 提交批次，未做单篇深读，本次未选入 AI 动态条目。",
+    "Trending 星标数与日增/周增取自页面当次渲染；anthropics/formal-math 无仓库简介，仅按 Lean 语言与榜单数据描述，未补充功能细节。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-04T22:00Z，时间已换算为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 24h 内 11 条提交 · 0.2.3-alpha.4 发版与 message-feedback 解析修复",
+        "items": [
+          {
+            "title": "发布 dsh 0.2.3-alpha.4",
+            "desc": "合并 PR #9900，release 分支合入 master",
+            "author": "imccyu",
+            "time": "12-05 20:54"
+          },
+          {
+            "title": "导入会话改为每条会话一个短生命周期 Agent",
+            "desc": "deepseek-chat-import 不再复用长驻 Agent，并补 Session 测试",
+            "author": "imccyu",
+            "time": "12-05 20:05"
+          },
+          {
+            "title": "修复 message-feedback 的 Session 解析",
+            "desc": "合并 PR #9897，feedback 服务内解析活跃 Session，子代理场景可定位",
+            "author": "imccyu",
+            "time": "12-05 17:15"
+          },
+          {
+            "title": "SDK feedback 生产者按 wire id 回传",
+            "desc": "快照侧改用消息 wire id 调用反馈，避免 id 错位",
+            "author": "imccyu",
+            "time": "12-05 16:51"
+          },
+          {
+            "title": "vendor 依赖批次升级",
+            "desc": "cordis 4.2.0-alpha.3、cosmokit 1.10.0-alpha.3、element 0.3.1-alpha.3 等",
+            "author": "imccyu",
+            "time": "12-05 14:01"
+          },
+          {
+            "title": "forge review 窗口控制修复",
+            "desc": "合并 PR #9858",
+            "author": "LegGasai",
+            "time": "12-05 13:45"
+          }
+        ]
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 30 条提交（per_page 上限）· p4 登录状态机跨 macOS/Windows 收口 + chord 引用生命周期",
+        "items": [
+          {
+            "title": "上下文溢出测试改用 mistral-large-2512",
+            "desc": "ERNDL-1537，测试指向 OpenRouter 的 mistralai/mistral-large-2512",
+            "author": "Mario Zechner",
+            "time": "12-06 04:26"
+          },
+          {
+            "title": "CI 在分支删除时清理 preview refs",
+            "desc": "避免预览环境残留引用",
+            "author": "Christian Klotz",
+            "time": "12-05 20:35"
+          },
+          {
+            "title": "p4 Windows 窗口恢复改为共享状态表",
+            "desc": "ERNDL-1085，恢复流程不再终止整个 app",
+            "author": "Christian Klotz",
+            "time": "12-05 16:46"
+          },
+          {
+            "title": "p4 登录做成显式状态机",
+            "desc": "macOS 与 Windows 共用一张状态表，signedOut 经 host bridge 上报",
+            "author": "Christian Klotz",
+            "time": "12-05 08:11"
+          },
+          {
+            "title": "chord 引用消失后保留最后状态",
+            "desc": "ERNDL-1536，同步读取仍拿到最后一次状态，配套文档与多轮 review 修复",
+            "author": "Mario Zechner",
+            "time": "12-05 08:47"
+          },
+          {
+            "title": "target-api 引入类型化 id 方案",
+            "desc": "IdOf/brand 命名规则与测试约定写入文档",
+            "author": "Mario Zechner",
+            "time": "12-05 19:50"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 30 条提交（per_page 上限）· v2.4.5 发版，内置 models.dev 数据与音视频输入",
+        "items": [
+          {
+            "title": "发布 v2.4.5",
+            "desc": "release 提交 #68396",
+            "author": "github-actions[bot]",
+            "time": "12-05 08:26"
+          },
+          {
+            "title": "automation 运行中状态可见",
+            "desc": "#68521，点 Run now 后显示执行中",
+            "author": "Gianmarco",
+            "time": "12-06 05:01"
+          },
+          {
+            "title": "Google 改用 GEMINI_API_KEY",
+            "desc": "#68544，修正 provider 鉴权变量",
+            "author": "Aiden Cline",
+            "time": "12-06 04:43"
+          },
+          {
+            "title": "providers 内置 models.dev 模型数据",
+            "desc": "#68242，模型清单随包分发，减少运行时拉取",
+            "author": "Aiden Cline",
+            "time": "12-06 02:16"
+          },
+          {
+            "title": "支持读取音频与视频文件",
+            "desc": "#68388/#68384，为接受多模态输入的模型识别并读取音视频",
+            "author": "Aiden Cline",
+            "time": "12-06 02:09"
+          },
+          {
+            "title": "CLI 实验性 automations 对话框",
+            "desc": "#68499，同时改进模型选择器与分组头折叠",
+            "author": "Simon Klee",
+            "time": "12-06 01:34"
+          },
+          {
+            "title": "peer link 撤销改为可中断安全",
+            "desc": "#68425，回复时清理 endedLinks",
+            "author": "Kit Langton",
+            "time": "12-05 12:13"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 14,
+      "weekly": 6
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "Infisical/infisical",
+        "url": "https://github.com/Infisical/infisical",
+        "lang": "TypeScript",
+        "stars": "31,900",
+        "delta": "+513",
+        "source": "daily",
+        "summary": "开源密钥、证书与访问管理平台，简介里把 AI agent 也列为保护对象。",
+        "highlight": "日榜第一，单日 +513；把 agent 凭证纳入 secrets 管理，是今年新增的需求面。"
+      },
+      {
+        "rank": 2,
+        "repo": "jundot/omlx",
+        "url": "https://github.com/jundot/omlx",
+        "lang": "Python",
+        "stars": "24,443",
+        "delta": "+75",
+        "source": "daily",
+        "summary": "面向 Apple Silicon 的 LLM 推理服务，支持连续批处理与 SSD 缓存，并带管理界面。",
+        "highlight": "在 Mac 本地跑推理的细分赛道仍有人做，日增 +75 说明需求稳定但不算爆发。"
+      },
+      {
+        "rank": 3,
+        "repo": "unslothai/unsloth",
+        "url": "https://github.com/unslothai/unsloth",
+        "lang": "Python",
+        "stars": "81,164",
+        "delta": "+175",
+        "source": "daily",
+        "summary": "本地运行与训练 LLM/扩散模型的 UI，支持 GGUF、MLX、Qwen4、DeepSeek 等格式与模型。",
+        "highlight": "老牌微调工具转做本地 UI，单日 +175；模型格式兼容性仍是它的护城河。"
+      },
+      {
+        "rank": 4,
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills",
+        "lang": "Shell",
+        "stars": "340,416",
+        "delta": "+1,117",
+        "source": "daily",
+        "summary": "作者把自己 .agents 目录里的工程技能原样开源。",
+        "highlight": "日榜第二、单日 +1,117；把 agent skill 目录当仓库发布已成固定形态。"
+      },
+      {
+        "rank": 5,
+        "repo": "bitcoin/bitcoin",
+        "url": "https://github.com/bitcoin/bitcoin",
+        "lang": "C++",
+        "stars": "91,282",
+        "delta": "+309",
+        "source": "daily",
+        "summary": "Bitcoin Core 的集成与暂存仓库。",
+        "highlight": "非 AI 项目里少见的日榜常客，单日 +309，热度与 AI 周期无关。"
+      },
+      {
+        "rank": 6,
+        "repo": "Niko1221/Strata",
+        "url": "https://github.com/Niko1221/Strata",
+        "lang": "C++",
+        "stars": "51,911",
+        "delta": "+787",
+        "source": "daily",
+        "summary": "在消费级硬件上一键安装运行大模型，覆盖 Windows/Linux/Mac。",
+        "highlight": "单日 +787；消费级硬件跑大模型仍是流量入口，卖点是「一键」而非新能力。"
+      },
+      {
+        "rank": 7,
+        "repo": "ggml-org/llama.cpp",
+        "url": "https://github.com/ggml-org/llama.cpp",
+        "lang": "C++",
+        "stars": "137,593",
+        "delta": "+169",
+        "source": "daily",
+        "summary": "C/C++ 实现的 LLM 推理引擎。",
+        "highlight": "本地推理的事实标准，单日 +169，长期稳定在榜。"
+      },
+      {
+        "rank": 8,
+        "repo": "cursor/plugins",
+        "url": "https://github.com/cursor/plugins",
+        "lang": "TypeScript",
+        "stars": "21,878",
+        "delta": "+276",
+        "source": "daily",
+        "summary": "Cursor 的插件规范与官方插件集合。",
+        "highlight": "编辑器厂商开始定义插件规范，单日 +276，生态入口之争前移到插件层。"
+      },
+      {
+        "rank": 9,
+        "repo": "thesysdev/openui",
+        "url": "https://github.com/thesysdev/openui",
+        "lang": "TypeScript",
+        "stars": "18,115",
+        "delta": "+969",
+        "source": "daily",
+        "summary": "生成式 UI 的开放标准，让模型输出可直接渲染的界面描述。",
+        "highlight": "单日 +969；以「开放标准」而非组件库定位，抢的是协议话语权。"
+      },
+      {
+        "rank": 10,
+        "repo": "Alishahryar1/free-claude-code",
+        "url": "https://github.com/Alishahryar1/free-claude-code",
+        "lang": "Python",
+        "stars": "77,185",
+        "delta": "+388",
+        "source": "daily",
+        "summary": "用一套 harness 接入 Claude Code、Codex、Antigravity、VSCode、Pi、OpenCode 等十多个编码 agent。",
+        "highlight": "单日 +388；多 harness 聚合层出现，说明用户不愿被单一编码 agent 锁定。"
+      },
+      {
+        "rank": 11,
+        "repo": "figma/mcp-server-guide",
+        "url": "https://github.com/figma/mcp-server-guide",
+        "lang": "Python",
+        "stars": "2,370",
+        "delta": "+36",
+        "source": "daily",
+        "summary": "Figma MCP server 的使用指南。",
+        "highlight": "体量最小的一条（2,370 星），但 MCP 已进入设计工具官方文档，信号意义大于热度。"
+      },
+      {
+        "rank": 12,
+        "repo": "ChromeDevTools/chrome-devtools-mcp",
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "lang": "TypeScript",
+        "stars": "60,944",
+        "delta": "+346",
+        "source": "daily",
+        "summary": "把 Chrome DevTools 能力暴露给编码 agent 的 MCP 服务。",
+        "highlight": "单日 +346；浏览器调试成为 agent 的标配工具之一。"
+      },
+      {
+        "rank": 13,
+        "repo": "VoltAgent/awesome-design-md",
+        "url": "https://github.com/VoltAgent/awesome-design-md",
+        "lang": "",
+        "stars": "134,678",
+        "delta": "+1,682",
+        "source": "daily",
+        "summary": "汇集各品牌设计系统的 DESIGN.md 分析合集，供 agent 读取设计规范。",
+        "highlight": "单日 +1,682、全榜最高；「给 agent 看的规范文档」正在成为独立品类。"
+      },
+      {
+        "rank": 14,
+        "repo": "ArnasDon/wacrm",
+        "url": "https://github.com/ArnasDon/wacrm",
+        "lang": "TypeScript",
+        "stars": "3,236",
+        "delta": "+156",
+        "source": "daily",
+        "summary": "可自托管的 WhatsApp CRM 模板，含共享收件箱、联系人、销售管道与群发。",
+        "highlight": "与 AI 无关的实用模板，单日 +156，说明自托管 SaaS 模板仍有受众。"
+      },
+      {
+        "rank": 15,
+        "repo": "anthropics/formal-math",
+        "url": "https://github.com/anthropics/formal-math",
+        "lang": "Lean",
+        "stars": "2,017",
+        "delta": "+761",
+        "source": "weekly",
+        "summary": "Anthropic 官方组织下的 Lean 形式化数学仓库，未填写简介。",
+        "highlight": "周榜第一，周增 +761；官方下场做形式化数学，配合本周 OpenAI 数学预印本热度。"
+      },
+      {
+        "rank": 16,
+        "repo": "p-e-w/heretic",
+        "url": "https://github.com/p-e-w/heretic",
+        "lang": "Python",
+        "stars": "45,692",
+        "delta": "+2,050",
+        "source": "weekly",
+        "summary": "免训练的语言模型修改工具：去除审查、抑制套话、降低谄媚等。",
+        "highlight": "周增 +2,050；「不改权重改行为」的需求很旺，也伴随合规争议。"
+      },
+      {
+        "rank": 17,
+        "repo": "mvanhorn/last30days-skill",
+        "url": "https://github.com/mvanhorn/last30days-skill",
+        "lang": "Python",
+        "stars": "81,041",
+        "delta": "+4,550",
+        "source": "weekly",
+        "summary": "跨 Reddit、X、YouTube、TikTok、HN、Polymarket 等 20 多个源的 agent 调研 skill。",
+        "highlight": "周增 +4,550；agent skill 从编码扩展到社会舆情调研，是本周最强增量之一。"
+      },
+      {
+        "rank": 18,
+        "repo": "zhouxiaoka/autoclip",
+        "url": "https://github.com/zhouxiaoka/autoclip",
+        "lang": "Python",
+        "stars": "22,331",
+        "delta": "+4,676",
+        "source": "weekly",
+        "summary": "开源版 OpusClip：本地优先的 AI 长视频切片工具，带 MCP server，自动出字幕、封面与发布文案。",
+        "highlight": "周增 +4,676；本地优先 + MCP 的组合，直接对标订阅制剪辑 SaaS。"
+      },
+      {
+        "rank": 19,
+        "repo": "cathrynlavery/diagram-design",
+        "url": "https://github.com/cathrynlavery/diagram-design",
+        "lang": "HTML",
+        "stars": "79,527",
+        "delta": "+4,880",
+        "source": "weekly",
+        "summary": "给编码 agent 用的编辑级图表设计规范，54 种图表，输出自带 HTML+SVG，明确不用 Mermaid。",
+        "highlight": "周增 +4,880；「反 Mermaid」的定位很聪明，把 agent 出图质量做成规范生意。"
+      },
+      {
+        "rank": 20,
+        "repo": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "lang": "TypeScript",
+        "stars": "158,147",
+        "delta": "+14,211",
+        "source": "weekly",
+        "summary": "用你自己的订阅跑一组 bot（Claude Code、Grok、Agy、Codex），支持桌面、移动与远程运行时。",
+        "highlight": "周增 +14,211 为全榜最高；把多个编码 agent 当「机群」调度，是本周最热的产品形态。"
+      }
+    ]
+  },
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（官方博客按「新增」判定，不受 24 小时限制；arXiv 可回看 96 小时）· 已单列「智能体/Agent」分类",
+    "sourcesUsed": [
+      "OpenAI Blog",
+      "Hacker News",
+      "Simon Willison",
+      "量子位",
+      "Latent Space"
+    ],
+    "items": [
+      {
+        "category": "industry",
+        "title": "OpenAI 与 Anthropic 联合警示：现有互联网密码学存在数学弱点",
+        "summary": "两家在测试未发布模型时各自发现部分互联网加密算法的基础数学弱点（问题一直存在，非新引入），联合声明称不影响 NIST 后量子标准，并呼吁加快采用后量子算法。",
+        "why": "这是首次由两家前沿实验室共同披露「模型辅助发现的密码学缺陷」，安全与合规团队需要重新评估迁移时间表。",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+        "source": "OpenAI Blog / Hacker News / Simon Willison（多源）",
+        "time": "12-05 17:00",
+        "heat": "HN 659 分 · 522 评论"
+      },
+      {
+        "category": "research",
+        "title": "OpenAI 预印本称四维光滑庞加莱猜想不成立",
+        "summary": "OpenAI 在 GitHub 发布预印本，用 Khovanov 同调检测到 exotic four-spheres，据此宣称四维光滑庞加莱猜想被证伪，量子位同题报道并梳理两条技术路线。",
+        "why": "若结论成立，这是 AI 辅助数学在拓扑学核心猜想上的首个重量级结果，会改变学界对「AI 能否做原创数学」的判断。",
+        "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+        "source": "Hacker News / 量子位（多源）",
+        "time": "12-05 09:56",
+        "heat": "HN 251 分 · 155 评论"
+      },
+      {
+        "category": "agent",
+        "title": "Mistral 发布编码 agent「Vibe」，主打超大代码库",
+        "summary": "Mistral 上线 Vibe 产品页，定位为面向 chonky（超大）codebase 的编码 agent，HN 讨论集中在它与 Claude Code、Codex 的差异。",
+        "why": "欧洲厂商正式进入编码 agent 正面竞争，超大仓库的检索与上下文管理成为新的差异化战场。",
+        "url": "https://mistral.ai/products/vibe/",
+        "source": "Hacker News",
+        "time": "12-05 23:38",
+        "heat": "HN 248 分 · 94 评论"
+      },
+      {
+        "category": "agent",
+        "title": "OpenAI 开源 mcpfs：把文件系统做成 MCP 工具",
+        "summary": "OpenAI 发布 mcpfs 仓库，提供基于 MCP 的文件系统工具，供 agent 以标准协议读写文件。",
+        "why": "官方亲自补齐 MCP 最基础的 filesystem 能力，意味着 MCP 正从社区约定变成厂商默认接口。",
+        "url": "https://github.com/openai/mcpfs",
+        "source": "Hacker News",
+        "time": "12-05 21:06",
+        "heat": "HN 102 分 · 51 评论"
+      },
+      {
+        "category": "industry",
+        "title": "Anthropic 公开 Claude 历代预训练 loss 曲线",
+        "summary": "Anthropic 公布各代 Claude 的预训练 loss 曲线，量子位称其「烧掉的算力远低预期」，Latent Space 同日跟进解读。",
+        "why": "预训练曲线公开等于把「算力-效果」换算关系摆上台面，会直接影响外界对 scaling law 与算力投入的预期。",
+        "url": "https://www.qbitai.com/2026/12/515539.html",
+        "source": "量子位 / Latent Space（多源）",
+        "time": "12-05 17:19",
+        "heat": "量子位头条 + AINews"
+      },
+      {
+        "category": "release",
+        "title": "MiniCPM5-15B-A2.5B：15B 开源模型拿下奥数金牌，可在手机运行",
+        "summary": "量子位报道国产开源模型 MiniCPM5-15B-A2.5B，称其达到奥数金牌水平，激活参数 2.5B，可在手机端运行。",
+        "why": "把竞赛级数学能力压到手机可跑的规模，是「小模型 + 强推理」路线的一次公开验证。",
+        "url": "https://www.qbitai.com/2026/12/515458.html",
+        "source": "量子位",
+        "time": "12-05 15:43",
+        "heat": "量子位头条"
+      },
+      {
+        "category": "research",
+        "title": "DeepSeek 把模型改成循环 Transformer，4 张 GPU 循环 8 轮",
+        "summary": "量子位报道一项把循环结构放进编码器的改造，4 张 GPU 即可完成 8 轮循环，文中讨论「循环是否真的更有用」。",
+        "why": "在算力受限前提下用循环深度换效果，是国产团队绕开堆参数的另一条思路。",
+        "url": "https://www.qbitai.com/2026/12/515552.html",
+        "source": "量子位",
+        "time": "12-05 17:22",
+        "heat": "量子位头条"
+      }
+    ]
+  },
+  "observation": [
+    "榜单被「给 agent 装能力」继续占满：20 席里 11 席是 skill / plugin / MCP / harness，且从编码扩展到社会调研（last30days-skill）、视频切片（autoclip）、图表规范（diagram-design）。",
+    "与上周「装什么」不同，本周头部项目开始解决「怎么调度」：orca 周增 +14,211 把多个编码 agent 当机群跑，free-claude-code 则做多 harness 聚合，用户明确不愿被单一 agent 锁定。",
+    "官方亲自下场：OpenAI 开源 mcpfs 补齐 MCP 文件系统，Anthropic 的 formal-math 登上周榜第一，MCP 与形式化数学都从社区自发变成厂商默认动作。",
+    "基础设施侧，本地推理仍是稳定流量：llama.cpp、omlx、unsloth、Strata 四个本地跑模型的仓库同日上榜，说明「在自己的机器上跑」是长期需求而非短期热点。",
+    "模型与研究侧同一天出现两条「AI 做数学」信号——OpenAI 的四维庞加莱预印本与 DeepSeek 的循环 Transformer，前者若被学界接受，会是最具争议的一次能力宣示。"
+  ]
+}
