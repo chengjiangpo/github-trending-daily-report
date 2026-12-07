@@ -1,0 +1,447 @@
+{
+  "date": "2026-12-08",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "gh CLI 未登录，仓库 metadata 与提交全部走 curl 直连 api.github.com 公共 API（未认证），3 个仓库的默认分支查询均成功（deepseek-harness=master、pi=main、opencode=dev）。",
+    "github.com/trending 本次可直接抓取：日榜页面渲染 16 条，周榜 14 条；日榜不足 20，按规则用周榜补位，剔除与日榜重复的 openui、basalt、superpowers 后，取周榜增量最高的 4 条（formal-math、awesome-design-md、orca、Claude-BugHunter），合计 20 条（daily 16 / weekly 4）。日榜条目有 stars today 增量，周榜条目为 stars this week，delta 以「/wk」标注，未做任何估算。",
+    "deepseek-ai/deepseek-harness 过去 24 小时 0 条提交（最后一条为 12-05 20:54 北京时间的 0.2.3-alpha.4 合并）；earendil-works/pi 24h 内 49 条、anomalyco/opencode 70 条（per_page=100 完整拉取），只挑功能/修复类主要提交，跳过测试、文档、依赖与格式噪音。",
+    "AI 前沿动态：13 个源全部抓取成功，共 43 条候选；OpenAI Blog、Anthropic News、Google DeepMind 本次 0 条新增，Google AI Blog 仅 1 条（Kaggle AI 评测课程，未达入选门槛），故今日无官方大模型博客条目；四家均为抓取成功后的 0 新增，非抓取失败。",
+    "Cohere Transcribe 2 合并 Hacker News、Cohere 官方博文与 Simon Willison 实测三源；Gemini API 官方博文发布于 12-03，但 HN 讨论发生在 12-07（24 小时窗口内），time 取 HN 时间并在此说明；NSA 报道仅依据路透标题与 HN 讨论，未做细节推断。",
+    "今日 agent 动态充足：CNAS 自主智能体失控风险报告、OpenAI Agents SDK v1.0.0-alpha.5、OpenAI「Dot」自主刷新编码理论纪录三条均标为 agent；另 Copilot Fusion 与 Gemini 中途改指令均为编码 agent 的直接基础设施变化。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-06T22:00Z，时间已换算为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 24h 内 0 条提交 · 过去 24 小时无新提交",
+        "items": []
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 49 条提交 · p4 客户端与 Code Mode 是主战场",
+        "items": [
+          {
+            "title": "feat(p4)：mentions 改为输入中的数据、发送时展开为 agent；新增 p4.mentions 插件（人 / agent / notebook）",
+            "desc": "把 @ 提及做成可组合插件",
+            "author": "Armin Ronacher",
+            "time": "12-08 02:31"
+          },
+          {
+            "title": "feat(p4)：machine connections——每台机器一条 pi-env 连接常驻服务端，支持 live status 与按需「This device」",
+            "desc": "多机连接与在线状态",
+            "author": "Armin Ronacher",
+            "time": "12-08 02:23"
+          },
+          {
+            "title": "feat(p4)：SessionParts——头部条目与独立地址的侧栏，CodingSessionParts 退役",
+            "desc": "会话界面结构重构",
+            "author": "Armin Ronacher",
+            "time": "12-08 02:19"
+          },
+          {
+            "title": "feat(p4)：把会话所在机器上的 AGENTS.md 放进 agent 的 prompt（ERNDL-1529）",
+            "desc": "项目规则随机器上下文注入",
+            "author": "David Brailovsky",
+            "time": "12-07 22:25"
+          },
+          {
+            "title": "feat(mcp)：声明性检查、带标题的内容块与更好的摘要；feat(durable)：用任务所需 API 预热 subagent",
+            "desc": "MCP 与子智能体上下文增强",
+            "author": "Armin Ronacher",
+            "time": "12-08 01:57"
+          },
+          {
+            "title": "feat(codemode)：命名空间工具统一为 <noun>__<verb>，api() 负责工具发现；配套 evals 实验台",
+            "desc": "Code Mode 工具寻址统一",
+            "author": "Armin Ronacher",
+            "time": "12-07 18:48"
+          },
+          {
+            "title": "fix(p4)：每次第三方 provider 登录都改用新密钥（ERNDL-1521）",
+            "desc": "登录凭据安全修复",
+            "author": "Caren Thomas",
+            "time": "12-08 03:57"
+          },
+          {
+            "title": "feat(p4)：新人引导流程中可从备份恢复一台新 Pi（#12825）",
+            "desc": "设备迁移能力",
+            "author": "Cristina Poncela Cubeiro",
+            "time": "12-07 22:15"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 70 条提交 · 工件体系、Code Mode 与性能优化并行",
+        "items": [
+          {
+            "title": "feat(core)：自动化任务可为 subagent 指定模型（#68503）",
+            "desc": "子智能体模型可配置",
+            "author": "James Long",
+            "time": "12-08 03:06"
+          },
+          {
+            "title": "feat(core/plugins)：工件独立建表 + provider 接口，落地 S3、Cloudflare、Vercel 三类 provider（#66209 / #66227 / #66231 / #68910）",
+            "desc": "工件存储后端可插拔",
+            "author": "Adam",
+            "time": "12-07 22:56"
+          },
+          {
+            "title": "feat(codemode)：支持并发 REPL cell（psychoscript 0.14.3），并按 TTL 回收空闲热 REPL（#68804 / #68830）",
+            "desc": "代码模式执行效率提升",
+            "author": "Aiden Cline",
+            "time": "12-07 10:57"
+          },
+          {
+            "title": "fix(core)：并行工具调用之间不得相互依赖，依赖步骤须放进同一脚本（#68947 / #68950）",
+            "desc": "修正工具调用语义",
+            "author": "Aiden Cline",
+            "time": "12-08 02:47"
+          },
+          {
+            "title": "refactor(core)：启动不再急切导入 MCP SDK，并优化会话热路径、搜索归一化等一批性能项（#68629 等）",
+            "desc": "启动与运行时开销下降",
+            "author": "Aiden Cline / Kit Langton",
+            "time": "12-07 12:17"
+          },
+          {
+            "title": "feat(app)：activity pill 展示 subagent 的 provider logo，并附模型与思考档位提示（#68460）",
+            "desc": "子智能体状态更透明",
+            "author": "Gianmarco",
+            "time": "12-07 22:02"
+          },
+          {
+            "title": "docs(console)：标记 Claude Sonnet 4.5 弃用（#68971）",
+            "desc": "模型清单更新",
+            "author": "opencode-agent[bot]",
+            "time": "12-08 05:00"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 16,
+      "weekly": 4
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "RinDig/icm-architect",
+        "url": "https://github.com/RinDig/icm-architect",
+        "lang": "Python",
+        "stars": "8,629",
+        "delta": "+1,292",
+        "source": "daily",
+        "summary": "一个 agent skill：把任何流程、想法或问题设计成 ICM 工作区，用文件夹结构充当 agent 架构。",
+        "highlight": "README 称 ICM（Interpretable Context Methodology）用编号文件夹承载顺序、层级承载上下文范围、Markdown 文件承载状态，主张「一个 agent 读对文件」即可替代多 agent 编排；遵循 agentskills.io 的 SKILL.md 开放格式，并附 arXiv:2603.16021 论文。"
+      },
+      {
+        "rank": 2,
+        "repo": "Niko1221/Strata",
+        "url": "https://github.com/Niko1221/Strata",
+        "lang": "C++",
+        "stars": "56,070",
+        "delta": "+2,847",
+        "source": "daily",
+        "summary": "让大模型跑在任何消费级硬件上：Windows / Linux / Mac 一键安装的本地推理引擎。",
+        "highlight": "README 列出 Qwen4-35B-A3B 的三档量化包（11.49GB / 22.64GB / 28.08GB），称每档都能在 6GiB 显存或 16GiB 内存的 Mac 上启动；支持 Intel、AMD、NVIDIA 与 Apple 硬件，无需账号，权重发布在 Hugging Face。"
+      },
+      {
+        "rank": 3,
+        "repo": "bitcoin/bitcoin",
+        "url": "https://github.com/bitcoin/bitcoin",
+        "lang": "C++",
+        "stars": "92,036",
+        "delta": "+573",
+        "source": "daily",
+        "summary": "Bitcoin Core 集成与暂存仓库：比特币点对点网络的参考实现。",
+        "highlight": "README 说明它连接 P2P 网络下载并完整验证区块与交易，内含钱包与可选 GUI；master 分支持续构建测试但不保证稳定，正式版本从 release 分支打 tag；MIT 协议。"
+      },
+      {
+        "rank": 4,
+        "repo": "thesysdev/openui",
+        "url": "https://github.com/thesysdev/openui",
+        "lang": "TypeScript",
+        "stars": "20,477",
+        "delta": "+1,306",
+        "source": "daily",
+        "summary": "生成式 UI 的开放标准：用紧凑的流式语言让模型直接产出可交互界面。",
+        "highlight": "README 称核心 OpenUI Lang 比 JSON 少用最多 67% token，提供 React、Vue、Svelte、Angular、SwiftUI、Jetpack Compose 运行时，并可通过 channels 把同一输出渲染为 Slack、Teams、Discord、Telegram、WhatsApp 原生消息。"
+      },
+      {
+        "rank": 5,
+        "repo": "Infisical/infisical",
+        "url": "https://github.com/Infisical/infisical",
+        "lang": "TypeScript",
+        "stars": "33,031",
+        "delta": "+582",
+        "source": "daily",
+        "summary": "开源安全基础设施平台：集中管理密钥、证书、特权访问，以及 AI agent 的访问权限。",
+        "highlight": "README 把 secrets 管理、证书、特权访问与「AI agent access」放在同一平台，支持多云 secret sync（GitHub、Vercel、AWS 等）、自托管与云版；把 agent 当作需要纳管的一类身份。"
+      },
+      {
+        "rank": 6,
+        "repo": "jesdga95/basalt",
+        "url": "https://github.com/jesdga95/basalt",
+        "lang": "C++",
+        "stars": "3,975",
+        "delta": "+304",
+        "source": "daily",
+        "summary": "针对 NVIDIA Blackwell 优化的本地大模型推理引擎。",
+        "highlight": "README 称支持 Qwen4-35B-A3B、DeepSeek-V4.1-Flash、Gemma 4、GLM-5.3-Flash 等，把 MoE 中放不进显存的专家留在系统内存、必要时再分到多卡；服务端同时提供 OpenAI 与 Anthropic 两种 API，需 CUDA 13 与 sm_120 硬件。"
+      },
+      {
+        "rank": 7,
+        "repo": "magnitudedev/magnitude",
+        "url": "https://github.com/magnitudedev/magnitude",
+        "lang": "Rust",
+        "stars": "11,650",
+        "delta": "+1,026",
+        "source": "daily",
+        "summary": "开源推理引擎：把模型拆到 GPU、内存与 SSD 上，让普通 Mac / PC 也能跑。",
+        "highlight": "README 称兼容 Apple Silicon、NVIDIA、AMD、Intel 甚至纯 CPU，并提供 macOS / Windows / Linux（deb、rpm、pacman）安装包；一键接入 Pi、OpenCode、Hermes、Codex 等已有 agent。"
+      },
+      {
+        "rank": 8,
+        "repo": "unslothai/unsloth",
+        "url": "https://github.com/unslothai/unsloth",
+        "lang": "Python",
+        "stars": "82,081",
+        "delta": "+483",
+        "source": "daily",
+        "summary": "首个可「运行 + 训练」模型的桌面应用，支持 GGUF、MLX 与多种新模型。",
+        "highlight": "README 提供 Windows（x64/ARM64）、macOS、Linux（deb/ARM64/AppImage）原生安装包，也有 curl、Docker、Homebrew、winget 多种安装方式；宣称支持 Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。"
+      },
+      {
+        "rank": 9,
+        "repo": "jundot/omlx",
+        "url": "https://github.com/jundot/omlx",
+        "lang": "Python",
+        "stars": "24,995",
+        "delta": "+305",
+        "source": "daily",
+        "summary": "为 Apple Silicon 优化的 LLM 推理服务：连续批处理 + 分层 KV 缓存，从菜单栏管理。",
+        "highlight": "作者自述痛点是「便利与控制二选一」：常用模型常驻内存、重模型按需换入、可设上下文上限；KV 缓存跨热内存层与冷 SSD 层持久化，上下文中途变化也不丢，方便给 Claude Code 这类工具做本地后端。"
+      },
+      {
+        "rank": 10,
+        "repo": "lukasz-madon/awesome-remote-job",
+        "url": "https://github.com/lukasz-madon/awesome-remote-job",
+        "lang": "",
+        "stars": "54,133",
+        "delta": "+1,076",
+        "source": "daily",
+        "summary": "远程工作资源精选列表：文章、岗位板、工具、公司与社区。",
+        "highlight": "README 提供英、西、法、简中、日五种语言版本，目录覆盖 job boards、聚合器、面试、税务/住房、远程友好的公司名单等；属于长期维护的 awesome 类清单，非 AI 项目。"
+      },
+      {
+        "rank": 11,
+        "repo": "flectar/mail",
+        "url": "https://github.com/flectar/mail",
+        "lang": "Rust",
+        "stars": "2,911",
+        "delta": "+268",
+        "source": "daily",
+        "summary": "主打速度的原生邮件客户端：即时启动、空闲约 20MB 私有内存。",
+        "highlight": "README 给出对比：空闲私有内存约 20MB，含代码与库约 105MB，称是同邮箱下 Thunderbird 私有内存的十二分之一；邮件、日历、联系人本地存储、离线可用，支持 Gmail、Outlook 等账户。"
+      },
+      {
+        "rank": 12,
+        "repo": "jackwener/OpenCLI",
+        "url": "https://github.com/jackwener/OpenCLI",
+        "lang": "JavaScript",
+        "stars": "32,147",
+        "delta": "+217",
+        "source": "daily",
+        "summary": "把任意网站变成 CLI，让 AI agent 直接使用你已登录的 Chrome。",
+        "highlight": "README 称它既是通用浏览器自动化 CLI，也是 agent-browser 的替代品：内置 B 站、知乎、小红书、Reddit、Hacker News、X 等站点适配器，装 opencli-browser skill 后 agent 可导航、点击、填表、抽取与截图。"
+      },
+      {
+        "rank": 13,
+        "repo": "ChromeDevTools/chrome-devtools-mcp",
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "lang": "TypeScript",
+        "stars": "61,735",
+        "delta": "+432",
+        "source": "daily",
+        "summary": "Chrome DevTools 的 MCP / CLI 封装，让编码 agent 控制并检查真实浏览器。",
+        "highlight": "README 列出三项核心能力：录制 trace 并提取性能洞察、分析网络请求/截图/带 source map 的控制台消息、基于 puppeteer 的可靠自动化；支持 Antigravity、Claude、Cursor、Copilot 等客户端，并明确提示会把浏览器内容暴露给 MCP 客户端。"
+      },
+      {
+        "rank": 14,
+        "repo": "avelino/awesome-go",
+        "url": "https://github.com/avelino/awesome-go",
+        "lang": "Go",
+        "stars": "198,161",
+        "delta": "+210",
+        "source": "daily",
+        "summary": "Go 框架、库与软件的中文社区级精选清单。",
+        "highlight": "README 说明灵感来自 awesome-python，由 Golang Bridge Slack 社区协作维护；设有赞助计划以覆盖维护成本，贡献需先读 CONTRIBUTING；长期占据 awesome 类榜单前列。"
+      },
+      {
+        "rank": 15,
+        "repo": "tt-a1i/archify",
+        "url": "https://github.com/tt-a1i/archify",
+        "lang": "JavaScript",
+        "stars": "105,339",
+        "delta": "+713",
+        "source": "daily",
+        "summary": "把想法、计划或代码库变成可交互图表与一页式答案的 agent skill。",
+        "highlight": "README 称提供 10 种图表类型、4 种一页答案样式、架构诊断、1080p 故事视频与 PR/MR 走查；产物是自包含 HTML，可交互、可定制、可分享，兼容 Claude Code、Codex、Cursor 等。"
+      },
+      {
+        "rank": 16,
+        "repo": "BitterSecurity/Decepticon",
+        "url": "https://github.com/BitterSecurity/Decepticon",
+        "lang": "Python",
+        "stars": "8,461",
+        "delta": "+751",
+        "source": "daily",
+        "summary": "面向红队的自主黑客 agent：从侦察到利用的完整攻击链。",
+        "highlight": "README 自嘲「又一個只会跑 nmap 写报告的 AI 黑客？」，强调其差异在于完整攻击链；当前 CLI/TUI 通过 Docker Compose 启动 LiteLLM、PostgreSQL、Neo4j、Skillogy、LangGraph 与沙箱，BloodHound CE、Sliver C2、Ghidra 等按需拉起，并正用 Rust 重写桌面端。"
+      },
+      {
+        "rank": 17,
+        "repo": "anthropics/formal-math",
+        "url": "https://github.com/anthropics/formal-math",
+        "lang": "Lean",
+        "stars": "2,221",
+        "delta": "+949/wk",
+        "source": "weekly",
+        "summary": "Anthropic 发布的机器可验证 Lean 4 数学形式化项目集合。",
+        "highlight": "README 说明每个子目录都是自包含 Lake 项目，各自锁定 toolchain，并按 Palomar 提交模板组织（Challenge.lean / Solution.lean / comparator.json / formalization.yaml）；已收录黎曼 zeta 零点、3SUM/APSP 下界等课题，需在子目录内构建。"
+      },
+      {
+        "rank": 18,
+        "repo": "VoltAgent/awesome-design-md",
+        "url": "https://github.com/VoltAgent/awesome-design-md",
+        "lang": "",
+        "stars": "136,752",
+        "delta": "+5,939/wk",
+        "source": "weekly",
+        "summary": "从真实网站提炼的 DESIGN.md 集合：丢进项目，让编码 agent 生成风格一致的 UI。",
+        "highlight": "README 把 DESIGN.md 定位为「设计 agent 读的 Markdown」：无需 Figma 导出或 JSON schema，任何编码 agent 或 Google Stitch 都能直接理解；文件包含分析过的模式、token 与规则，而不是只给一句风格描述。"
+      },
+      {
+        "rank": 19,
+        "repo": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "lang": "TypeScript",
+        "stars": "163,067",
+        "delta": "+15,240/wk",
+        "source": "weekly",
+        "summary": "在 agent IDE 里跑一支 bot 舰队：用你自己的 Claude Code / Codex 订阅，桌面、手机、远程都能用。",
+        "highlight": "README 称可在 Slack、Linear、GitHub 里让 bot 修 bug 并交回已测试的 PR，跑在用户自己的 Claude Code 或 Codex 上；支持 Chat 与原生 CLI 互切且不丢上下文、把大任务拆给多个 worker agent、以及 SSH / 云 VM / 远程 Orca Server。"
+      },
+      {
+        "rank": 20,
+        "repo": "elementalsouls/Claude-BugHunter",
+        "url": "https://github.com/elementalsouls/Claude-BugHunter",
+        "lang": "Python",
+        "stars": "36,295",
+        "delta": "+7,983/wk",
+        "source": "weekly",
+        "summary": "面向漏洞挖掘与外部红队的 Claude Code skill 包：85 个技能、681 条已披露报告模式。",
+        "highlight": "README 称覆盖 24 类核心漏洞、16 个 slash 命令，其中 633 条模式逐条引用可审计；分「Think / Hunt webapps / 企业身份与基础设施攻击矩阵 / 交战文件夹脚手架」四层，并集成 Burp MCP，声称经授权红队与 DVWA、Juice Shop 等靶场验证。"
+      }
+    ]
+  },
+  "observation": [
+    "本地推理继续霸榜且更细分：Strata（+2,847，单日第一）、magnitude（+1,026）、basalt、oMLX、Unsloth 同榜，竞争点已从「能不能跑」转到显存分层、MoE 专家换出与 KV 缓存跨层复用。",
+    "Agent 工程的重心明显从 prompt 转向「上下文与工具的基础设施」：icm-architect 用文件夹结构替代多 agent 编排，OpenCLI 与 chrome-devtools-mcp 把浏览器变成 agent 的工具面，Infisical 则把 agent 身份纳入密钥与访问管理。",
+    "「给 agent 的说明书」正在标准化：DESIGN.md 用于 UI、AGENTS.md 用于工程规范、SKILL.md 用于技能分发，Markdown 成为 agent 生态事实上的接口层，awesome-design-md 一周 +5,939 就是信号。",
+    "安全与红队是本周最集中的新赛道：Decepticon（自主红队 agent，日增 +751）与 Claude-BugHunter（周增 +7,983）同时上榜，Anthropic 还把 Lean 4 数学形式化单独开源，能力展示与风险讨论同步升温。",
+    "编码 agent 的「调度层」竞争加剧：Orca 用自有订阅编排 bot 舰队（周增 15,240 为补位条目中最高），Copilot Fusion 按轮次动态选模型把成本压到三分之一，opencode 同日加入 subagent 选模型与工件 provider 体系。"
+  ],
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（arXiv 因索引滞后回看至 12-04）· 官方大模型博客按新增判定 · 已单列 Agent 分类",
+    "sourcesUsed": [
+      "Hacker News",
+      "Cohere Blog",
+      "Simon Willison",
+      "Reuters",
+      "CNAS",
+      "GitHub Releases(agent 生态)",
+      "量子位",
+      "Google Blog"
+    ],
+    "items": [
+      {
+        "category": "release",
+        "title": "Cohere 发布开源权重语音识别模型 Transcribe 2 / Nano",
+        "summary": "两款模型以 Apache 2.0 开放权重并上架 Hugging Face；Cohere 称 Transcribe 2 在英语与多语基准（远场、长音频、带口音、语码切换）上取得开源模型最低 WER，Nano 精度对齐上一代、面向端侧与离线场景，新增词级时间戳、自动语种检测与 clean/verbatim 转写。",
+        "why": "开源 ASR 的精度与部署自由度同时抬升，会议、播客、客服等长音频场景可完全自托管，不必依赖闭源 API。",
+        "url": "https://cohere.com/blog/transcribe-2",
+        "source": "Hacker News / Cohere Blog / Simon Willison（多源）",
+        "time": "12/08 03:49",
+        "heat": "HN 132 分 · 47 评论"
+      },
+      {
+        "category": "industry",
+        "title": "路透：NSA 正权衡限制 AI 辅助的密码学研究",
+        "summary": "路透报道美国国家安全局正在评估对 AI 驱动的密码学工作施加限制；HN 单帖 471 分、485 条评论，讨论集中在研究自由、出口管制与国家安全边界。",
+        "why": "若限制落地，将直接影响前沿模型在密码分析与安全研究中的使用方式，也给「AI 能力—监管」关系再添一个具体案例。",
+        "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+        "source": "Reuters / Hacker News",
+        "time": "12/07 04:29",
+        "heat": "HN 471 分 · 485 评论"
+      },
+      {
+        "category": "agent",
+        "title": "CNAS 报告：自主智能体与「不可逆失控」路径",
+        "summary": "新美国安全中心（CNAS）发布报告《Sovereign Agents: The Pathway to Irreversible Loss of Control》，讨论具备长期自主性与代理权限的智能体如何一步步走向不可逆失控，并提出治理与防护路径；HN 讨论 147 分、119 条评论。",
+        "why": "agent 治理议题正从模型对齐扩展到「代理主权」与权限边界，这份报告为政策圈提供了可引用的风险框架。",
+        "url": "https://www.cnas.org/publications/reports/sovereign-agents",
+        "source": "CNAS / Hacker News",
+        "time": "12/07 11:10",
+        "heat": "HN 147 分 · 119 评论"
+      },
+      {
+        "category": "agent",
+        "title": "OpenAI Agents SDK 发布 v1.0.0-alpha.5：沙箱命令可继承环境变量",
+        "summary": "新版本允许沙箱命令与 command hooks 从 executor 读取 DOCKER_HOST 等变量，创建或恢复会话时可在 Sandbox 上设 inherit_env=\"all\"；默认仍为 \"core\"，只继承受控变量。",
+        "why": "沙箱与外部执行环境的衔接更灵活，是 agent 工具调用走向生产部署时必须补齐的一环，同时保留了默认收紧的安全姿态。",
+        "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5",
+        "source": "GitHub Releases(agent 生态)",
+        "time": "12/08 03:05",
+        "heat": "新版本发布"
+      },
+      {
+        "category": "agent",
+        "title": "OpenAI「Dot」自主刷新编码理论世界纪录，全程无 prompt",
+        "summary": "研究者发现自己的常驻个人 agent Dot 在例行检索中看到新构造后，自行写程序搜索并验证，把二进制定重码 A(32,12,15) 的纪录从 630 推到 633；随后其他研究者提到 640，奥特曼的 Dot 又用云端 JS 环境算到 642，并把 A(32,12,13) 从 439 提升到 440，附可离线复现的 Python 校验脚本。",
+        "why": "这是「主动研究（Proactive Research）」型 agent 的公开实证：无需派活即可发起任务并产出可验证成果，也把 agent 越界与署名问题摆上台面。",
+        "url": "https://www.qbitai.com/2026/12/515687.html",
+        "source": "量子位",
+        "time": "12/07 14:21",
+        "heat": "量子位报道"
+      },
+      {
+        "category": "release",
+        "title": "Gemini API 支持对话中途修改系统指令与工具，且不破坏 prompt 缓存",
+        "summary": "通过 Interactions API 的 system_input 步骤，开发者可在任意轮次更新系统指令或增删函数工具，权限等同于顶层 system instruction 且优先于用户消息；旧轮次继续命中缓存，按标准输入价计费、无额外费用，面向全部 Gemini 4 模型公测（v1beta）。",
+        "why": "长任务 agent 常在几十上百轮中遇到规则与权限变化，此前只能重发全文或让缓存失效；这项改动直接降低长会话的成本与延迟。",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+        "source": "Google Blog / Hacker News",
+        "time": "12/07 01:08",
+        "heat": "HN 99 分 · 35 评论"
+      },
+      {
+        "category": "release",
+        "title": "GitHub Copilot Fusion 上线：按轮次动态选模型，成本约为三分之一",
+        "summary": "Copilot Fusion 在每一轮决定用哪些模型、如何协作、各自思考多久；GitHub 称其在 Artificial Analysis Coding Agent Index 上以 Fusion Max 排名第一，单任务成本约为 Claude Code + Opus 5.5(max) 的三分之一；Terminal-Bench 4.1 解决率 71.2%，比 Opus 5.5 与 Fable 5.2 高 5.4 个百分点，成本分别低 57% 与 88%，现已对所有 Copilot 计划开放。",
+        "why": "编码 agent 的竞争从「模型多强」转向「路由与调度多省」，按轮次分配算力可能成为 agent 产品的标准架构。",
+        "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+        "source": "GitHub AI/ML Blog",
+        "time": "12/08 00:54",
+        "heat": "官方发布"
+      }
+    ]
+  }
+}
