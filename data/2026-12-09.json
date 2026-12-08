@@ -1,0 +1,465 @@
+{
+  "date": "2026-12-09",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "gh CLI 未登录，仓库 metadata / commits 全部改用 curl 直连 api.github.com 公共 API（未认证），请求均成功，无鉴权或限流报错。",
+    "github.com/trending 于今日 06:00（北京时间）直接抓取成功：日榜共 21 条，本报告取前 20；star 总数与「stars today」增量均取自该页面快照，未做估算。",
+    "deepseek-ai/deepseek-harness（master）过去 24 小时无新提交，最近一次提交为 12-05。",
+    "earendil-works/pi（main）与 anomalyco/opencode（dev）过去 24 小时提交数均触及单页上限 100 条，故记为「100+」，正文只挑功能/修复类主要提交，已跳过依赖升级、测试 flake 与格式类噪音。",
+    "AI 前沿动态共 13 个来源抓取，全部成功；其中 Anthropic News、GitHub Blog、CrewAI Blog 当日 0 条新增，其余来源有候选。OpenAI Blog、Google DeepMind、Google AI Blog 的候选由脚本按「上次日报后新增」判定，故不受 24 小时窗口限制。",
+    "arXiv 条目因索引滞后最多回看 96 小时，time 字段标注的是论文提交日。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-07T22:00Z / 北京时间 12-08 06:00 起）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 过去 24 小时无新提交（最近一次 12-05）",
+        "items": []
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 100+ 条提交 · p4 桌面端密集推进",
+        "items": [
+          {
+            "title": "feat(p4,durable)：p4 命名空间统一为 pi.* 插件类型与 pi__ 工具名前缀",
+            "desc": "命名规范收敛，pi. 前缀保留给核心",
+            "author": "Armin Ronacher",
+            "time": "12-09 05:28"
+          },
+          {
+            "title": "feat(p4)：@ 文件补全、Files.search（listFiles 或有界遍历）与 Files 侧栏",
+            "desc": "文件提及与检索体验（ERNDL-710）",
+            "author": "Armin Ronacher",
+            "time": "12-09 05:24"
+          },
+          {
+            "title": "feat(p4)：Radius machines——通过所有者 Radius 登录纳管运行 pi-env agent 的机器",
+            "desc": "远程机器经 relay 接入，worker 拿不到 bearer（ERNDL-1560）",
+            "author": "Armin Ronacher",
+            "time": "12-09 05:24"
+          },
+          {
+            "title": "feat(ai,tui,coding-agent)：模型排序与标签，llama.cpp 预设排在缓存副本与草稿之上（#12926）",
+            "desc": "模型选择器可用性",
+            "author": "Petr Houška",
+            "time": "12-09 05:13"
+          },
+          {
+            "title": "feat(p4)：支持整机 Pi vault 私有迁移（ERNDL-1521）",
+            "desc": "凭据保险库迁移",
+            "author": "Caren Thomas",
+            "time": "12-09 04:30"
+          },
+          {
+            "title": "feat(p4)：SSH 主机支持密码或粘贴密钥登录、Test connection 实时步骤、p4.ssh 插件（ERNDL-1559）",
+            "desc": "远程开发接入",
+            "author": "Armin Ronacher",
+            "time": "12-09 03:17"
+          },
+          {
+            "title": "feat(p4)：Files 上传，带进度、逐文件 Cancel 与 Replace（ERNDL-1558）",
+            "desc": "会话侧栏文件管理",
+            "author": "Armin Ronacher",
+            "time": "12-09 01:15"
+          },
+          {
+            "title": "feat(p4)：文件夹与文件选择器，New project 中新增 Browse",
+            "desc": "项目创建流程（ERNDL-1438）",
+            "author": "Armin Ronacher",
+            "time": "12-09 01:15"
+          },
+          {
+            "title": "fix(chord,p4)：macOS 与 BSD 上的进程锁是内核锁，随持有者退出而释放（#12635）",
+            "desc": "构建/测试稳定性修复",
+            "author": "Christian Klotz",
+            "time": "12-08 20:21"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 100+ 条提交 · 语音/转写入口与网络层提速",
+        "items": [
+          {
+            "title": "fix(ai)：按请求 URL 所在 region 签名 Bedrock 请求（#69242）",
+            "desc": "AWS Bedrock 跨区调用修复",
+            "author": "Aiden Cline",
+            "time": "12-09 05:49"
+          },
+          {
+            "title": "refactor(core)：降低 machine shell 往返延迟，加速 wire-v3 批量传输（#69227）",
+            "desc": "远程执行链路性能",
+            "author": "Kit Langton",
+            "time": "12-09 05:15"
+          },
+          {
+            "title": "fix(ai)：对拒绝 temperature 参数的模型自动丢弃该参数（#69016）",
+            "desc": "模型兼容性修复",
+            "author": "Aiden Cline",
+            "time": "12-09 05:10"
+          },
+          {
+            "title": "feat(ai)：新增语音与转写入口，并接入 OpenAI decision 入口（#69221 / #69211）",
+            "desc": "语音输入能力",
+            "author": "Aiden Cline",
+            "time": "12-09 04:19"
+          },
+          {
+            "title": "feat(site)：从 logo 菜单直接复制 SVG 而非下载（#69234）",
+            "desc": "站点细节",
+            "author": "David Hill",
+            "time": "12-09 04:58"
+          },
+          {
+            "title": "feat(app)：实验设置新增 MCP Apps 开关（#69209）",
+            "desc": "MCP 生态接入",
+            "author": "Filip Hejmowski",
+            "time": "12-09 02:31"
+          },
+          {
+            "title": "fix(cli-rs)：媒体查看器按键穿透、历史重载、Zed 重读与分配器调优顺序等一批修复（#69201–#69213）",
+            "desc": "终端客户端稳定性",
+            "author": "Simon Klee",
+            "time": "12-09 03:08"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 20,
+      "weekly": 0
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "ChromeDevTools/chrome-devtools-mcp",
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "lang": "TypeScript",
+        "stars": "62,197",
+        "delta": "+400",
+        "source": "daily",
+        "summary": "Chrome 官方出的 MCP server / CLI，让编码 agent 直接控制并检查真实 Chrome。",
+        "highlight": "用 DevTools 录 trace 并提取可执行的性能建议；能抓网络请求、截图、读控制台消息（含 source map 堆栈）；底层用 puppeteer 并自动等待动作结果。官方声明只支持 Chrome 与 Chrome for Testing。"
+      },
+      {
+        "rank": 2,
+        "repo": "helm/helm",
+        "url": "https://github.com/helm/helm",
+        "lang": "Go",
+        "stars": "30,708",
+        "delta": "+60",
+        "source": "daily",
+        "summary": "Kubernetes 的包管理器，用 Chart 描述并安装一套应用。",
+        "highlight": "仓库自述模块路径已到 helm.sh/helm/v4；README 挂 Go Report Card、CII Best Practices、OpenSSF Scorecard 徽章，供应链与代码质量的公开评分可直接核对。"
+      },
+      {
+        "rank": 3,
+        "repo": "RinDig/icm-architect",
+        "url": "https://github.com/RinDig/icm-architect",
+        "lang": "Python",
+        "stars": "9,948",
+        "delta": "+1,704",
+        "source": "daily",
+        "summary": "一个 agent skill：把某个流程或想法设计成「用文件夹结构当 agent 架构」的 ICM 工作区，也能把现有目录重构进去。",
+        "highlight": "方法来自 arXiv 论文《Interpretable Context Methodology》：编号文件夹承载顺序、层级承载上下文作用域、markdown 承载状态，主张单个 agent 读对文件即可替代多 agent 框架；遵循 Agent Skills 格式（SKILL.md），Codex / Gemini CLI / Claude Code / Cursor 通用。"
+      },
+      {
+        "rank": 4,
+        "repo": "ruvnet/ruflo",
+        "url": "https://github.com/ruvnet/ruflo",
+        "lang": "TypeScript",
+        "stars": "83,360",
+        "delta": "+222",
+        "source": "daily",
+        "summary": "给 Claude Code / Codex 用的 agent「元框架」：swarm、hooks、记忆与 MCP server 打包在一起。",
+        "highlight": "README 明确两条安装路线：`npx ruflo init` 写入 98 个 agents、60+ 命令、30 个 skills 与 MCP server；或走 Claude Code 插件（零文件侵入，需 2.1.287+）。MIT。"
+      },
+      {
+        "rank": 5,
+        "repo": "prettier/prettier",
+        "url": "https://github.com/prettier/prettier",
+        "lang": "JavaScript",
+        "stars": "52,639",
+        "delta": "+17",
+        "source": "daily",
+        "summary": "有主见的代码格式化器：只统一格式，不做代码检查。",
+        "highlight": "自述为 opinionated code formatter，通过解析后按固定规则重排输出，团队不再为风格争论；编辑器与 CI 生态覆盖最广，是前端仓库的默认基础设施。"
+      },
+      {
+        "rank": 6,
+        "repo": "fluxcd/flux2",
+        "url": "https://github.com/fluxcd/flux2",
+        "lang": "Go",
+        "stars": "8,673",
+        "delta": "+58",
+        "source": "daily",
+        "summary": "Kubernetes 的 GitOps 持续交付方案，持续把集群状态对齐到 Git。",
+        "highlight": "由 GitOps Toolkit 驱动（source / kustomize / helm / notification 等控制器组合），README 定位为「开放且可扩展的 K8s 持续交付」；CNCF 毕业项目。"
+      },
+      {
+        "rank": 7,
+        "repo": "rohitg00/ai-engineering-from-scratch",
+        "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+        "lang": "Python",
+        "stars": "82,344",
+        "delta": "+219",
+        "source": "daily",
+        "summary": "免费开源的 AI 工程课程：542 节课、20 个阶段，从模型内部到检索管线与 agent runtime 自己写一遍。",
+        "highlight": "覆盖 Python / TypeScript / Rust / Julia / Go；强调自己实现、写测试、看失败并保留评测结果；一条 `npx skills add` 可把编码 agent 变成私人助教，MIT，README 已译成 15 种语言。"
+      },
+      {
+        "rank": 8,
+        "repo": "thesysdev/openui",
+        "url": "https://github.com/thesysdev/openui",
+        "lang": "TypeScript",
+        "stars": "21,464",
+        "delta": "+1,182",
+        "source": "daily",
+        "summary": "生成式 UI（Generative UI）的开放标准与全栈框架：让模型输出直接变成可交互界面。",
+        "highlight": "自带流式优先的 OpenUI Lang，README 称比 JSON 少用最多 67% token；核心与框架无关，官方 runtime 覆盖 React / Vue / Svelte / Angular / SwiftUI / Jetpack Compose，`@openuidev/channels` 能把同一份输出渲染成 Slack / Teams / Discord / Telegram / WhatsApp 原生消息。MIT。"
+      },
+      {
+        "rank": 9,
+        "repo": "elastic/elasticsearch",
+        "url": "https://github.com/elastic/elasticsearch",
+        "lang": "Java",
+        "stars": "79,075",
+        "delta": "+71",
+        "source": "daily",
+        "summary": "分布式搜索与分析引擎，同时兼作向量数据库。",
+        "highlight": "README 列出的场景直接包含 RAG、向量检索、全文搜索、日志、指标、APM 与安全日志；本地启动指引统一指向 elastic/start-local 仓库，避免文档分叉。"
+      },
+      {
+        "rank": 10,
+        "repo": "nodejs/node",
+        "url": "https://github.com/nodejs/node",
+        "lang": "JavaScript",
+        "stars": "123,730",
+        "delta": "+79",
+        "source": "daily",
+        "summary": "Node.js 跨平台 JavaScript 运行时主仓库。",
+        "highlight": "同时承载核心源码、构建流程与发布线（Current / LTS 双轨）；README 指向 nodejs.org 的安装包与各平台二进制，贡献者可从 good first issue 入手。"
+      },
+      {
+        "rank": 11,
+        "repo": "magnitudedev/magnitude",
+        "url": "https://github.com/magnitudedev/magnitude",
+        "lang": "Rust",
+        "stars": "12,957",
+        "delta": "+1,416",
+        "source": "daily",
+        "summary": "开源本地推理引擎：把模型铺到 GPU、内存与 SSD 三层，让普通 Mac / PC 也能跑大模型。",
+        "highlight": "针对超稀疏 MoE，按 token 预测并把专家从 SSD→RAM→VRAM 预取；下载时在你的芯片上自动编译调优 kernel 并配好 best speculative drafter；支持 Apple Silicon / NVIDIA / AMD / Intel / 纯 CPU，一键接入 Pi、OpenCode、Codex 等 agent，Apache-2.0。"
+      },
+      {
+        "rank": 12,
+        "repo": "BitterSecurity/Decepticon",
+        "url": "https://github.com/BitterSecurity/Decepticon",
+        "lang": "Python",
+        "stars": "9,152",
+        "delta": "+713",
+        "source": "daily",
+        "summary": "开源自主红队（渗透测试）agent。",
+        "highlight": "默认拉起 LiteLLM、PostgreSQL、Neo4j、LangGraph 与沙箱，按需启动 BloodHound CE、Sliver C2、Ghidra；作者称正把全部代码移植到 Rust 并做跨平台桌面端，原本收费的 web 工作台改为免费自托管 Docker 镜像；Apache-2.0。"
+      },
+      {
+        "rank": 13,
+        "repo": "unslothai/unsloth",
+        "url": "https://github.com/unslothai/unsloth",
+        "lang": "Python",
+        "stars": "82,506",
+        "delta": "+464",
+        "source": "daily",
+        "summary": "本地运行与训练 LLM / 扩散模型的一站式 UI 与库。",
+        "highlight": "支持 GGUF、MLX 与 Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等模型家族；提供 Docker 一键镜像（含 AMD ROCm 专用镜像）与 notebook 用的 core 精简镜像。"
+      },
+      {
+        "rank": 14,
+        "repo": "rancher/rancher",
+        "url": "https://github.com/rancher/rancher",
+        "lang": "Go",
+        "stars": "26,191",
+        "delta": "+58",
+        "source": "daily",
+        "summary": "完整的容器管理平台，统一纳管多个 Kubernetes 集群。",
+        "highlight": "提供集群与工作负载的统一 UI/API，并配套 RKE2、K3s 等发行版；Apache-2.0，企业内自建 K8s 管理平面的常见起点。"
+      },
+      {
+        "rank": 15,
+        "repo": "goharbor/harbor",
+        "url": "https://github.com/goharbor/harbor",
+        "lang": "Go",
+        "stars": "30,003",
+        "delta": "+22",
+        "source": "daily",
+        "summary": "CNCF 毕业的容器镜像与 OCI 制品仓库。",
+        "highlight": "以策略、RBAC、漏洞扫描与签名管理镜像和 OCI 制品；README 徽章包含 OCI Distribution 一致性测试、FOSSA 许可扫描与 OpenSSF Scorecard。"
+      },
+      {
+        "rank": 16,
+        "repo": "zeux/meshoptimizer",
+        "url": "https://github.com/zeux/meshoptimizer",
+        "lang": "C++",
+        "stars": "9,291",
+        "delta": "+54",
+        "source": "daily",
+        "summary": "网格优化库：让三角形网格更小、渲染更快。",
+        "highlight": "README 说明其思路是重排顶点与索引数据，使 GPU 各流水线阶段的处理效率更高；MIT 协议，被大量游戏与实时渲染引擎当作基础依赖。"
+      },
+      {
+        "rank": 17,
+        "repo": "jesdga95/basalt",
+        "url": "https://github.com/jesdga95/basalt",
+        "lang": "C++",
+        "stars": "4,552",
+        "delta": "+616",
+        "source": "daily",
+        "summary": "面向 NVIDIA Blackwell 的本地推理引擎。",
+        "highlight": "支持 Qwen3.8-Flash-Next、DeepSeek-V4.1-Flash、Qwen4-35B-A3B、Gemma 4、GLM-5.3-Flash 等；MoE 专家放系统内存、可分多卡；服务端同时提供 OpenAI 与 Anthropic 兼容 API，可跑在 DGX Spark（GB10）与 RTX Spark 笔记本。"
+      },
+      {
+        "rank": 18,
+        "repo": "prometheus/prometheus",
+        "url": "https://github.com/prometheus/prometheus",
+        "lang": "Go",
+        "stars": "68,380",
+        "delta": "+42",
+        "source": "daily",
+        "summary": "监控系统与时序数据库。",
+        "highlight": "以 pull 模型抓取指标、用 PromQL 查询，配套多维标签数据模型；CNCF 毕业项目，也是 Kubernetes 生态里默认的指标方案。"
+      },
+      {
+        "rank": 19,
+        "repo": "grafana/loki",
+        "url": "https://github.com/grafana/loki",
+        "lang": "Go",
+        "stars": "29,491",
+        "delta": "+28",
+        "source": "daily",
+        "summary": "「日志版 Prometheus」：只索引标签、不索引全文的日志聚合系统。",
+        "highlight": "通过只索引元数据标签而不是日志正文来压低存储成本，查询侧直接用 Grafana 的 LogQL；与 Prometheus 的标签模型一致，迁移心智负担小。"
+      },
+      {
+        "rank": 20,
+        "repo": "jackwener/OpenCLI",
+        "url": "https://github.com/jackwener/OpenCLI",
+        "lang": "JavaScript",
+        "stars": "32,724",
+        "delta": "+576",
+        "source": "daily",
+        "summary": "把任意网站变成 CLI，并驱动你已登录的 Chrome 供 AI agent 使用。",
+        "highlight": "README 称内置 170+ 站点适配器与通用浏览器原语（导航、填表、点击、抽取），定位为 agent-browser 的替代品；Apache-2.0，提供 npm 包与 Chrome 扩展，强调对 agent 来说是「确定性接口」。"
+      }
+    ]
+  },
+  "observation": [
+    "榜单几乎被「给 agent 装能力」的项目占满：chrome-devtools-mcp（浏览器调试）、OpenCLI（把网站变 CLI）、Decepticon（红队）、icm-architect（文件夹即架构）、ruflo（swarm 元框架），说明竞争焦点已从模型转向 agent 的接口与工具面。",
+    "本地推理是今天最强的增量方向：magnitude（+1,416）把专家分层放到 VRAM/RAM/SSD，basalt（+616）专攻 Blackwell，unsloth（+464）做本地训练 UI——三条路线都在解决「用自己的硬件跑得起大模型」。",
+    "生成式 UI 成为新标准之争：openui（+1,182）用自有流式语言省 token 并覆盖六大前端 runtime 加五个 IM 渠道，若被 agent 产品普遍采用，模型输出到界面的中间层会被标准化。",
+    "基础设施盘面依旧稳固：helm、flux2、rancher、harbor、prometheus、loki 齐上榜但增量都在百星以内，说明日常运维需求是稳定底座，而热度增量集中在 AI 工具链。",
+    "学习型仓库仍有强需求：ai-engineering-from-scratch（542 节课、MIT）靠「自己实现 + 保留评测」的路线冲到 +219，且刻意适配 agent 当助教，反映出开发者正系统补 AI 工程能力。"
+  ],
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（北京时间 12-08 06:00 → 12-09 06:00）· arXiv 回看到 12-07 提交 · 含「智能体/Agent」专项",
+    "sourcesUsed": [
+      "Hacker News",
+      "arXiv",
+      "OpenAI Blog",
+      "Google DeepMind",
+      "Google AI Blog",
+      "Simon Willison",
+      "Latent Space",
+      "量子位",
+      "GitHub Releases(agent 生态)",
+      "GitHub AI/ML Blog"
+    ],
+    "items": [
+      {
+        "category": "release",
+        "title": "Google 发布 Nano Banana 3 图像模型，并直接接入 Google 搜索",
+        "summary": "DeepMind 与 Google 官方博客同步宣布 Nano Banana 3，主打「精确的创作控制」，同日在 Google 搜索中上线创建与编辑图片功能。",
+        "why": "这是 Google 当前最强的图像模型，且第一次把图像生成/编辑直接铺到搜索入口，对图像类产品的分发格局影响最大。",
+        "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+        "source": "Google DeepMind / Google AI Blog（多源）",
+        "time": "12-09 01:00",
+        "heat": "官方发布"
+      },
+      {
+        "category": "release",
+        "title": "Cohere 发布开放权重语音识别模型 Transcribe 2",
+        "summary": "Cohere 推出 Transcribe 2 系列语音转文字模型，含完整版与 nano 版，权重开放；Simon Willison 当天就用它搭了一个实时转写 web 应用。",
+        "why": "开放权重的商用级 ASR 选择一直很少，两个尺寸同时放出意味着可本地部署、可按成本取舍，直接冲击闭源转写 API。",
+        "url": "https://cohere.com/blog/transcribe-2",
+        "source": "Hacker News / Simon Willison（多源）",
+        "time": "12-08 03:49",
+        "heat": "432 分 · 120 评论"
+      },
+      {
+        "category": "agent",
+        "title": "OpenAI Agents SDK 发布 v1.0.0-alpha.5：沙箱命令可继承环境变量",
+        "summary": "新版本让沙箱命令与命令钩子能从 executor 读取 DOCKER_HOST 等变量，创建或恢复 Sandbox 时可设 inherit_env=\"all\"。",
+        "why": "sandbox 与宿主环境的变量打通是 agent 真正能操作容器/本地工具的前提，这类细节决定 SDK 能否进生产。",
+        "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5",
+        "source": "GitHub Releases (openai-agents-python)",
+        "time": "12-08 03:05",
+        "heat": "官方发版"
+      },
+      {
+        "category": "agent",
+        "title": "arXiv：Action Decision Models——为 computer-use 智能体学「动作偏好」",
+        "summary": "论文指出「选一个看起来合理的动作」不等于「朝任务前进」，提出学习可复用的动作偏好模型，同时服务测试时扩展与策略改进。",
+        "why": "computer-use 是 agent 落地最热的场景，而动作选择的判别信号正是当前短板；可复用偏好模型有望降低每步重跑的算力开销。",
+        "url": "http://arxiv.org/abs/2612.11711v1",
+        "source": "arXiv (cs.AI)",
+        "time": "12-07 提交",
+        "heat": "新论文"
+      },
+      {
+        "category": "industry",
+        "title": "Anthropic 支付 11 亿英镑版权和解首笔款项",
+        "summary": "针对与作者/出版方的集体诉讼和解，Anthropic 已完成首笔支付，报道称这是创纪录的 11 亿英镑规模。",
+        "why": "这是训练数据版权案里金额最大的和解之一，付款落地意味着「用版权内容训练」的成本开始被实际定价。",
+        "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
+        "source": "Hacker News",
+        "time": "12-08 23:34",
+        "heat": "136 分 · 91 评论"
+      },
+      {
+        "category": "industry",
+        "title": "Anthropic 更新使用政策：禁止用 Claude 做密码学分析与攻击性网络用途",
+        "summary": "Claude 更新 cyber safeguards 相关条款，使用政策明确禁止借助 Claude 开发密码分析/破解等用途。",
+        "why": "模型能力越强，厂商越倾向在条款层面画红线；对做安全工具与红队产品的团队，这直接改变合规边界（对比今天榜上开源的 Decepticon）。",
+        "url": "https://simonwillison.net/2026/Dec/8/anthropic/",
+        "source": "Simon Willison（引 Anthropic 官方 changelog）",
+        "time": "12-09 03:17",
+        "heat": ""
+      },
+      {
+        "category": "industry",
+        "title": "OpenAI 用 Codex 组织关键漏洞的协同响应",
+        "summary": "OpenAI 官方介绍如何用 Codex 在补丁发布前评估风险、跨产品排查并测试防御措施，把编码 agent 用于自身安全响应流程。",
+        "why": "这是「编码 agent 进入生产安全流程」的官方一手案例，说明 agent 的价值正从写代码扩展到跨仓库的风险推理。",
+        "url": "https://openai.com/index/vulnerability-response-with-ai",
+        "source": "OpenAI Blog",
+        "time": "12-09 02:00",
+        "heat": "官方"
+      },
+      {
+        "category": "research",
+        "title": "arXiv：模仿会把老师的错误一起搬过来，筛选则固化学生自己的错误",
+        "summary": "研究用一个巧妙的判别法区分「学到的」与「本来就会的」：正确答案看不出来源，但老师的错误会留下痕迹；结论是模仿导入教师错误，选择则强化学生自身错误。",
+        "why": "给蒸馏与自蒸馏实践一个可操作的诊断工具，也解释了为什么「只挑好答案训练」并不能消除错误来源。",
+        "url": "http://arxiv.org/abs/2612.11691v1",
+        "source": "arXiv (cs.LG)",
+        "time": "12-07 提交",
+        "heat": "新论文"
+      }
+    ]
+  }
+}
