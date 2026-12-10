@@ -1,0 +1,485 @@
+{
+  "date": "2026-12-11",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "gh CLI 未登录，仓库 metadata、commits 与 Trending 页面全部用 curl 直连（api.github.com 与 github.com/trending），本次请求均成功，未遇到鉴权或限流报错。",
+    "github.com/trending 本次直接抓取成功，但日榜页面只返回 12 条，按规则用周榜（?since=weekly）补足到 20 条；items 中 source=daily / weekly 已逐条标注，star 总数为页面快照值，增量日榜为 stars today、周榜为 stars this week。",
+    "仓库提交窗口 since=2026-12-09T22:00Z（北京时间 12-10 06:00 起 24 小时），时间已换算为北京时间。deepseek-ai/deepseek-harness（master）过去 24 小时无新提交；earendil-works/pi（main）与 anomalyco/opencode（dev）均取满 per_page=30 单页上限，实际提交数可能更多，正文只挑功能/修复类主要提交，已跳过测试去 flake、依赖与格式类改动。",
+    "AI 前沿动态共 13 个来源抓取，13/13 成功；Anthropic News、CrewAI Blog、GitHub AI/ML Blog 当日 0 条新增。OpenAI Blog、Google DeepMind、Google AI Blog 的候选由脚本按「上次日报后新增」判定，不受 24 小时窗口限制。",
+    "arXiv 条目因索引滞后最多回看 96 小时，time 字段标注的是论文提交/收录时间（北京时间）。同一事件的多源报道已合并为一条并标注来源。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-09T22:00Z，时间为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 24h 内 0 条提交",
+        "items": [
+          {
+            "title": "过去 24 小时无新提交",
+            "desc": "最近一次提交早于本次窗口，本仓库本期无内容可报",
+            "author": "—",
+            "time": "—"
+          }
+        ]
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 30 条（取满单页上限）· 发布 v1.9.1",
+        "items": [
+          {
+            "title": "Release v1.9.1，并开启下一周期 [Unreleased] 段",
+            "desc": "版本发布",
+            "author": "David Brailovsky",
+            "time": "12-11 05:19"
+          },
+          {
+            "title": "feat(p4)：打开的文件独占一栏，支持文件预览器、HTML 与 PDF",
+            "desc": "编辑器/工作区能力扩展",
+            "author": "Armin Ronacher",
+            "time": "12-11 02:09"
+          },
+          {
+            "title": "feat(p4)：打开文件时把 Files 栏一分为二，浏览器在上",
+            "desc": "分栏布局",
+            "author": "Armin Ronacher",
+            "time": "12-11 04:00"
+          },
+          {
+            "title": "feat(chord)：页面基代码里的字面量 import() 变成首次调用才加载的 chunk",
+            "desc": "按需懒加载",
+            "author": "Mario Zechner",
+            "time": "12-11 03:48"
+          },
+          {
+            "title": "feat(p4-mac)：每次构建产出 contents report，与前一晚 nightly 做 diff（ERNDL-1089）",
+            "desc": "构建产物审计",
+            "author": "Christian Klotz",
+            "time": "12-11 00:40"
+          },
+          {
+            "title": "fix(mcp)：宿主异常退出时清理 Windows 上的 stdio server 进程树（#12980）",
+            "desc": "MCP 进程泄漏修复",
+            "author": "Petr Houška",
+            "time": "12-11 04:04"
+          },
+          {
+            "title": "fix(tui)：Markdown 流式输出时只对变化块的 inline 文本做词法分析（#12982）",
+            "desc": "流式渲染性能",
+            "author": "Petr Houška",
+            "time": "12-11 04:57"
+          },
+          {
+            "title": "feat(p4-mac)：个人主题与原生宿主同步（ERNDL-1283）",
+            "desc": "主题一致性",
+            "author": "Caren Thomas",
+            "time": "12-11 02:37"
+          },
+          {
+            "title": "feat(coding-agent)：新增一次性 Pi → Radius 引导，并在引导里用彩虹色画「free usage」",
+            "desc": "产品引导/商业化",
+            "author": "Mario Zechner",
+            "time": "12-11 01:59"
+          },
+          {
+            "title": "fix(ai)：从 catalog 测试中移除 GitHub Copilot 的 kimi-k3",
+            "desc": "模型目录维护",
+            "author": "Mario Zechner",
+            "time": "12-11 02:54"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 30 条（取满单页上限）· 新增两家网关 provider",
+        "items": [
+          {
+            "title": "feat(ai)：新增 Api.make，用于自定义语言 API（#69747）",
+            "desc": "AI SDK 可扩展性",
+            "author": "Aiden Cline",
+            "time": "12-11 05:54"
+          },
+          {
+            "title": "feat(ai)：ai.text / ai.object 只返回完整答案（#69294）",
+            "desc": "输出可靠性",
+            "author": "Aiden Cline",
+            "time": "12-11 04:47"
+          },
+          {
+            "title": "feat(core)：新增 Kong AI Gateway provider（#69097）",
+            "desc": "企业网关接入",
+            "author": "victor",
+            "time": "12-10 22:12"
+          },
+          {
+            "title": "feat(core)：新增 Portkey provider（#69096）",
+            "desc": "LLM 网关接入",
+            "author": "victor",
+            "time": "12-10 21:33"
+          },
+          {
+            "title": "fix(core)：MCP skill 文件改为指向 read 工具（#69577）",
+            "desc": "MCP 工具调用修正",
+            "author": "Aiden Cline",
+            "time": "12-10 23:25"
+          },
+          {
+            "title": "fix(core)：MCP resource 同时含媒体时保留文本部分（#69561）",
+            "desc": "多模态内容处理",
+            "author": "Aiden Cline",
+            "time": "12-10 23:25"
+          },
+          {
+            "title": "feat(ai)：WebSocket 连接池空闲超过 closeIdleAfter 后关闭（#69743）",
+            "desc": "连接资源回收",
+            "author": "Aiden Cline",
+            "time": "12-11 05:40"
+          },
+          {
+            "title": "fix(client)：SIGKILL 前等待服务自身的关闭截止时间（#69720）",
+            "desc": "进程退出健壮性",
+            "author": "Aiden Cline",
+            "time": "12-11 02:16"
+          },
+          {
+            "title": "feat(tui)：登录过程中展示完整的套餐说明（#69539）",
+            "desc": "登录体验",
+            "author": "Aiden Cline",
+            "time": "12-11 03:17"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 12,
+      "weekly": 8
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "langbot-app/LangBot",
+        "url": "https://github.com/langbot-app/LangBot",
+        "lang": "Python",
+        "stars": "21,642",
+        "delta": "+845",
+        "source": "daily",
+        "summary": "把 AI agent 接进聊天工具的多平台机器人框架，主打工作流、Agent 与知识库编排，覆盖 Discord / Slack / LINE / 飞书等渠道。",
+        "highlight": "Apache-2.0，2022-12 创建，已有 2,032 fork；topics 同时标了 coze、dify、deepseek，定位是「国内模型 + 海外 IM」之间的胶水层。"
+      },
+      {
+        "rank": 2,
+        "repo": "magnitudedev/magnitude",
+        "url": "https://github.com/magnitudedev/magnitude",
+        "lang": "Rust",
+        "stars": "16,310",
+        "delta": "+1,750",
+        "source": "daily",
+        "summary": "开源本地推理引擎：把模型分摊到 GPU、内存与 SSD，让普通 Mac 也能跑大模型。",
+        "highlight": "Apache-2.0，2026-06 创建，1,375 fork；周榜同样在列（+4,609），是本期唯一日/周双榜的本地推理项目。"
+      },
+      {
+        "rank": 3,
+        "repo": "mksglu/context-mode",
+        "url": "https://github.com/mksglu/context-mode",
+        "lang": "JavaScript",
+        "stars": "35,821",
+        "delta": "+438",
+        "source": "daily",
+        "summary": "本地插件，把工具输出挡在编码 agent 的上下文窗口之外，用沙箱与 SQLite FTS5 做检索式回取。",
+        "highlight": "topics 明确写了 claude-code-hooks、claude-code-plugin、codex-cli——直接挂在现有编码 agent 的钩子上，不需要换工具。"
+      },
+      {
+        "rank": 4,
+        "repo": "forcedotcom/sf-skills",
+        "url": "https://github.com/forcedotcom/sf-skills",
+        "lang": "Python",
+        "stars": "1,325",
+        "delta": "+4",
+        "source": "daily",
+        "summary": "Salesforce 官方整理的 agent skills 集合，面向 Agentforce Vibes 构建应用。",
+        "highlight": "Apache-2.0，2025-11 创建，454 fork；厂商官方下场发「技能包」，说明 agent skill 正在变成交付物。"
+      },
+      {
+        "rank": 5,
+        "repo": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "lang": "Python",
+        "stars": "270,171",
+        "delta": "+376",
+        "source": "daily",
+        "summary": "Nous Research 的通用 agent 项目，自述「会随你成长的 agent」。",
+        "highlight": "27 万 star、61,696 fork，topics 覆盖 claude-code / codex / chatgpt 等外部 harness；star 基数极大，日增已明显放缓。"
+      },
+      {
+        "rank": 6,
+        "repo": "hindsightai/hindsight",
+        "url": "https://github.com/hindsightai/hindsight",
+        "lang": "Python",
+        "stars": "69,601",
+        "delta": "+2,236",
+        "source": "daily",
+        "summary": "会学习的 agent 记忆层（Agent Memory That Learns）。",
+        "highlight": "MIT，2025-10 创建，8,436 fork，topics 为 agentic-ai / ai-memory；本期日增第二高，仅次于 magnitude。"
+      },
+      {
+        "rank": 7,
+        "repo": "XiaomingX/ai-money-maker-handbook",
+        "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+        "lang": "CSS",
+        "stars": "10,895",
+        "delta": "+1,193",
+        "source": "daily",
+        "summary": "中文 AI 副业赚钱案例合集，整理用 AI 做副业的路径与工具。",
+        "highlight": "Apache-2.0，2024-11 创建，1,001 fork；非工程类项目冲进日榜前十，反映榜单受众里「变现」需求的权重。"
+      },
+      {
+        "rank": 8,
+        "repo": "zed-industries/gpui",
+        "url": "https://github.com/zed-industries/gpui",
+        "lang": "Rust",
+        "stars": "4,447",
+        "delta": "+918",
+        "source": "daily",
+        "summary": "Rust 的 GPU 加速 UI 框架，混合 immediate 与 retained 两种模式。",
+        "highlight": "2022-06 创建、仅 143 fork，是 Zed 编辑器抽出的底层库；本期因 Zed 生态曝光首次大幅上量。"
+      },
+      {
+        "rank": 9,
+        "repo": "koala73/worldmonitor",
+        "url": "https://github.com/koala73/worldmonitor",
+        "lang": "TypeScript",
+        "stars": "92,221",
+        "delta": "+357",
+        "source": "daily",
+        "summary": "开源实时全球情报仪表盘，附 REST API 与 MCP server，覆盖地缘政治与冲突动态。",
+        "highlight": "AGPL-3.0，2026-01 创建，14,466 fork；topics 含 mcp-server 与 gemini-cli-extension，走「数据 + MCP 工具」路线。"
+      },
+      {
+        "rank": 10,
+        "repo": "MiniMax-AI/minimax-code",
+        "url": "https://github.com/MiniMax-AI/minimax-code",
+        "lang": "TypeScript",
+        "stars": "2,959",
+        "delta": "+200",
+        "source": "daily",
+        "summary": "MiniMax 的编码 agent / harness 项目，主打在成本与注意力约束下交付智能。",
+        "highlight": "MIT，2026-06 创建，389 fork，topics 直接写 coding-agents / harness——模型厂商自己下场做 harness 的又一例。"
+      },
+      {
+        "rank": 11,
+        "repo": "elastic/elasticsearch",
+        "url": "https://github.com/elastic/elasticsearch",
+        "lang": "Java",
+        "stars": "79,413",
+        "delta": "+233",
+        "source": "daily",
+        "summary": "开源分布式搜索与分析引擎。",
+        "highlight": "2010 年创建的老牌基础设施，26,219 fork；在 AI 工具包围中仍有 233 日增，检索底座的需求没有消失。"
+      },
+      {
+        "rank": 12,
+        "repo": "PurpleDoubleD/locally-uncensored",
+        "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+        "lang": "TypeScript",
+        "stars": "7,248",
+        "delta": "+1,094",
+        "source": "daily",
+        "summary": "桌面端一体化本地 AI 工作台：聊天、图像与视频生成，外加一个编码 agent。",
+        "highlight": "AGPL-3.0，2026-03 创建，1,042 fork；topics 含 coding-agent、flux、ai-studio，把「本地 + 全家桶」做成一个安装包。"
+      },
+      {
+        "rank": 13,
+        "repo": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "lang": "TypeScript",
+        "stars": "172,543",
+        "delta": "+17,969",
+        "source": "weekly",
+        "summary": "用自己的订阅跑一队 bot（Claude Code、Grok、Codex 等），桌面 / 移动 / 远程 runtime 三端可用。",
+        "highlight": "周增 17,969 为本期最高；MIT，2026-03 创建，11,076 fork，topics 含 agent-ide、ghostty——「agent 舰队运行时」已成独立品类。"
+      },
+      {
+        "rank": 14,
+        "repo": "Niko1221/Strata",
+        "url": "https://github.com/Niko1221/Strata",
+        "lang": "C++",
+        "stars": "59,727",
+        "delta": "+8,593",
+        "source": "weekly",
+        "summary": "在任意消费级硬件上跑大模型，Windows / Linux / Mac 一键安装，兼容 Intel、AMD、NVIDIA 与 Apple 芯片。",
+        "highlight": "MIT，2026-09 创建即 6,899 fork，三个月冲到近 6 万 star；与 magnitude、basalt 同属本地推理赛道。"
+      },
+      {
+        "rank": 15,
+        "repo": "VoltAgent/awesome-design-md",
+        "url": "https://github.com/VoltAgent/awesome-design-md",
+        "lang": "—",
+        "stars": "138,660",
+        "delta": "+7,360",
+        "source": "weekly",
+        "summary": "各大品牌设计系统的 DESIGN.md 文件合集，丢进项目就能让编码 agent 生成风格一致的 UI。",
+        "highlight": "MIT，2026-03 创建，15,117 fork，topics 含 vibe-coding / design-md；把「设计规范」变成 agent 可读的上下文文件。"
+      },
+      {
+        "rank": 16,
+        "repo": "thesysdev/openui",
+        "url": "https://github.com/thesysdev/openui",
+        "lang": "TypeScript",
+        "stars": "22,413",
+        "delta": "+6,157",
+        "source": "weekly",
+        "summary": "生成式 UI 的开放标准，让 agent 输出可渲染的界面而不是纯文本。",
+        "highlight": "MIT，2024-12 创建，1,745 fork，topics 含 ag-ui、langchain；周增 6,157 说明「agent 的输出层」正被标准化。"
+      },
+      {
+        "rank": 17,
+        "repo": "tt-a1i/archify",
+        "url": "https://github.com/tt-a1i/archify",
+        "lang": "JavaScript",
+        "stars": "107,416",
+        "delta": "+4,378",
+        "source": "weekly",
+        "summary": "把想法、方案或代码库变成交互式图表或单页答案，支持 10 种图型、架构诊断与 PR 走查。",
+        "highlight": "Apache-2.0，2026-04 创建，7,434 fork；以 Claude Agent Skill 形式分发，是 skill 生态里少见的十万 star 项目。"
+      },
+      {
+        "rank": 18,
+        "repo": "BitterSecurity/Decepticon",
+        "url": "https://github.com/BitterSecurity/Decepticon",
+        "lang": "Python",
+        "stars": "10,592",
+        "delta": "+2,642",
+        "source": "weekly",
+        "summary": "面向红队的自主黑客 agent，自动做渗透测试与漏洞利用验证。",
+        "highlight": "Apache-2.0，2025-06 创建，1,951 fork，topics 含 autonomous-exploit-testing；连续上榜，安全 agent 的开源路线仍在吸量。"
+      },
+      {
+        "rank": 19,
+        "repo": "Infisical/infisical",
+        "url": "https://github.com/Infisical/infisical",
+        "lang": "TypeScript",
+        "stars": "33,638",
+        "delta": "+2,562",
+        "source": "weekly",
+        "summary": "开源密钥、证书与访问管理平台，现已在定位里加上「AI Agents」。",
+        "highlight": "33,638 star、周增 2,562；把 agent 当一等身份来管密钥，是 agent 落地后新增的刚需。"
+      },
+      {
+        "rank": 20,
+        "repo": "unslothai/unsloth",
+        "url": "https://github.com/unslothai/unsloth",
+        "lang": "Python",
+        "stars": "83,168",
+        "delta": "+2,189",
+        "source": "weekly",
+        "summary": "本地运行与训练 LLM / 扩散模型的 UI，主打低显存微调，支持 GGUF、MLX 与 Qwen4、DeepSeek-V4.1 等模型。",
+        "highlight": "Apache-2.0，2023-11 创建，7,999 fork；昨日还在日榜（+344），本周累计 2,189，属稳定的长期项目。"
+      }
+    ]
+  },
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（北京时间 12-10 06:00 → 12-11 06:00）· arXiv 回看到 12-07 收录 · 含「智能体/Agent」专项",
+    "sourcesUsed": [
+      "Hacker News",
+      "Google DeepMind",
+      "OpenAI Blog",
+      "GitHub Blog",
+      "GitHub Releases(agent 生态)",
+      "arXiv"
+    ],
+    "items": [
+      {
+        "category": "release",
+        "title": "Google DeepMind 发布 Gemini Transcribe 1：面向真实环境音频的高精度转录",
+        "summary": "DeepMind 官方博客称新模型在真实场景音频上做到更准确、更鲁棒的转录，Hacker News 当日以同名条目登上热榜（313 分 / 185 评论）。",
+        "why": "转录是语音 agent 与会议/客服流水线的入口环节，官方把「真实环境鲁棒性」当卖点，意味着噪声与口音仍是当前瓶颈。",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "source": "Google DeepMind / Hacker News（多源）",
+        "time": "12-11 01:06",
+        "heat": "313 分 · 185 评论"
+      },
+      {
+        "category": "research",
+        "title": "AlphaFold Kinome：用 3D 结构绘制细胞内部的信号接线",
+        "summary": "DeepMind 发布 AlphaFold Kinome，基于蛋白三维结构刻画六个物种中细胞如何传递信号。",
+        "why": "从单蛋白结构预测走到激酶组/通路尺度，是把 AlphaFold 用于药物靶点与机制研究的下一步。",
+        "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+        "source": "Google DeepMind",
+        "time": "12-10 21:59",
+        "heat": "官方博客"
+      },
+      {
+        "category": "research",
+        "title": "OpenAI 与 Ligo Biosciences 建 CryoAnalysisBench，评测 AI 读冷冻电镜图",
+        "summary": "双方用 100 个冷冻电镜任务构建基准，官方称 GPT-6.2 Astra 在部分较简单的分子结构上达到专家水平。",
+        "why": "科学基准比通用榜单更能说明模型能否进实验室；同时「部分较简单任务」的限定也提示能力边界仍清晰。",
+        "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+        "source": "OpenAI Blog",
+        "time": "12-10 16:00",
+        "heat": "官方博客"
+      },
+      {
+        "category": "industry",
+        "title": "报道称 DeepSeek 寻求在上海 IPO 中拿到 2500 亿美元估值",
+        "summary": "据 maccus.fr 报道，DeepSeek 计划在上海上市，目标估值 2500 亿美元；该消息在 Hacker News 登上热榜（289 分 / 166 评论）。",
+        "why": "若成行，将是国产大模型公司最大规模的一次公开市场定价，也会给「开源权重 + 商业化」路线一个公开估值锚。",
+        "url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
+        "source": "Hacker News",
+        "time": "12-11 03:11",
+        "heat": "289 分 · 166 评论"
+      },
+      {
+        "category": "industry",
+        "title": "美国众议院两份法案拟对开放权重模型设 KYC 与权重发布禁令",
+        "summary": "两份提案同时指向开放权重模型：一份要求下载/使用前做 KYC 身份核验，另一份涉及对特定权重发布的限制。",
+        "why": "监管从「模型能力分级」转向「权重流通管控」，会直接影响开源社区的分发方式与合规成本。",
+        "url": "https://twitter.com/superalesha/status/2130956967006908910",
+        "source": "Hacker News",
+        "time": "12-11 02:59",
+        "heat": "149 分 · 140 评论"
+      },
+      {
+        "category": "release",
+        "title": "Anthropic 上线 Explore：一个 Claude artifacts 应用商店",
+        "summary": "Anthropic 推出 Explore，把用户用 Claude 生成的 artifacts 做成可浏览、可发现的应用集市。",
+        "why": "artifacts 从「个人产物」变成「可分发应用」，是 Anthropic 在 agent 产出物上补的一层分发与生态。",
+        "url": "https://claude.com/resources/articles/explore-artifacts",
+        "source": "Hacker News",
+        "time": "12-10 05:50",
+        "heat": "157 分 · 115 评论"
+      },
+      {
+        "category": "agent",
+        "title": "GitHub Copilot 上线程序化工具调用（public preview）",
+        "summary": "Copilot CLI、Copilot 应用与 Copilot SDK 均可选择启用程序化工具调用（programmatic tool calling），目前为公开预览。",
+        "why": "让模型写代码编排工具调用、而不是逐次往返，是降低多工具 agent 延迟与 token 成本的主流解法，Copilot 三端同时铺开说明它被视为默认能力。",
+        "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+        "source": "GitHub Blog",
+        "time": "12-11 03:34",
+        "heat": "官方 changelog"
+      },
+      {
+        "category": "agent",
+        "title": "LangChain 1.6.0 发布：原生工具搜索模式，按用户检索可用工具",
+        "summary": "langchain==1.6.0 新增 native tool search mode，并在 ToolSearchMiddleware 中按用户检索其可用工具，同时提升 LangSmith 与 LangGraph SDK 的最低版本。",
+        "why": "工具数量一多，把全部 schema 塞进上下文就不可行；框架层提供「先检索工具再调用」，是 agent 规模化的必要一步。",
+        "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0",
+        "source": "GitHub Releases (langchain)",
+        "time": "12-11 05:20",
+        "heat": "官方发版"
+      }
+    ]
+  },
+  "observation": [
+    "今天的榜单几乎被「agent 的上下文、记忆与运行时」包场：hindsight（agent 记忆，+2,236）、context-mode（把工具输出移出上下文，+438）、orca（用自己订阅跑一队 bot，周增 17,969）分别对应记忆、上下文与执行三个层面，竞争点已从模型能力转到「怎么把模型喂好、跑稳」。",
+    "本地推理形成三条并行路线：magnitude 做 GPU/RAM/SSD 异构分摊（日增 1,750）、Strata 做三平台一键安装（周增 8,593）、locally-uncensored 做桌面全家桶（日增 1,094），共同前提都是绕开云端 API。",
+    "编码 agent 的生态在纵向分层：底层是 orca 这类舰队运行时，中层是 cursor/plugins、sf-skills 这类技能与插件规范，上层是 awesome-design-md、archify 这类喂给 agent 的素材与 skill——「给 agent 用的东西」本身成了独立品类。",
+    "政策风险开始具体化：同日出现 DeepSeek 2500 亿美元 IPO 传闻与两份针对开放权重的众议院法案（KYC、权重发布限制），资本化与管制在同一周推进，开源分发的合规成本会先体现在企业侧。",
+    "官方实验室的发布重心偏向科学应用而非聊天：DeepMind 的 AlphaFold Kinome、OpenAI 的冷冻电镜基准，都把「能不能做科研任务」当成下一阶段的证明题。"
+  ]
+}
