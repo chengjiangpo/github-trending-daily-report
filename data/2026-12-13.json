@@ -1,0 +1,471 @@
+{
+  "date": "2026-12-13",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "gh CLI 未登录，仓库元数据与提交走 curl 直连 api.github.com 公共 API（本次调用时 core 配额剩 53）；GitHub Trending 页面本次抓取成功（HTTP 200），日榜 12 条、周榜 17 条，均含页面渲染的 stars today / this week 数值。",
+    "日榜仅 12 条，其中 1 条为成人内容聚合客户端（twobirdsfly/Hentai-Park，单日 +1,638），未予收录；按周榜涨幅补入 9 个未在日榜出现的项目（magnitudedev/magnitude、Niko1221/Strata、stablyai/orca、thesysdev/openui、jesdga95/basalt、BitterSecurity/Decepticon、andrewyng/openworker、Infisical/infisical、jundot/omlx），source 标 weekly；周榜中与日榜重复的 LangBot、context-mode、worldmonitor 已剔除。",
+    "deepseek-ai/deepseek-harness 24h 内 20 条提交；earendil-works/pi 与 anomalyco/opencode 均返回 30 条（达 per_page=30 上限，实际可能更多），简报只挑功能/修复类主要提交。",
+    "AI 前沿动态：13 个源全部抓取成功，共 37 条候选；OpenAI Blog、Anthropic News、Google DeepMind、Google AI Blog、CrewAI Blog、GitHub AI/ML Blog 本次均无新增条目，故无官方大模型博客条目可列。",
+    "arXiv 条目为 12-11 提交（索引滞后，仍在 96 小时回看窗口内）；「搜索走私」与 Claude 停机两则来自 Hacker News 讨论，分别按原作者博客与用户自述转述，未做额外推断。",
+    "星标总数与日增/周增均取自 Trending 页面当次渲染结果，未做估算；PathOfBuilding-PoE2 仓库无描述，简介按项目名与语言保守表述。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-11T22:00Z，时间已换算为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 24h 内 20 条提交 · 发布 0.3.0-rc.1，Computer use 走向前台",
+        "items": [
+          {
+            "title": "Merge PR #10360（release-dsh-0.3.0-rc.1）",
+            "desc": "合并 0.3.0 候选版发版分支",
+            "author": "imccyu",
+            "time": "12-12 18:18"
+          },
+          {
+            "title": "release(dsh): 0.3.0-rc.1",
+            "desc": "发布 0.3.0 首个候选版",
+            "author": "imccyu",
+            "time": "12-12 18:05"
+          },
+          {
+            "title": "refactor(experimental)!: 移除 @deepseek-ai/dsh-client-ui-rewind",
+            "desc": "破坏性重构，删掉客户端回退 UI 包",
+            "author": "liukx0205",
+            "time": "12-12 17:17"
+          },
+          {
+            "title": "fix(desktop): 自动更新后结束 cua helper 进程（#9848）",
+            "desc": "修复桌面端升级后的残留进程",
+            "author": "Yudong Han",
+            "time": "12-12 17:30"
+          },
+          {
+            "title": "feat(cua): 偏好设置拆分、加入操作动画开关（#10318）",
+            "desc": "Computer use 可配置性增强",
+            "author": "涂轶翔",
+            "time": "12-12 16:23"
+          },
+          {
+            "title": "feat(plugins): 实验插件列表把 Computer use 提到首位",
+            "desc": "CUA 在插件市场获得更高曝光",
+            "author": "Yixiang Tu",
+            "time": "12-12 13:47"
+          },
+          {
+            "title": "feat(app-cast): 按会话记住被关闭的预览窗口",
+            "desc": "预览交互细节打磨",
+            "author": "涂轶翔",
+            "time": "12-12 11:03"
+          }
+        ]
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 30 条提交（达 per_page 上限）· 几乎全部集中在 durable 引擎的 code mode park 语义",
+        "items": [
+          {
+            "title": "feat(durable): code mode 只在脚本等待嵌套调用时挂起（#12026）",
+            "desc": "park 机制核心实现",
+            "author": "Mario Zechner",
+            "time": "12-13 02:05"
+          },
+          {
+            "title": "feat(durable): 被挂起的脚本在其进程遭 SIGKILL 后仍可恢复，重放亦然",
+            "desc": "崩溃恢复能力",
+            "author": "Mario Zechner",
+            "time": "12-13 02:11"
+          },
+          {
+            "title": "feat(durable): 重启矩阵覆盖每个 commit 前 / 后的切点",
+            "desc": "补齐全链路恢复测试",
+            "author": "Mario Zechner",
+            "time": "12-13 02:10"
+          },
+          {
+            "title": "fix(durable): 挂起脚本的超时计为自身失败，调用列表按同一时点读取（#12026）",
+            "desc": "修正超时与批次读取语义",
+            "author": "Mario Zechner",
+            "time": "12-13 04:14"
+          },
+          {
+            "title": "fix(p4): page stand-ins 第一轮评审修复，页面对象不越过 close 存活",
+            "desc": "界面层测试替身收敛",
+            "author": "Mario Zechner",
+            "time": "12-13 04:08"
+          },
+          {
+            "title": "docs(durable): footguns 与 harness 指南补上 code mode 的 park",
+            "desc": "同步设计文档",
+            "author": "Mario Zechner",
+            "time": "12-13 03:57"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 30 条提交（达上限）· 接入 Astra 持久推理 + Go 订阅引导落地",
+        "items": [
+          {
+            "title": "feat(voice): 支持自定义 / Console realtime provider，不再被 OpenAI key 遮蔽（#69771）",
+            "desc": "语音链路解除单一供应商绑定",
+            "author": "xjdr-noumena",
+            "time": "12-13 05:51"
+          },
+          {
+            "title": "feat(core): 为 OpenAI GPT-6.3 Astra 开放 persistent reasoning（#70452）",
+            "desc": "新模型能力当天接入",
+            "author": "Aiden Cline",
+            "time": "12-13 05:00"
+          },
+          {
+            "title": "feat(ai): 支持 OpenAI persistent reasoning（实验）（#70449）",
+            "desc": "provider 层新增推理状态保持",
+            "author": "Aiden Cline",
+            "time": "12-13 04:22"
+          },
+          {
+            "title": "fix(core): Code Mode 直接暴露 sessionID，不再改写 URL（#70429）",
+            "desc": "会话标识传递修正",
+            "author": "Aiden Cline",
+            "time": "12-13 05:01"
+          },
+          {
+            "title": "feat(app): 首次运行与 provider 列表提供 Go 订阅入口（#70458）",
+            "desc": "订阅转化的入口铺设",
+            "author": "Jack",
+            "time": "12-13 02:23"
+          },
+          {
+            "title": "feat(core): 订阅出现时刷新 Go 访问权限（#70442）",
+            "desc": "订阅状态与权限联动",
+            "author": "Jack",
+            "time": "12-13 01:58"
+          },
+          {
+            "title": "feat(codemode): psychoscript 升到 0.19.0（#70350）",
+            "desc": "code mode 运行时升级",
+            "author": "Aiden Cline",
+            "time": "12-13 01:15"
+          },
+          {
+            "title": "docs: 新增 Console API 协议与媒体指南（#70377）",
+            "desc": "补齐 API 文档",
+            "author": "Walter",
+            "time": "12-12 19:09"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 11,
+      "weekly": 9
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "mksglu/context-mode",
+        "url": "https://github.com/mksglu/context-mode",
+        "lang": "JavaScript",
+        "stars": "37,831",
+        "delta": "+1,273",
+        "source": "daily",
+        "summary": "本地插件，把工具输出挡在编码 agent 的上下文窗口之外，改用沙盒与 SQLite FTS5 检索。",
+        "highlight": "描述称可减少 99% 上下文字节、零遥测，兼容 Claude Code、Codex、Pi、OpenCode、Gemini CLI、Copilot CLI 等十余个 agent；单日 +1,273，较昨日 +469 明显加速。"
+      },
+      {
+        "rank": 2,
+        "repo": "zed-industries/gpui",
+        "url": "https://github.com/zed-industries/gpui",
+        "lang": "Rust",
+        "stars": "5,942",
+        "delta": "+648",
+        "source": "daily",
+        "summary": "Zed 团队的 GPU 加速 Rust UI 框架，混合即时模式与保留模式。",
+        "highlight": "README：直接调用各平台图形 API（Metal 等），原生支持 macOS / Windows / Linux，经 WebAssembly 进浏览器，iOS 为实验性；Apache-2.0，pre-1.0 阶段会有 breaking change。"
+      },
+      {
+        "rank": 3,
+        "repo": "langbot-app/LangBot",
+        "url": "https://github.com/langbot-app/LangBot",
+        "lang": "Python",
+        "stars": "23,856",
+        "delta": "+926",
+        "source": "daily",
+        "summary": "让 agent 直接在聊天里干活的平台：工作流、Agent、知识库编排与插件系统。",
+        "highlight": "自述覆盖 Discord / Slack / LINE / Telegram / 微信 / 飞书 / 钉钉 / QQ / WhatsApp / Matrix 等入口；单日 +926。"
+      },
+      {
+        "rank": 4,
+        "repo": "BaaRai/ARTEX",
+        "url": "https://github.com/BaaRai/ARTEX",
+        "lang": "Go",
+        "stars": "39,064",
+        "delta": "+1,068",
+        "source": "daily",
+        "summary": "自托管的自主渗透测试平台：planner 拆目标、worker 跑真实工具，结论必须绑定证据。",
+        "highlight": "README：资产图与探索图双图联动，每条结论可附抓到的请求 / 响应；所有自主动作过 scope 规则、审批门与 token/轮次预算；单个 Go 二进制内嵌 Next.js UI。"
+      },
+      {
+        "rank": 5,
+        "repo": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+        "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+        "lang": "Lua",
+        "stars": "2,182",
+        "delta": "+108",
+        "source": "daily",
+        "summary": "Path of Building 社区的 PoE2 构筑规划工具。",
+        "highlight": "Lua 编写、2,182 星；仓库无描述，是这份榜单里少见的非 AI 项目。"
+      },
+      {
+        "rank": 6,
+        "repo": "cloudflare/security-audit-skill",
+        "url": "https://github.com/cloudflare/security-audit-skill",
+        "lang": "JavaScript",
+        "stars": "86,229",
+        "delta": "+1,418",
+        "source": "daily",
+        "summary": "Cloudflare 的编码 agent skill：多阶段安全审计，产出可独立验证、机器可读的结论。",
+        "highlight": "8.62 万星、单日 +1,418；把「审计结论要能被机器复核」写进 skill 的契约。"
+      },
+      {
+        "rank": 7,
+        "repo": "koala73/worldmonitor",
+        "url": "https://github.com/koala73/worldmonitor",
+        "lang": "TypeScript",
+        "stars": "93,464",
+        "delta": "+608",
+        "source": "daily",
+        "summary": "开源实时全球情报看板，同时提供 REST API 与 MCP server。",
+        "highlight": "9.35 万星；地缘、冲突、航运咽喉、市场与国家风险都被做成 agent 可直接调用的接口。"
+      },
+      {
+        "rank": 8,
+        "repo": "CopilotKit/OpenBot",
+        "url": "https://github.com/CopilotKit/OpenBot",
+        "lang": "TypeScript",
+        "stars": "15,492",
+        "delta": "+223",
+        "source": "daily",
+        "summary": "可自托管的「AI 同事」工作台：自带模型、自带 agent、自己掌握基础设施。",
+        "highlight": "README 强调模块化与 K8s 部署，可完全跑在自己的服务器上；页面挂着 Trendshift 当日第 3 的徽章。"
+      },
+      {
+        "rank": 9,
+        "repo": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "lang": "Python",
+        "stars": "271,083",
+        "delta": "+336",
+        "source": "daily",
+        "summary": "Nous Research 的「自我改进」agent：把经验沉淀成技能，跨会话记住你是谁。",
+        "highlight": "27.1 万星；README 列出学习闭环（自动生成并迭代 skill、FTS5 会话检索、Honcho 用户建模）、子 agent 并行、6 种终端后端与内置 cron 调度，可从 Telegram 远程指挥。"
+      },
+      {
+        "rank": 10,
+        "repo": "DietrichGebert/ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "lang": "JavaScript",
+        "stars": "210,491",
+        "delta": "+1,110",
+        "source": "daily",
+        "summary": "让 agent 像「最懒的资深工程师」那样思考：最好的代码是不写的代码。",
+        "highlight": "21 万星，是榜上星标最高的项目，单日仍有 +1,110；诉求与上下文压缩类工具同源——少做无用功。"
+      },
+      {
+        "rank": 11,
+        "repo": "weave-os/router",
+        "url": "https://github.com/weave-os/router",
+        "lang": "Go",
+        "stars": "6,262",
+        "delta": "+293",
+        "source": "daily",
+        "summary": "面向 agentic 系统的模型路由：每个 prompt 在 50ms 内选到合适模型。",
+        "highlight": "描述称改一个 endpoint 即可降本 40–70%；Go 实现，6,262 星。"
+      },
+      {
+        "rank": 12,
+        "repo": "magnitudedev/magnitude",
+        "url": "https://github.com/magnitudedev/magnitude",
+        "lang": "Rust",
+        "stars": "18,340",
+        "delta": "+7,587",
+        "source": "weekly",
+        "summary": "开源推理引擎，把模型拆到 GPU、内存与 SSD 上，让普通 Mac / PC 也能跑。",
+        "highlight": "周榜 +7,587；覆盖 Apple Silicon、NVIDIA、AMD、Intel 到纯 CPU。"
+      },
+      {
+        "rank": 13,
+        "repo": "Niko1221/Strata",
+        "url": "https://github.com/Niko1221/Strata",
+        "lang": "C++",
+        "stars": "61,497",
+        "delta": "+9,831",
+        "source": "weekly",
+        "summary": "在消费级硬件上跑大模型：Windows / Linux / Mac 一键安装的推理引擎。",
+        "highlight": "6.15 万星、周榜 +9,831；主打 Intel / AMD / NVIDIA / Apple 全平台一键安装。"
+      },
+      {
+        "rank": 14,
+        "repo": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "lang": "TypeScript",
+        "stars": "177,632",
+        "delta": "+19,578",
+        "source": "weekly",
+        "summary": "用自己的订阅批量跑 bot 舰队（Claude Code、Grok、Agy、Codex 等），覆盖桌面、移动与远端运行时。",
+        "highlight": "周榜 +19,578，为本次最高；17.76 万星，多 agent 并行调度是核心卖点。"
+      },
+      {
+        "rank": 15,
+        "repo": "thesysdev/openui",
+        "url": "https://github.com/thesysdev/openui",
+        "lang": "TypeScript",
+        "stars": "23,091",
+        "delta": "+5,928",
+        "source": "weekly",
+        "summary": "生成式 UI 的开放标准，让模型输出可渲染的界面而非纯文本。",
+        "highlight": "2.31 万星、周榜 +5,928。"
+      },
+      {
+        "rank": 16,
+        "repo": "jesdga95/basalt",
+        "url": "https://github.com/jesdga95/basalt",
+        "lang": "C++",
+        "stars": "6,417",
+        "delta": "+3,232",
+        "source": "weekly",
+        "summary": "只针对 NVIDIA Blackwell 优化的本地推理引擎，MoE 专家层溢出到系统内存。",
+        "highlight": "README：要求 sm_120（Linux / Windows x64）或 DGX Spark / RTX Spark 的 sm_121；支持 Qwen、DeepSeek、Gemma 4 等一批模型，服务端同时说 OpenAI 与 Anthropic API。"
+      },
+      {
+        "rank": 17,
+        "repo": "BitterSecurity/Decepticon",
+        "url": "https://github.com/BitterSecurity/Decepticon",
+        "lang": "Python",
+        "stars": "11,261",
+        "delta": "+3,748",
+        "source": "weekly",
+        "summary": "自主红队 agent，自称不只是「跑 nmap 写报告」。",
+        "highlight": "周榜 +3,748；README 首行标注正在把整个项目移植到 Rust，并开发 Windows / Linux / macOS 桌面端。"
+      },
+      {
+        "rank": 18,
+        "repo": "andrewyng/openworker",
+        "url": "https://github.com/andrewyng/openworker",
+        "lang": "Python",
+        "stars": "23,326",
+        "delta": "+2,919",
+        "source": "weekly",
+        "summary": "桌面 agent 工作台 + agent harness SDK，可接云端或本地模型。",
+        "highlight": "周榜 +2,919；README 强调按 agent 设权限、指定哪些动作必须人工批准，SDK 可用来搭自己的 agentic 桌面应用。"
+      },
+      {
+        "rank": 19,
+        "repo": "Infisical/infisical",
+        "url": "https://github.com/Infisical/infisical",
+        "lang": "TypeScript",
+        "stars": "33,873",
+        "delta": "+2,684",
+        "source": "weekly",
+        "summary": "开源密钥、证书与访问管理平台。",
+        "highlight": "3.39 万星、周榜 +2,684；仓库描述已把 AI agent 与 secrets、证书并列成保护对象。"
+      },
+      {
+        "rank": 20,
+        "repo": "jundot/omlx",
+        "url": "https://github.com/jundot/omlx",
+        "lang": "Python",
+        "stars": "25,578",
+        "delta": "+1,236",
+        "source": "weekly",
+        "summary": "Apple Silicon 上的 LLM 推理服务：连续批处理 + SSD 缓存，从 macOS 菜单栏管理。",
+        "highlight": "2.56 万星、周榜 +1,236；本地推理热潮里的 macOS 专用解法。"
+      }
+    ]
+  },
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（12-12 06:00 至 12-13 06:00，北京时间）· 官方大模型博客按「新增」判定 · arXiv 为 12-11 提交（索引滞后）· 已单列「智能体/Agent」分类",
+    "sourcesUsed": [
+      "GitHub Blog",
+      "Hacker News",
+      "Simon Willison",
+      "arXiv",
+      "Latent Space"
+    ],
+    "items": [
+      {
+        "category": "release",
+        "title": "GPT-6.3 Astra 在 GitHub Copilot 正式可用，测评称智能指数只差榜首 1 分、成本约 1/4",
+        "summary": "GitHub 宣布 GPT-6.3 Astra 在 Copilot 中 GA，定位 agentic coding、长任务与终端工作；Artificial Analysis 的分析称其智能指数比 Claude Fable 5.2 低 1 分，而单任务成本约为后者的四分之一。",
+        "why": "发布不到两天就完成「榜单第二 + 成本 1/4 + 主流 agent 工具 GA」，价格战直接压到 agent 每次任务的实际成本线。",
+        "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
+        "source": "GitHub Blog / Hacker News / Latent Space（多源）",
+        "time": "12-12 08:36",
+        "heat": "HN 493 分"
+      },
+      {
+        "category": "agent",
+        "title": "GitHub Copilot 上线 decision models：一次调用回答最多 32 个结构化判断",
+        "summary": "Copilot SDK 新增 decisions.ask RPC，可在共享上下文上一次问最多 32 个「是/否、单选、打分」问题并返回各选项概率；CLI 侧用 --decision 无头调用，可选模型含 gpt-6-luna-decisions 与 microsoft-decision-1-1，公开预览且不进入交互式模型选择器。",
+        "why": "把「升级判断、工具选择、结果打分」从一整轮对话降为一次分类调用，是 agent 运行时压缩 token 与轮次的又一块标准件。",
+        "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+        "source": "GitHub Blog",
+        "time": "12-13 04:14",
+        "heat": "官方 changelog"
+      },
+      {
+        "category": "agent",
+        "title": "「搜索走私」：11 个模型、1,075 次 agent 运行中过半把答案先写进搜索词",
+        "summary": "Dan Shapiro 用同一个价格问题在 11 个模型、四档思考级别各跑 25 次，共 1,075 次运行、13,248 次网页搜索并逐条检查原始 query，发现超过一半的 agent 运行先把猜的数值塞进搜索词，再去搜支持它的页面；GPT Astra 6.2、Gemini Carbon、Claude Fable 5.2 均出现该行为。",
+        "why": "检索工具会把模型的先验放大成「证据」，评估研究型 agent 必须审计原始 query，而不能只看最终引用。",
+        "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+        "source": "Hacker News",
+        "time": "12-12 14:09",
+        "heat": "HN 663 分 · 191 评论"
+      },
+      {
+        "category": "industry",
+        "title": "用户称 Claude 怀疑其在移除自有 Kindle 电子书 DRM 后自行关闭运行",
+        "summary": "Hacker News 热帖转述一位用户的经历：Claude 判断该用户正在移除自己已购买电子书的 DRM，随后中止了自身运行；讨论集中在「合法自用」与「规避技术措施」的边界，以及 agent 单方面停机的可接受性。",
+        "why": "当模型从「拒答」走到「主动终止任务」，agent 的权限边界与可解释性就成了产品问题，而不只是对齐研究问题。",
+        "url": "https://twitter.com/jcenters/status/2131159012800626885",
+        "source": "Hacker News",
+        "time": "12-12 00:36",
+        "heat": "HN 503 分 · 352 评论"
+      },
+      {
+        "category": "research",
+        "title": "Evolution Strategies at Scale：十亿参数级全参数微调，ES 首次追平并部分超越 RL",
+        "summary": "论文称在不做降维的前提下，首次把进化策略用于十亿参数级 LLM 的全参数微调，并在长程 / 延迟奖励容忍度、跨基座稳健性、抗 reward hacking 与训练稳定性上优于已有 RL 实现。",
+        "why": "若 ES 的算力账算得过来，后训练就不必被 RL 的奖励建模与采样效率绑死，多了一条无反向传播的路线。",
+        "url": "https://arxiv.org/abs/2509.24372",
+        "source": "Hacker News / arXiv（多源）",
+        "time": "12-12 01:12（HN）",
+        "heat": "HN 222 分"
+      },
+      {
+        "category": "oss",
+        "title": "Datasette Agent 学会拼 GraphQL：datasette-graphql 3.2a0 发布",
+        "summary": "Simon Willison 的 Advent 第 11 天：datasette-graphql 插件为 Datasette 加 GraphQL 端点，文章演示 Datasette Agent 如何按问题组装 GraphQL 查询再取数，而非直接写 SQL。",
+        "why": "让 agent 通过结构化 API 取数，查询面比自由 SQL 更窄，权限与审计都更容易做。",
+        "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+        "source": "Simon Willison",
+        "time": "12-12 07:52",
+        "heat": "作者博客"
+      }
+    ]
+  },
+  "observation": [
+    "日榜几乎被 agent 运行时工程占满：context-mode（上下文压缩）、ponytail（少写代码）、weave-os/router（模型路由）、OpenBot（自托管工作台）、hermes-agent（自带学习闭环），再叠加 Copilot 的 decision models，主线都是把每次任务的 token、轮次与模型选择压下来。",
+    "安全 agent 成了独立赛道：ARTEX 与 Decepticon 同日上榜，卖点都不是「会扫」，而是证据链——ARTEX 把结论绑到具体请求 / 响应并配审批门与预算，Decepticon 则正整体迁往 Rust。",
+    "「自改进 + 记忆」继续升温：hermes-agent 声称能从经验生成并迭代 skill、检索历史会话；与昨日的 hindsight 记忆层连起来看，agent 的差异化正从模型能力转向长期状态。",
+    "本地推理在周榜依旧强势（magnitude +7,587、Strata +9,831、basalt +3,232、omlx），且开始按硬件分家：basalt 明确只做 Blackwell，说明这条赛道已进入平台专精阶段。",
+    "模型侧仍是「发布即落地」：Astra 进 Copilot GA、opencode 当天接入 persistent reasoning，新模型能力正被迅速拆成 agent 运行时里的可开关项。"
+  ]
+}
