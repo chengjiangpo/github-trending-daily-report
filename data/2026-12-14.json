@@ -1,0 +1,442 @@
+{
+  "date": "2026-12-14",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "gh CLI 未登录、github.com 的 HTTPS 不可用于 API 调用，仓库元数据与提交均走 curl 直连 api.github.com 公共 API；本次未单独打印 core 配额，若后续返回 403 请按限流处理。",
+    "GitHub Trending 页面本次抓取成功（HTTP 200），日榜 12 条、周榜 19 条，均含页面渲染的 stars today / this week 数值；星标总数与增量未做估算。",
+    "日榜 12 条中 1 条为成人内容聚合客户端（twobirdsfly/Hentai-Park，单日 +1,651），未予收录；按周榜涨幅补入 9 个未在日榜出现的项目（stablyai/orca、Niko1221/Strata、magnitudedev/magnitude、hindsightai/hindsight、RinDig/icm-architect、VoltAgent/awesome-design-md、thesysdev/openui、tt-a1i/archify、BitterSecurity/Decepticon），source 标 weekly；周榜中与日榜重复的 context-mode、worldmonitor、LangBot 已剔除。",
+    "deepseek-ai/deepseek-harness 默认分支 master 在过去 24 小时（since 2026-12-12T22:00Z）无新提交；earendil-works/pi 与 anomalyco/opencode 均返回 30 条（达 per_page=30 上限，实际可能更多），简报只挑功能/修复类主要提交。",
+    "AI 前沿动态：13 个源全部抓取成功，共 28 条候选；OpenAI Blog、Anthropic News、Google DeepMind、Google AI Blog、Latent Space、CrewAI Blog、GitHub AI/ML Blog 与 GitHub Releases 本次均无新增条目，故无官方大模型博客条目可列。",
+    "量子位另报道「OpenAI 用全新方法证明黎曼猜想（145 页论文）」，仅单一来源、未见论文细节，本报告未单列，仅在此备注。",
+    "arXiv 条目为 12-11 提交（索引滞后，仍在 96 小时回看窗口内）；AI Hulud 与 HDCP 两则均按原始博客 / 报道转述，未做额外推断。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-12T22:00Z，时间已换算为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 过去 24 小时无新提交",
+        "items": [
+          {
+            "title": "过去 24 小时无新提交",
+            "desc": "默认分支 master 自 2026-12-12T22:00Z 起无新提交记录",
+            "author": "—",
+            "time": "—"
+          }
+        ]
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 30 条提交（达 per_page 上限）· 主线是 p4 界面层细节打磨与跨平台修复",
+        "items": [
+          {
+            "title": "fix(ai, coding-agent): 移除不可达的 Radius 旧版目录导入并更新测试",
+            "desc": "清理 ai 与 coding-agent 中的死代码路径",
+            "author": "badlogic",
+            "time": "12-14 05:28"
+          },
+          {
+            "title": "feat(p4): 工具步骤代码按语言着色（页面内置 Shiki）",
+            "desc": "工具输出块获得语法高亮",
+            "author": "badlogic",
+            "time": "12-14 04:11"
+          },
+          {
+            "title": "fix(coding-agent): Windows 上只要 shell 文件仍存在就保留该 shell（#13103）",
+            "desc": "Windows shell 探测的回归修复",
+            "author": "petrroll",
+            "time": "12-14 03:59"
+          },
+          {
+            "title": "feat(coding-agent): powershell 工具命令关闭 PowerShell 7 遥测（#13102）",
+            "desc": "执行 PowerShell 时不再上报遥测",
+            "author": "petrroll",
+            "time": "12-14 03:28"
+          },
+          {
+            "title": "feat(p4-windows): -PiDataDirectory 指定应用展示的 Pi 数据目录，与 macOS 对齐（#13101）",
+            "desc": "Windows 端数据目录可配置",
+            "author": "petrroll",
+            "time": "12-14 03:03"
+          },
+          {
+            "title": "feat(p4): Settings 按显示名排序，并在单项上展示继承关系",
+            "desc": "设置页排序与继承可视化",
+            "author": "mitsuhiko",
+            "time": "12-14 00:39"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 30 条提交（达上限）· 多模态输入补齐（视频 / 图片 / 音频）+ 发布管线重构",
+        "items": [
+          {
+            "title": "feat(release): opencode.ai/update 上的模块化 sidecar 引擎发布管线（#70734）",
+            "desc": "引擎改按 sidecar 独立发布",
+            "author": "Hona",
+            "time": "12-14 05:23"
+          },
+          {
+            "title": "feat(ai): Bedrock Converse 支持视频输入（#70723）",
+            "desc": "AWS Bedrock 通道补齐视频",
+            "author": "rekram1-node",
+            "time": "12-14 02:57"
+          },
+          {
+            "title": "feat(ai): Cohere Chat 的工具返回结果支持图片（#70718）",
+            "desc": "工具结果可回传图像",
+            "author": "rekram1-node",
+            "time": "12-14 02:27"
+          },
+          {
+            "title": "feat(tui): 压缩摘要可折叠（#70462）",
+            "desc": "长会话压缩结果不再占满界面",
+            "author": "simonklee",
+            "time": "12-14 01:58"
+          },
+          {
+            "title": "feat(ai): Chat Completions、Mistral 与 Meta Responses 支持内联音频编码（#70699）",
+            "desc": "音频输入覆盖更多供应商",
+            "author": "rekram1-node",
+            "time": "12-14 01:29"
+          },
+          {
+            "title": "fix(ai): 启用 Foundry Claude 的 prompt caching（#70548）",
+            "desc": "修复 Claude-on-Foundry 缓存未生效",
+            "author": "rekram1-node",
+            "time": "12-14 00:17"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 11,
+      "weekly": 9
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "mksglu/context-mode",
+        "url": "https://github.com/mksglu/context-mode",
+        "lang": "JavaScript",
+        "stars": "38,945",
+        "delta": "+1,067",
+        "source": "daily",
+        "summary": "本地插件，把工具输出挡在编码 agent 的上下文窗口之外，改用沙盒与 SQLite FTS5 检索。",
+        "highlight": "自述可减少 99% 上下文字节、零遥测，兼容 Claude Code、Codex、Pi、OpenCode、Gemini CLI、Copilot CLI 等十余个 agent；单日 +1,067，周榜仍 +2,655。"
+      },
+      {
+        "rank": 2,
+        "repo": "DietrichGebert/ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "lang": "JavaScript",
+        "stars": "211,822",
+        "delta": "+1,323",
+        "source": "daily",
+        "summary": "让 AI agent 像「最懒的资深开发」那样思考：最好的代码是你从没写过的代码。",
+        "highlight": "描述只有这一句口号，卖点是把「少写」当作 agent 的设计目标；21.2 万星、单日 +1,323，为日榜增量第一。"
+      },
+      {
+        "rank": 3,
+        "repo": "cloudflare/security-audit-skill",
+        "url": "https://github.com/cloudflare/security-audit-skill",
+        "lang": "JavaScript",
+        "stars": "86,960",
+        "delta": "+835",
+        "source": "daily",
+        "summary": "Cloudflare 的编码 agent skill：多阶段安全审计，产出可独立验证、机器可读的结论。",
+        "highlight": "8.7 万星、单日 +835；把「审计结论必须能被机器复核」写进了 skill 的契约。"
+      },
+      {
+        "rank": 4,
+        "repo": "koala73/worldmonitor",
+        "url": "https://github.com/koala73/worldmonitor",
+        "lang": "TypeScript",
+        "stars": "94,095",
+        "delta": "+606",
+        "source": "daily",
+        "summary": "开源实时全球情报看板，同时提供 REST API 与 MCP server。",
+        "highlight": "9.4 万星；地缘政治、冲突、航运咽喉、市场与国家风险都被做成 agent 可直接调用的接口。"
+      },
+      {
+        "rank": 5,
+        "repo": "KeygraphHQ/shannon",
+        "url": "https://github.com/KeygraphHQ/shannon",
+        "lang": "TypeScript",
+        "stars": "53,340",
+        "delta": "+78",
+        "source": "daily",
+        "summary": "面向 Web 应用与 API 的 AI 渗透测试器：读源码、找攻击向量，并执行真实利用来证明漏洞。",
+        "highlight": "描述明确写「执行真实利用」，不止出报告；5.3 万星，单日增量仅 +78，热度已回落。"
+      },
+      {
+        "rank": 6,
+        "repo": "AlexsJones/llmfit",
+        "url": "https://github.com/AlexsJones/llmfit",
+        "lang": "Rust",
+        "stars": "40,144",
+        "delta": "+193",
+        "source": "daily",
+        "summary": "一条命令查出本机硬件能跑哪些模型：覆盖数百个模型与供应商。",
+        "highlight": "4 万星；把「这个模型我跑得动吗」压成单条命令，是本地推理热潮里的选型工具。"
+      },
+      {
+        "rank": 7,
+        "repo": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "lang": "Python",
+        "stars": "271,608",
+        "delta": "+579",
+        "source": "daily",
+        "summary": "Nous Research 的 agent 项目，仓库定位为「会随着你成长的 agent」。",
+        "highlight": "27.2 万星，是日榜 star 最多的 agent 项目；描述只有一句，具体能力未在仓库简介展开。"
+      },
+      {
+        "rank": 8,
+        "repo": "shiyu-coder/Kronos",
+        "url": "https://github.com/shiyu-coder/Kronos",
+        "lang": "Python",
+        "stars": "49,038",
+        "delta": "+65",
+        "source": "daily",
+        "summary": "面向金融市场「语言」的基础模型。",
+        "highlight": "4.9 万星；金融时序基础模型，是日榜里少数非 agent 的模型项目。"
+      },
+      {
+        "rank": 9,
+        "repo": "MervinPraison/PraisonAI",
+        "url": "https://github.com/MervinPraison/PraisonAI",
+        "lang": "Python",
+        "stars": "10,260",
+        "delta": "+27",
+        "source": "daily",
+        "summary": "开源 Python agent 框架，可完全离线运行，面向强监管团队与想在自有电脑上跑 AI 的人。",
+        "highlight": "主打「私有 + 离线」，与榜单上大量云端 agent 工具形成对照；单日 +27，属长尾热度。"
+      },
+      {
+        "rank": 10,
+        "repo": "antoniaci/blackbird",
+        "url": "https://github.com/antoniaci/blackbird",
+        "lang": "Python",
+        "stars": "10,799",
+        "delta": "+61",
+        "source": "daily",
+        "summary": "OSINT 工具：按用户名或邮箱在社交网络中检索账号。",
+        "highlight": "1.08 万星；与安全审计、渗透 agent 同日上榜，情报收集需求集中出现。"
+      },
+      {
+        "rank": 11,
+        "repo": "abhinavxd/libredesk",
+        "url": "https://github.com/abhinavxd/libredesk",
+        "lang": "Go",
+        "stars": "4,128",
+        "delta": "+247",
+        "source": "daily",
+        "summary": "开源自托管客服台，单个二进制部署，定位 Intercom / Zendesk / Chatwoot 的轻量替代。",
+        "highlight": "仅 4,128 星但单日 +247，增速在日榜靠前；Go 单二进制、自托管是主要卖点。"
+      },
+      {
+        "rank": 12,
+        "repo": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "lang": "TypeScript",
+        "stars": "179,501",
+        "delta": "+19,818",
+        "source": "weekly",
+        "summary": "用自己的订阅（Claude Code、Grok、Agy、Codex）跑一支 bot 舰队，覆盖桌面、移动与远程运行时。",
+        "highlight": "周增 +19,818，为本次榜单最高；17.9 万星，卖点是「复用已有订阅」而非再买 API 额度。"
+      },
+      {
+        "rank": 13,
+        "repo": "Niko1221/Strata",
+        "url": "https://github.com/Niko1221/Strata",
+        "lang": "C++",
+        "stars": "62,481",
+        "delta": "+9,798",
+        "source": "weekly",
+        "summary": "在消费级硬件上跑大模型：Windows / Linux / Mac 一键安装，支持 Intel、AMD、NVIDIA 与 Apple 硬件。",
+        "highlight": "周增 +9,798、6.2 万星；与 basalt（只做 Blackwell）不同，走的是全硬件覆盖路线。"
+      },
+      {
+        "rank": 14,
+        "repo": "magnitudedev/magnitude",
+        "url": "https://github.com/magnitudedev/magnitude",
+        "lang": "Rust",
+        "stars": "18,967",
+        "delta": "+8,325",
+        "source": "weekly",
+        "summary": "开源推理引擎，把模型铺到 GPU、内存与 SSD 上，让普通 Mac / PC 也能跑。",
+        "highlight": "周增 +8,325；支持 Apple Silicon、NVIDIA、AMD、Intel 甚至纯 CPU，靠分层卸载换可运行。"
+      },
+      {
+        "rank": 15,
+        "repo": "hindsightai/hindsight",
+        "url": "https://github.com/hindsightai/hindsight",
+        "lang": "Python",
+        "stars": "72,541",
+        "delta": "+7,402",
+        "source": "weekly",
+        "summary": "会学习的 agent 记忆层（Agent Memory That Learns）。",
+        "highlight": "7.25 万星、周增 +7,402；描述只有一句，但「记忆」已是与上下文压缩并列的另一条工程线。"
+      },
+      {
+        "rank": 16,
+        "repo": "RinDig/icm-architect",
+        "url": "https://github.com/RinDig/icm-architect",
+        "lang": "Python",
+        "stars": "11,960",
+        "delta": "+6,557",
+        "source": "weekly",
+        "summary": "Agent skill：把任意流程、想法或问题设计成一个 ICM 工作区，或把现有目录重构为 ICM。",
+        "highlight": "周增 +6,557；把「目录结构即 agent 架构」当成可复用的 skill，属于 agent 工程方法论的显性化。"
+      },
+      {
+        "rank": 17,
+        "repo": "VoltAgent/awesome-design-md",
+        "url": "https://github.com/VoltAgent/awesome-design-md",
+        "lang": "",
+        "stars": "140,102",
+        "delta": "+5,515",
+        "source": "weekly",
+        "summary": "收集各大品牌设计系统的 DESIGN.md 分析，丢进项目即可让编码 agent 生成风格匹配的 UI。",
+        "highlight": "14 万星、周增 +5,515；本质是给编码 agent 的「设计上下文」素材库，无需改模型。"
+      },
+      {
+        "rank": 18,
+        "repo": "thesysdev/openui",
+        "url": "https://github.com/thesysdev/openui",
+        "lang": "TypeScript",
+        "stars": "23,375",
+        "delta": "+5,302",
+        "source": "weekly",
+        "summary": "面向生成式 UI 的开放标准。",
+        "highlight": "周增 +5,302；仓库描述仅一句「The Open Standard for Generative UI」，标准细节未在简介展开。"
+      },
+      {
+        "rank": 19,
+        "repo": "tt-a1i/archify",
+        "url": "https://github.com/tt-a1i/archify",
+        "lang": "JavaScript",
+        "stars": "109,596",
+        "delta": "+5,224",
+        "source": "weekly",
+        "summary": "把想法、计划或代码库变成交互式图或一页答案：10 种图类型、架构诊断、故事视频与 PR 走查。",
+        "highlight": "11 万星、周增 +5,224；以 Agent Skill 形式接入 Claude Code、Codex、Cursor，是「让 agent 画图讲清楚」的一类。"
+      },
+      {
+        "rank": 20,
+        "repo": "BitterSecurity/Decepticon",
+        "url": "https://github.com/BitterSecurity/Decepticon",
+        "lang": "Python",
+        "stars": "11,651",
+        "delta": "+3,784",
+        "source": "weekly",
+        "summary": "面向红队的自主黑客 agent。",
+        "highlight": "周增 +3,784；与日榜的 shannon 同日出现，攻防两侧的「自主渗透 agent」已形成固定品类。"
+      }
+    ]
+  },
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（12-13 06:00 至 12-14 06:00，北京时间）· 官方大模型博客按「新增」判定（本次 0 条）· arXiv 为 12-11 提交（索引滞后）· 已单列「智能体/Agent」分类",
+    "sourcesUsed": [
+      "Hacker News",
+      "量子位",
+      "arXiv"
+    ],
+    "items": [
+      {
+        "category": "release",
+        "title": "GPT-6.3 Astra 发布：原生音视频、24 小时持续思考，成本低于 Fable 5.2",
+        "summary": "量子位报道 OpenAI 发布 GPT-6.3 Astra，强调原生音视频打通、可持续思考 24 小时，并把成本压到低于 Claude Fable 5.2。",
+        "why": "若「长时间持续思考 + 原生多模态」同时成立，agent 的长任务编排会从「多次唤醒」转向「一次长跑」，成本结构随之改变。",
+        "url": "https://www.qbitai.com/2026/12/516739.html",
+        "source": "量子位",
+        "time": "12-13 11:52",
+        "heat": "量子位头条"
+      },
+      {
+        "category": "industry",
+        "title": "WSJ 称 OpenAI 收入增长明显放缓，新模型发布承压",
+        "summary": "WSJ 依据 OpenAI 财务数据报道其收入增长出现明显放缓，公司对新模型发布寄予更高期待；该报道在 Hacker News 引发热议。",
+        "why": "前沿实验室的收入曲线直接决定算力采购与价格战节奏，也是「模型能力—商业模式」错位的直接证据。",
+        "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+        "source": "Hacker News / WSJ（多源）",
+        "time": "12-13 05:00",
+        "heat": "HN 531 分"
+      },
+      {
+        "category": "research",
+        "title": "OpenAI 发布预印本，声称证明 Schanuel 猜想",
+        "summary": "OpenAI 在 GitHub 的 math 仓库发布论文，声称证明了 Schanuel 猜想；量子位报道称其由此得到 π 与 e 代数独立，全文 21 页。",
+        "why": "若证明经得起检验，这是模型参与数学研究的标志性案例，也会把「AI 产出可验证成果」的讨论推向具体学科。",
+        "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+        "source": "Hacker News / 量子位（多源）",
+        "time": "12-13 05:35（HN）",
+        "heat": "HN 295 分"
+      },
+      {
+        "category": "agent",
+        "title": "AI Hulud：蠕虫经 385 个仓库投毒 agent 加载的配置文件",
+        "summary": "安全公司 AIR 披露 Shai-Hulud 蠕虫的新变种 AI Hulud，攻击目标从开发者转向 AI agent：已在 385 个仓库中植入文件，污染 agent 启动时会加载的配置。",
+        "why": "agent 的「配置即代码」让它成为新的供应链入口，一次投毒就能改写 agent 的行为与凭据流向。",
+        "url": "https://www.air.security/blog-posts/ai-hulud",
+        "source": "Hacker News",
+        "time": "12-14 02:47",
+        "heat": "HN 213 分"
+      },
+      {
+        "category": "agent",
+        "title": "AI agent 用 303 款显示器固件里的密钥破解 HDCP 2.x",
+        "summary": "Vector 35 研究员 Xusheng Li 用 AI agent 分析 814 份、覆盖 303 款显示器的固件，恢复 12 个 HDCP 2.x 私钥并全部通过验证，可解密 4K 受保护流；过程中 agent 还自行 root 了一台 OnePlus 7 Pro。",
+        "why": "这是自主 agent 把海量公开资料整合成真实攻击链的完整样本，也把「密钥吊销会否误伤 303 款设备」变成监管难题。",
+        "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+        "source": "Hacker News / MLQ.ai（多源）",
+        "time": "12-13 04:49",
+        "heat": "HN 423 分"
+      },
+      {
+        "category": "agent",
+        "title": "Mini-Frontier-Lab：agent 能否端到端自动化 AI 研究并从零训练语言模型",
+        "summary": "arXiv 论文提出 Mini-Frontier-Lab，把「自主做 AI 研究」拆成可评测的任务，检验 agent 能否从零训练出语言模型。",
+        "why": "把「AI 做研究」从演示变成可复现的基准，才能判断 agent 是加速了研究，还是只在复述已有配方。",
+        "url": "http://arxiv.org/abs/2612.17333v1",
+        "source": "arXiv",
+        "time": "12-11 02:59（提交）",
+        "heat": "arXiv cs.AI"
+      },
+      {
+        "category": "oss",
+        "title": "为开放权重模型设计确定性 BitTorrent infohash 的分发规范",
+        "summary": "一份公开的 PACKING_SPEC 文档提出为开放权重模型生成确定性 BitTorrent infohash，让模型权重可按内容寻址、以种子方式分发。",
+        "why": "模型分发若走向内容寻址，镜像、校验与去中心化托管都能复用现成 BT 生态，绕开单点下载瓶颈。",
+        "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+        "source": "Hacker News",
+        "time": "12-13 22:26",
+        "heat": "HN 279 分"
+      },
+      {
+        "category": "industry",
+        "title": "量子位智库发布 2026 年度 AI 十大趋势",
+        "summary": "量子位智库发布 2026 年度 AI 十大趋势，从中文产业视角给出年度判断。",
+        "why": "国内产业侧的年度共识会影响下一年的算力、应用与投资叙事，可作为对照海外实验室动向的坐标。",
+        "url": "https://www.qbitai.com/2026/12/516918.html",
+        "source": "量子位",
+        "time": "12-13 22:40",
+        "heat": "量子位智库"
+      }
+    ]
+  },
+  "observation": [
+    "日榜 11 条里 9 条直接围绕 agent：上下文压缩（context-mode）、少写代码（ponytail）、安全审计 skill、MCP 情报源、渗透测试、离线 agent 框架——「给 agent 用的工具」仍是最大热点，而不是模型本身。",
+    "本地推理在周榜继续霸榜：orca +19,818、Strata +9,798、magnitude +8,325。卖点已从「能不能跑」变成「用你自己的订阅」「一键装」「摊到 SSD」，竞争进入部署体验层。",
+    "「模型之外的状态」被拆成两条独立赛道：context-mode 管上下文窗口，hindsight 管长期记忆，二者都在周榜高位，说明 agent 的差异化正落在记忆与上下文工程上。",
+    "安全 agent 攻防同日上榜：防守侧是 Cloudflare 的 security-audit-skill，攻击侧是 shannon 与 Decepticon；而 AI Hulud 蠕虫开始投毒 agent 加载的配置文件，攻防焦点已经移到 agent 供应链。",
+    "设计上下文成了新品类：awesome-design-md 收集品牌 DESIGN.md，archify 把代码库转成图——编码 agent 的竞争点正从「会写代码」转向「拿到对的上下文」。"
+  ]
+}
