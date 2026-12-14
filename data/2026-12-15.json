@@ -1,0 +1,458 @@
+{
+  "date": "2026-12-15",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "本次运行初期代理节点连接 GitHub 失败，切换至可用节点后重跑全部抓取；仓库元数据、提交与 trending 页面均通过 curl 成功获取，trending 页面为 HTTP 200。",
+    "GitHub Trending 日榜 13 条，其中 1 条为成人内容聚合客户端（twobirdsfly/Hentai-Park，单日 +3,388），未予收录；以周榜补入 8 个未在日榜出现的项目（stablyai/orca、Niko1221/Strata、magnitudedev/magnitude、hindsightai/hindsight、RinDig/icm-architect、langbot-app/LangBot、thesysdev/openui、BitterSecurity/Decepticon），source 标注 weekly。周榜与日榜重复的 mksglu/context-mode 已剔除；各仓库 star 总数为 api.github.com 抓取时数值，增量沿用 trending 页面显示值，未做估算。",
+    "deepseek-ai/deepseek-harness 默认分支 master、earendil-works/pi 默认分支 main、anomalyco/opencode 默认分支 dev，过去 24 小时（since 2026-12-13T22:02Z）均返回 30 条，达到 per_page=30 上限，实际可能更多；简报只挑选功能/修复与发布类主要提交，跳过格式与内部依赖噪音。",
+    "AI 前沿动态：13 个候选源中 12 个抓取成功（Hacker News、OpenAI Blog、GitHub Releases、Simon Willison、量子位、GitHub Blog 等），arXiv 抓取中断（请求被中止），故本次无 arXiv 条目；Anthropic News、Google DeepMind、Google AI Blog、Latent Space、CrewAI Blog、GitHub AI/ML Blog 本次无新增条目。",
+    "OpenAI Blog 今日有 4 条新增，按「新增」口径纳入 2 条（Skydive、保险与前沿 agent 风险）；DeepSeek 官方更新日志与 Hacker News、Google 官方博客与 Hacker News 的同一事件已合并为一条并标注多源。智能体专项保留 3 条（Gemini agent、TRAE Agent Team、OpenAI Agents SDK）。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-13T22:02Z，时间已换算为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 24h 内 30 条提交（达 per_page 上限）· 0.3.0-rc.2 同步到 master，MCP 导入与 agent 兼容性修复",
+        "items": [
+          {
+            "title": "Merge PR #10513：sync release/dsh-0.3.0 0.3.0-rc.2 to master",
+            "desc": "0.3.0-rc.2 发布候选同步回主线",
+            "author": "imccyu",
+            "time": "12-14 15:48"
+          },
+          {
+            "title": "Merge PR #10399：升级 pi-ai 适配器与 OAR 运行时到 1.10.0",
+            "desc": "LLM 适配层升级",
+            "author": "LegGasai",
+            "time": "12-14 15:44"
+          },
+          {
+            "title": "feat(client-ui-connectors)：MCP 导入跳过当前标签页已持有的服务器",
+            "desc": "避免重复导入 MCP 连接",
+            "author": "gengruilin",
+            "time": "12-14 14:25"
+          },
+          {
+            "title": "feat(web)：在空白首页向已登录账号问候（#10275）",
+            "desc": "登录后首页体验改进",
+            "author": "Ziya",
+            "time": "12-14 14:42"
+          },
+          {
+            "title": "fix(cua-windows)：toggleMouse up 时释放按住的系统鼠标",
+            "desc": "Windows 端 CUA 鼠标状态修复",
+            "author": "heyufeng",
+            "time": "12-14 14:38"
+          },
+          {
+            "title": "fix(agent-loop)：接受旧版 agents 配置 profile（#10488）",
+            "desc": "agent 循环兼容旧配置",
+            "author": "Dudu-0223",
+            "time": "12-14 14:19"
+          },
+          {
+            "title": "fix(llm-pi-ai)：缺失图片尺寸时默认为 2000 像素",
+            "desc": "图片输入尺寸上限修复",
+            "author": "creatixchu",
+            "time": "12-14 12:46"
+          }
+        ]
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 30 条提交（达 per_page 上限）· p4 桌面端跨平台修复与模型目录更新，Pi Roam 安装件落地",
+        "items": [
+          {
+            "title": "fix(env)：Windows 上每个 exec 命令使用独立 job object（#13110）",
+            "desc": "Windows 进程生命周期修复",
+            "author": "Petr Houška",
+            "time": "12-15 05:49"
+          },
+          {
+            "title": "feat(p4-windows)：应用接受 --pi 与 --dir，重启更新后保留 Pi（#13168）",
+            "desc": "Windows 端启动参数与更新体验",
+            "author": "Petr Houška",
+            "time": "12-15 04:57"
+          },
+          {
+            "title": "fix(p4)：草稿上传 chips 不再入库，避免粘贴文件挤掉其他草稿（ERNDL-1792）",
+            "desc": "草稿存储修复",
+            "author": "Mario Zechner",
+            "time": "12-15 04:24"
+          },
+          {
+            "title": "feat(p4)：为内置模型供应商接入 pi.dev 实时模型目录与 Refresh（ERNDL-1730）",
+            "desc": "模型目录可在线刷新",
+            "author": "David Brailovsky",
+            "time": "12-15 04:09"
+          },
+          {
+            "title": "feat(p4)：Pi Roam 的安装组件与 manifest（ERNDL-1827）",
+            "desc": "Pi Roam 安装发布能力",
+            "author": "Armin Ronacher",
+            "time": "12-15 04:08"
+          },
+          {
+            "title": "feat(p4)：运行中的 run 改用盲文彗星加载指示",
+            "desc": "界面细节打磨",
+            "author": "Armin Ronacher",
+            "time": "12-15 04:00"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 30 条提交（达 per_page 上限）· 图像生成多参考图、Console 登录/配置与桌面端构建优化",
+        "items": [
+          {
+            "title": "fix(desktop)：校准 fast-release dev raw wasm 预算为 50 MiB（#71086）",
+            "desc": "桌面端构建修复",
+            "author": "Luke Parker",
+            "time": "12-15 05:54"
+          },
+          {
+            "title": "refactor(release)：缩短 dev 发布流程耗时（#70894）",
+            "desc": "发布管线提速",
+            "author": "Luke Parker",
+            "time": "12-15 05:07"
+          },
+          {
+            "title": "feat(core)：登出时撤销 OpenCode Console 登录态（#70936）",
+            "desc": "账号安全与登出流程",
+            "author": "Adam",
+            "time": "12-15 04:05"
+          },
+          {
+            "title": "feat(core)：generate_image 支持最多 16 张参考图及宽高比、分辨率（#71061）",
+            "desc": "图像生成能力扩展",
+            "author": "xjdr-noumena",
+            "time": "12-15 03:06"
+          },
+          {
+            "title": "feat(core)：OpenCode Console 配置可设置默认模型与额度（#71019）",
+            "desc": "企业配置能力",
+            "author": "victor",
+            "time": "12-15 02:46"
+          },
+          {
+            "title": "feat(core)：提示需要登录身份（#71027）",
+            "desc": "身份状态提示",
+            "author": "victor",
+            "time": "12-15 02:31"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 12,
+      "weekly": 8
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "heygen-com/hyperframes",
+        "url": "https://github.com/heygen-com/hyperframes",
+        "lang": "TypeScript",
+        "stars": "103,938",
+        "delta": "+1,923",
+        "source": "daily",
+        "summary": "开源 AI 视频编辑器：可剪辑自己的素材，也可用 Claude Code、Codex 或免费 Studio 应用创作和重制视频。",
+        "highlight": "单日 +1,923 登顶日榜；把编码 agent 直接接入视频剪辑工作流，官方描述点名 Claude Code 与 Codex。"
+      },
+      {
+        "rank": 2,
+        "repo": "mksglu/context-mode",
+        "url": "https://github.com/mksglu/context-mode",
+        "lang": "JavaScript",
+        "stars": "40,243",
+        "delta": "+1,524",
+        "source": "daily",
+        "summary": "本地插件，把工具输出挡在编码 agent 的上下文窗口之外，改用沙盒与 SQLite FTS5 检索。",
+        "highlight": "自述可减少 99% 上下文字节、零遥测，兼容 Claude Code、Codex、Pi、OpenCode、Gemini CLI、Copilot CLI 等十余个 agent；昨日刚以周榜身份出现，今日仍 +1,524。"
+      },
+      {
+        "rank": 3,
+        "repo": "abhinavxd/libredesk",
+        "url": "https://github.com/abhinavxd/libredesk",
+        "lang": "Go",
+        "stars": "4,899",
+        "delta": "+773",
+        "source": "daily",
+        "summary": "开源、自托管的客服工单系统，单二进制部署，定位为 Intercom、Zendesk、Chatwoot 的轻量替代。",
+        "highlight": "单日 +773；项目主打单二进制与自托管，是当日少见的非 AI 类高增仓库。"
+      },
+      {
+        "rank": 4,
+        "repo": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "lang": "Python",
+        "stars": "272,246",
+        "delta": "+676",
+        "source": "daily",
+        "summary": "Nous Research 的 agent 项目，仓库一句话定位为「The agent that grows with you」。",
+        "highlight": "单日 +676，总 star 已达 27.2 万；Hermes 系模型厂商亲自下场做 agent 运行时。"
+      },
+      {
+        "rank": 5,
+        "repo": "KeygraphHQ/shannon",
+        "url": "https://github.com/KeygraphHQ/shannon",
+        "lang": "TypeScript",
+        "stars": "54,011",
+        "delta": "+672",
+        "source": "daily",
+        "summary": "面向 Web 应用与 API 的 AI 渗透测试器：分析源码、识别攻击向量并执行真实利用。",
+        "highlight": "单日 +672；安全 agent 从「扫描建议」走向「执行真实 exploit」，攻击侧自动化继续升温。"
+      },
+      {
+        "rank": 6,
+        "repo": "AlexsJones/llmfit",
+        "url": "https://github.com/AlexsJones/llmfit",
+        "lang": "Rust",
+        "stars": "40,705",
+        "delta": "+553",
+        "source": "daily",
+        "summary": "一条命令从数百个模型与供应商中找出能跑在本机硬件上的组合。",
+        "highlight": "单日 +553；解决本地推理「先选模型还是先看显存」的匹配问题，契合本地部署热潮。"
+      },
+      {
+        "rank": 7,
+        "repo": "Alishahryar1/free-claude-code",
+        "url": "https://github.com/Alishahryar1/free-claude-code",
+        "lang": "Python",
+        "stars": "79,956",
+        "delta": "+500",
+        "source": "daily",
+        "summary": "让 Claude Code、Codex、Antigravity、VSCode、Pi、OpenCode 等十余个 harness 免费用，自述提供 1.3B+ 免费 token。",
+        "highlight": "单日 +500；把多个编码 agent 的免费额度/接入方式聚合到一起，反映「自有订阅与免费额度」仍是流量入口。"
+      },
+      {
+        "rank": 8,
+        "repo": "Genymobile/scrcpy",
+        "url": "https://github.com/Genymobile/scrcpy",
+        "lang": "C",
+        "stars": "157,731",
+        "delta": "+310",
+        "source": "daily",
+        "summary": "在电脑上显示并控制 Android 设备。",
+        "highlight": "单日 +310；老牌工具持续获得关注，也为 agent 操作手机提供现成通路。"
+      },
+      {
+        "rank": 9,
+        "repo": "openai/skills",
+        "url": "https://github.com/openai/skills",
+        "lang": "Python",
+        "stars": "29,818",
+        "delta": "+185",
+        "source": "daily",
+        "summary": "OpenAI 官方维护的 Codex Skills 目录。",
+        "highlight": "单日 +185；官方直接经营「技能库」，与社区 skill 热潮合流。"
+      },
+      {
+        "rank": 10,
+        "repo": "horizon-rust/horizon",
+        "url": "https://github.com/horizon-rust/horizon",
+        "lang": "Rust",
+        "stars": "12,789",
+        "delta": "+131",
+        "source": "daily",
+        "summary": "用 Rust 重写的 Minecraft 26.3。",
+        "highlight": "单日 +131；仓库自述仅一句「Minecraft 26.3 rewritten in Rust.」"
+      },
+      {
+        "rank": 11,
+        "repo": "qbittorrent/qBittorrent",
+        "url": "https://github.com/qbittorrent/qBittorrent",
+        "lang": "C++",
+        "stars": "42,572",
+        "delta": "+110",
+        "source": "daily",
+        "summary": "qBittorrent BitTorrent 客户端。",
+        "highlight": "单日 +110；非 AI 类基础设施项目，长尾关注稳定。"
+      },
+      {
+        "rank": 12,
+        "repo": "openai/openai-cookbook",
+        "url": "https://github.com/openai/openai-cookbook",
+        "lang": "Jupyter Notebook",
+        "stars": "78,087",
+        "delta": "+70",
+        "source": "daily",
+        "summary": "OpenAI API 的官方示例与指南集合。",
+        "highlight": "单日 +70；官方 cookbook 持续作为 API 使用入口。"
+      },
+      {
+        "rank": 13,
+        "repo": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "lang": "TypeScript",
+        "stars": "182,754",
+        "delta": "+19,830",
+        "source": "weekly",
+        "summary": "用你自己的订阅（Claude Code、Grok、Agy、Codex 等）运行一支 bot 编队，支持桌面、移动与远程。",
+        "highlight": "周增 +19,830 居周榜之首；卖点是复用个人订阅和跨端编队运行。"
+      },
+      {
+        "rank": 14,
+        "repo": "Niko1221/Strata",
+        "url": "https://github.com/Niko1221/Strata",
+        "lang": "C++",
+        "stars": "63,456",
+        "delta": "+9,653",
+        "source": "weekly",
+        "summary": "在任意消费级硬件上跑大模型：Windows/Linux/Mac 一键安装，支持 Intel 等硬件。",
+        "highlight": "周增 +9,653；把本地推理门槛压到「一键安装」。"
+      },
+      {
+        "rank": 15,
+        "repo": "magnitudedev/magnitude",
+        "url": "https://github.com/magnitudedev/magnitude",
+        "lang": "Rust",
+        "stars": "19,582",
+        "delta": "+8,800",
+        "source": "weekly",
+        "summary": "开源推理引擎，把模型摊到 GPU、内存和 SSD 上，让普通 Mac 与 PC 也能运行。",
+        "highlight": "周增 +8,800；用 SSD/内存扩展显存，延续「本地可跑」叙事。"
+      },
+      {
+        "rank": 16,
+        "repo": "hindsightai/hindsight",
+        "url": "https://github.com/hindsightai/hindsight",
+        "lang": "Python",
+        "stars": "73,231",
+        "delta": "+7,709",
+        "source": "weekly",
+        "summary": "会学习的 agent 记忆系统。",
+        "highlight": "周增 +7,709；agent 长期记忆仍是被单独估值的能力层。"
+      },
+      {
+        "rank": 17,
+        "repo": "RinDig/icm-architect",
+        "url": "https://github.com/RinDig/icm-architect",
+        "lang": "Python",
+        "stars": "12,359",
+        "delta": "+5,251",
+        "source": "weekly",
+        "summary": "Agent skill：把任意流程、想法或问题设计成一个 ICM 工作区（用文件夹结构充当 agent 架构），或对其进行重构。",
+        "highlight": "周增 +5,251；把目录结构直接写成 agent 架构，属于 skill 化新玩法。"
+      },
+      {
+        "rank": 18,
+        "repo": "langbot-app/LangBot",
+        "url": "https://github.com/langbot-app/LangBot",
+        "lang": "Python",
+        "stars": "24,743",
+        "delta": "+4,981",
+        "source": "weekly",
+        "summary": "让 AI agent 在聊天里干活：工作流、Agent、知识库、插件，支持 Discord、Slack、LINE、Telegram、微信等。",
+        "highlight": "周增 +4,981；把 agent 接到即时通讯平台的成熟路线。"
+      },
+      {
+        "rank": 19,
+        "repo": "thesysdev/openui",
+        "url": "https://github.com/thesysdev/openui",
+        "lang": "TypeScript",
+        "stars": "23,681",
+        "delta": "+4,643",
+        "source": "weekly",
+        "summary": "面向生成式 UI 的开放标准。",
+        "highlight": "周增 +4,643；agent 输出从文本走向可交互界面的标准层尝试。"
+      },
+      {
+        "rank": 20,
+        "repo": "BitterSecurity/Decepticon",
+        "url": "https://github.com/BitterSecurity/Decepticon",
+        "lang": "Python",
+        "stars": "13,770",
+        "delta": "+3,924",
+        "source": "weekly",
+        "summary": "面向红队的自主黑客 agent。",
+        "highlight": "周增 +3,924；与日榜的 shannon 一起说明攻击型安全 agent 正在成对出现。"
+      }
+    ]
+  },
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（12-14 06:00 至 12-15 06:00，北京时间）· 官方大模型博客按「新增」判定（本次 OpenAI 4 条新增）· arXiv 抓取失败，本次无 arXiv 条目 · 已单列「智能体/Agent」分类",
+    "sourcesUsed": [
+      "DeepSeek 官方更新日志",
+      "Hacker News",
+      "OpenAI Blog",
+      "Google Blog",
+      "量子位",
+      "GitHub Releases"
+    ],
+    "items": [
+      {
+        "category": "release",
+        "title": "DeepSeek V4.1-Flash-1214 发布：强化长程 agent 与自动电脑操作",
+        "summary": "DeepSeek 将 V4.1 Flash 迭代至 1214 版，官方称 Agent 能力全面升级、重点强化自主使用电脑（CUA）执行长程任务；API 调用方式与价格不变，仍用 deepseek-flash 访问，新模型已在 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架中可调用。",
+        "why": "带 CUA 与 Terminal Bench 4.1=61.1 等指标的开源系模型把「agent 执行」作为主战场，直接压低长任务自动化成本。",
+        "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+        "source": "DeepSeek 官方更新日志 / Hacker News（多源）",
+        "time": "12-14 20:40",
+        "heat": "HN 1683 分 · 735 评论"
+      },
+      {
+        "category": "release",
+        "title": "OpenAI 推出 Skydive：ChatGPT 直接操作你的 Mac",
+        "summary": "OpenAI 发布 ChatGPT macOS 桌面端的 Skydive，可看屏幕、点击、输入并跨应用导航，支持语音或文字实时指导，官方称速度超过现有 computer use 能力 10 倍；首批面向 Pro（欧洲经济区/英国/瑞士除外）与 Business Premium 用户。",
+        "why": "把 computer use 从「远程代操作」推进到「可随时打断、共同操作」的桌面入口，通用 agent 的交互范式开始产品化。",
+        "url": "https://openai.com/index/meet-skydive",
+        "source": "OpenAI Blog",
+        "time": "12-15 02:00",
+        "heat": "OpenAI 官方博客"
+      },
+      {
+        "category": "agent",
+        "title": "Google 上线新版 Gemini agent：主动推送、后台任务、连续对话",
+        "summary": "Google 发布新版 Gemini agent，主打个人化与主动性：把追问、持续计划和后台任务放在同一段连续对话中，可在后台跑任务后挂断，并提供整合 Gmail 与 Calendar 的晨间简报；移动端 70 多种语言免费提供。",
+        "why": "Google 把助手从「问答窗口」改成持续在线的 agent，与 OpenAI 的桌面操作入口正面竞争。",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+        "source": "Hacker News / Google Blog（多源）",
+        "time": "12-15 01:12",
+        "heat": "HN 307 分 · 163 评论"
+      },
+      {
+        "category": "agent",
+        "title": "字节 TRAE 上线 Agent Team：Super Agent 统一调度岗位化子 agent",
+        "summary": "TRAE 推出 Agent Team，由一名 Super Agent 作为唯一交互入口，按项目组建产品、设计、研发、测试等岗位化子 agent；用户只需在卡片上确认方案，子 agent 在后台并行执行并自动把代码推到 GitHub。",
+        "why": "编码 agent 从单会话工具转向「多角色团队」，上下文隔离与任务编排成为产品差异点。",
+        "url": "https://www.qbitai.com/2026/12/517110.html",
+        "source": "量子位",
+        "time": "12-14 14:40",
+        "heat": "量子位"
+      },
+      {
+        "category": "agent",
+        "title": "OpenAI Agents SDK for Python 发布 v1.0.0-alpha.7：Code Mode 支持已存储的 Responses",
+        "summary": "OpenAI Agents SDK for Python 发布 v1.0.0-alpha.7，Code Mode 现可配合已存储的 Responses 使用，并支持把选定函数排除在 code cell 外、在工具参数到达时展示进度。",
+        "why": "官方 agent SDK 的 Code Mode 逐步补齐可观测性与状态存储，降低工具调用型 agent 的工程门槛。",
+        "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
+        "source": "GitHub Releases",
+        "time": "12-15 02:53",
+        "heat": "新版发布"
+      },
+      {
+        "category": "industry",
+        "title": "OpenAI 博客讨论用保险机制为前沿 agent 失控风险定价",
+        "summary": "OpenAI 发布 Dean Ball 的评论文章，探讨保险公司如何借助独立评估，为研究实验室内部前沿 AI agent 失控的风险定价。",
+        "why": "前沿 agent 的风险开始被当作可承保对象讨论，意味着治理话题从「模型能力评测」转向「责任与金融工具」。",
+        "url": "https://openai.com/index/is-insurance-the-answer",
+        "source": "OpenAI Blog",
+        "time": "12-15 02:00",
+        "heat": "OpenAI 官方博客"
+      }
+    ]
+  },
+  "observation": [
+    "今日趋势榜几乎被 agent 工具占满：context-mode（上下文压缩）、hermes-agent、shannon 与 Decepticon（攻防 agent）、hindsight（agent 记忆）、orca（多订阅 bot 编队）、openai/skills 与 free-claude-code 等，竞争点从模型本身转向「给 agent 的上下文、记忆、技能与执行环境」。",
+    "三家主要厂商同日把动作落在执行层：DeepSeek V4.1-Flash-1214 强化 CUA 与长程任务，OpenAI Skydive 以 10 倍速操作 Mac，Google 上线主动式 Gemini agent——「替你动手」的入口争夺正在加速。",
+    "本地推理继续占据周榜最大流量：orca 周增 19,830、Strata 9,653、magnitude 8,800，卖点集中在一键安装、摊到内存/SSD 与复用自有订阅。",
+    "openai/skills 与带 skill 的上下文工具同日上榜，TRAE Agent Team 又把岗位化子 agent 做成产品，「技能/岗位编排」成为 agent 产品化的新叙事。"
+  ]
+}
