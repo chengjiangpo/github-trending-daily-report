@@ -1,0 +1,453 @@
+{
+  "date": "2026-12-17",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "仓库元数据与提交通过 api.github.com 获取；deepseek-ai/deepseek-harness（默认分支 master）过去 24 小时内 16 条提交，含 0.3.0-rc.3 同步合并；earendil-works/pi（main）与 anomalyco/opencode（dev）均返回 30 条，达到 per_page=30 上限，实际可能更多，简报只挑选功能/修复类主要提交。",
+    "GitHub Trending 页面本次可访问（日榜与周榜均 HTTP 200）。日榜共 12 条，全部收录；周榜 18 条中剔除与日榜重复的 BitterSecurity/Decepticon、openai/plugins，以及成人内容聚合客户端 twobirdsfly/Hentai-Park，再按周增量补入 8 条，故 daily=12、weekly=8。各仓库 star 总数为本次 api.github.com 抓取时数值，增量沿用 trending 页面显示值，未做估算。",
+    "AI 前沿动态：13 个候选源全部抓取成功（共 62 条候选），CrewAI Blog 本次 0 条新增；OpenAI Blog 2 条（均为客户案例）、Anthropic News 1 条、Google DeepMind 2 条进入候选。官方大模型博客按「新增」口径纳入，最终保留 DeepMind 2 条与 Anthropic 1 条。",
+    "本次无失败源；arXiv 候选 10 条，最终未进入筛选（当日以官方发布与治理新闻为主，未回看到 96 小时窗口）。智能体专项保留 2 条（Anthropic Model Hardware Standard、GitHub Copilot MCP Apps）。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-15T22:00Z，时间已换算为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 24h 内 16 条提交 · 0.3.0-rc.3 同步合并、多步工具调用进度共享、桌面端与 app-cast 修复",
+        "items": [
+          {
+            "title": "chore(release)：将 release/dsh-0.3.0 的 0.3.0-rc.3 同步到 master（PR #10654）",
+            "desc": "0.3.0-rc.3 发版同步",
+            "author": "imccyu",
+            "time": "12-16 15:47"
+          },
+          {
+            "title": "feat(context)：多步工具调用期间共享简略进度（PR #10100）",
+            "desc": "长任务进度反馈",
+            "author": "Dudu-0223",
+            "time": "12-16 13:10"
+          },
+          {
+            "title": "fix(desktop)：隔离 AppImage 挂载，处理启动器移动与注册错误（PR #10323）",
+            "desc": "Linux 桌面端启动修复",
+            "author": "winewill",
+            "time": "12-16 15:25"
+          },
+          {
+            "title": "fix(app-cast)：用 macOS 窗口层级与辅助功能过滤子窗口（PR #10635）",
+            "desc": "macOS 窗口预览修复",
+            "author": "CreatixChu",
+            "time": "12-16 14:24"
+          },
+          {
+            "title": "fix(app-cast)：保留隐藏接收端直至 Host 捕获结束",
+            "desc": "投屏会话生命周期修复",
+            "author": "creatixchu",
+            "time": "12-16 11:28"
+          }
+        ]
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 30 条提交（达 per_page 上限）· 插件策略页与权限锁、上下文压缩可取消、插件源 npm 包体积限制",
+        "items": [
+          {
+            "title": "feat(p4)：提出并结算请求（ERNDL-1280）",
+            "desc": "请求生命周期能力",
+            "author": "Caren Thomas",
+            "time": "12-17 05:59"
+          },
+          {
+            "title": "feat(p4)：支持取消正在运行的上下文压缩（ERNDL-1682）",
+            "desc": "压缩过程可中断",
+            "author": "David Brailovsky",
+            "time": "12-17 05:56"
+          },
+          {
+            "title": "feat(p4)：Plugins 应用新增所有者 Policy 页面，按层展示文件、取值、锁与限制（ERNDL-1844）",
+            "desc": "插件策略只读视图",
+            "author": "Mario Zechner",
+            "time": "12-17 03:19"
+          },
+          {
+            "title": "feat(p4)：Radius 账户开关纳入设备策略取值与锁定（ERNDL-1845）",
+            "desc": "设备策略锁定",
+            "author": "Mario Zechner",
+            "time": "12-17 03:05"
+          },
+          {
+            "title": "feat(chord)：fetchPlugin 对超过 maxUnpackedBytes 的 npm 包返回 FetchRefused（ERNDL-1737）",
+            "desc": "插件安装体积上限",
+            "author": "Mario Zechner",
+            "time": "12-17 02:13"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 30 条提交（达 per_page 上限）· 桌面端多服务器隔离（MCP/会话/终端/面板）、MCP 传递子 agent ID、时间轴差异打开文件",
+        "items": [
+          {
+            "title": "fix(desktop,mcp)：MCP 状态、开关、对话框与 OAuth 登录按 ServerKey 隔离（#71852）",
+            "desc": "多服务器 MCP 隔离",
+            "author": "Luke Parker",
+            "time": "12-17 05:39"
+          },
+          {
+            "title": "fix(desktop,mcp)：在 McpCallContext 中传递调用方 subagent ID（#71806）",
+            "desc": "MCP 调用携带子 agent 身份",
+            "author": "Luke Parker",
+            "time": "12-17 03:15"
+          },
+          {
+            "title": "feat(desktop)：从时间轴差异中打开并定位文件（#71845）",
+            "desc": "改动审阅体验",
+            "author": "Gianmarco",
+            "time": "12-17 04:56"
+          },
+          {
+            "title": "feat(core)：转写返回单词与分段级时间戳（#71017）",
+            "desc": "语音转写细粒度时间",
+            "author": "Adam",
+            "time": "12-17 04:52"
+          },
+          {
+            "title": "fix(desktop,session)：按服务器与草稿隔离 composer 密钥，发送/重试时清除并在提交前校验（#71813）",
+            "desc": "会话密钥隔离",
+            "author": "Luke Parker",
+            "time": "12-17 03:07"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 12,
+      "weekly": 8
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "openai/plugins",
+        "url": "https://github.com/openai/plugins",
+        "lang": "JavaScript",
+        "stars": "10,001",
+        "delta": "+621",
+        "source": "daily",
+        "summary": "OpenAI 的 Plugins 仓库，仓库描述仅有一句「OpenAI Plugins」。",
+        "highlight": "日榜第一，单日 +621（昨日 +232、排名第 10）；OpenAI 官方账号下的仓库，定位细节未在仓库中展开。"
+      },
+      {
+        "rank": 2,
+        "repo": "danieldaeschle/rusty-teams",
+        "url": "https://github.com/danieldaeschle/rusty-teams",
+        "lang": "Rust",
+        "stars": "2,549",
+        "delta": "+830",
+        "source": "daily",
+        "summary": "用 Rust 写的原生 Microsoft Teams 聊天客户端，主打启动与使用速度。",
+        "highlight": "单日 +830，总 star 2,549；日榜里少见的非 AI 项目，昨日也在榜。"
+      },
+      {
+        "rank": 3,
+        "repo": "heygen-com/hyperframes",
+        "url": "https://github.com/heygen-com/hyperframes",
+        "lang": "TypeScript",
+        "stars": "108,443",
+        "delta": "+2,126",
+        "source": "daily",
+        "summary": "开源 AI 视频编辑器：可剪自己的素材，也可用 Claude Code、Codex 或免费 Studio 应用创作与重制视频，写 HTML 渲染 MP4。",
+        "highlight": "单日 +2,126，总 star 10.8 万；官方描述直接点名 Claude Code 与 Codex。"
+      },
+      {
+        "rank": 4,
+        "repo": "shanraisshan/claude-code-best-practice",
+        "url": "https://github.com/shanraisshan/claude-code-best-practice",
+        "lang": "HTML",
+        "stars": "71,190",
+        "delta": "+899",
+        "source": "daily",
+        "summary": "Claude Code 实践合集，副标题为「from vibe coding to agentic engineering」。",
+        "highlight": "单日 +899，总 star 7.1 万；把编码 agent 的使用方法做成可收藏的实践库。"
+      },
+      {
+        "rank": 5,
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills",
+        "lang": "Shell",
+        "stars": "349,498",
+        "delta": "+1,313",
+        "source": "daily",
+        "summary": "「Skills for Real Engineers」——作者把自己的 .agents 目录里的技能公开。",
+        "highlight": "单日 +1,313，总 star 34.9 万；个人 .agents 目录直接成为高星仓库。"
+      },
+      {
+        "rank": 6,
+        "repo": "BitterSecurity/Decepticon",
+        "url": "https://github.com/BitterSecurity/Decepticon",
+        "lang": "Python",
+        "stars": "17,779",
+        "delta": "+2,615",
+        "source": "daily",
+        "summary": "面向红队的自主黑客 agent（Autonomous Hacking Agent for Red Team）。",
+        "highlight": "单日 +2,615，为今日日榜增量最高；连续两日出现在榜单。"
+      },
+      {
+        "rank": 7,
+        "repo": "Zaneris/passenger",
+        "url": "https://github.com/Zaneris/passenger",
+        "lang": "C#",
+        "stars": "1,856",
+        "delta": "+521",
+        "source": "daily",
+        "summary": "用 Avalonia 打造的开源 C#/.NET IDE，自带 Roslyn 编辑器、调试器与性能分析器，并提供面向编码 agent 的 MCP server。",
+        "highlight": "单日 +521，总 star 1,856；传统 IDE 开始把 MCP server 作为标准配置。"
+      },
+      {
+        "rank": 8,
+        "repo": "horizon-rust/horizon",
+        "url": "https://github.com/horizon-rust/horizon",
+        "lang": "Rust",
+        "stars": "14,770",
+        "delta": "+1,040",
+        "source": "daily",
+        "summary": "用 Rust 重写的 Minecraft 26.3。",
+        "highlight": "单日 +1,040；仓库自述仅一句「Minecraft 26.3 rewritten in Rust.」。"
+      },
+      {
+        "rank": 9,
+        "repo": "jamwithai/production-agentic-rag-course",
+        "url": "https://github.com/jamwithai/production-agentic-rag-course",
+        "lang": "Python",
+        "stars": "10,860",
+        "delta": "+170",
+        "source": "daily",
+        "summary": "仓库无描述；从仓库名看是生产级 agentic RAG 课程。",
+        "highlight": "单日 +170，总 star 10,860；无描述却持续在榜，反映 agentic RAG 教学需求。"
+      },
+      {
+        "rank": 10,
+        "repo": "vllm-project/vllm-ascend",
+        "url": "https://github.com/vllm-project/vllm-ascend",
+        "lang": "Python",
+        "stars": "3,345",
+        "delta": "+6",
+        "source": "daily",
+        "summary": "vLLM 的华为昇腾硬件插件，由社区维护。",
+        "highlight": "单日 +6；国产加速卡适配以 vLLM 插件形式维护。"
+      },
+      {
+        "rank": 11,
+        "repo": "aquasecurity/trivy",
+        "url": "https://github.com/aquasecurity/trivy",
+        "lang": "Go",
+        "stars": "40,452",
+        "delta": "+77",
+        "source": "daily",
+        "summary": "扫描容器、Kubernetes、代码仓库与云环境的漏洞、错配、密钥与 SBOM。",
+        "highlight": "单日 +77，总 star 4 万；安全扫描常青项目。"
+      },
+      {
+        "rank": 12,
+        "repo": "gofiber/fiber",
+        "url": "https://github.com/gofiber/fiber",
+        "lang": "Go",
+        "stars": "40,642",
+        "delta": "+124",
+        "source": "daily",
+        "summary": "受 Express 启发的 Go Web 框架。",
+        "highlight": "单日 +124，总 star 4 万；与 AI 无关的经典 Web 框架回到日榜。"
+      },
+      {
+        "rank": 13,
+        "repo": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "lang": "TypeScript",
+        "stars": "188,642",
+        "delta": "+19,879",
+        "source": "weekly",
+        "summary": "用你自己的订阅（Claude Code、Grok、Agy、Codex 等）运行一支 bot 编队，支持桌面、移动与远程运行时。",
+        "highlight": "周增 +19,879 继续居周榜之首，总 star 18.9 万。"
+      },
+      {
+        "rank": 14,
+        "repo": "hindsightai/hindsight",
+        "url": "https://github.com/hindsightai/hindsight",
+        "lang": "Python",
+        "stars": "74,018",
+        "delta": "+8,856",
+        "source": "weekly",
+        "summary": "会学习的 agent 记忆系统（Agent Memory That Learns）。",
+        "highlight": "周增 +8,856；agent 长期记忆仍是被单独估值的能力层。"
+      },
+      {
+        "rank": 15,
+        "repo": "magnitudedev/magnitude",
+        "url": "https://github.com/magnitudedev/magnitude",
+        "lang": "Rust",
+        "stars": "21,138",
+        "delta": "+7,804",
+        "source": "weekly",
+        "summary": "开源推理引擎，把模型摊到 GPU、内存与 SSD 上，兼容 Apple Silicon、NVIDIA、AMD、Intel 或纯 CPU。",
+        "highlight": "周增 +7,804；继续压低本地运行大模型的硬件门槛。"
+      },
+      {
+        "rank": 16,
+        "repo": "DietrichGebert/ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "lang": "JavaScript",
+        "stars": "214,657",
+        "delta": "+6,805",
+        "source": "weekly",
+        "summary": "让 AI agent 像「最懒的资深工程师」一样思考——最好的代码是没写的代码。",
+        "highlight": "周增 +6,805，总 star 21.5 万；用「少写代码」人设约束 agent 输出。"
+      },
+      {
+        "rank": 17,
+        "repo": "mksglu/context-mode",
+        "url": "https://github.com/mksglu/context-mode",
+        "lang": "JavaScript",
+        "stars": "41,731",
+        "delta": "+5,826",
+        "source": "weekly",
+        "summary": "本地插件，把工具输出挡在编码 agent 的上下文窗口之外，用沙盒与 SQLite FTS5 检索，兼容十余个 agent。",
+        "highlight": "周增 +5,826；自述可减少 99% 上下文字节、零遥测。"
+      },
+      {
+        "rank": 18,
+        "repo": "langbot-app/LangBot",
+        "url": "https://github.com/langbot-app/LangBot",
+        "lang": "Python",
+        "stars": "25,284",
+        "delta": "+5,036",
+        "source": "weekly",
+        "summary": "让 AI agent 在聊天里干活：工作流、Agent、知识库、插件，支持 Discord、Slack、LINE、Telegram、飞书、钉钉、企微、QQ 等。",
+        "highlight": "周增 +5,036；把 agent 接入即时通讯平台的成熟路线。"
+      },
+      {
+        "rank": 19,
+        "repo": "PurpleDoubleD/locally-uncensored",
+        "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+        "lang": "TypeScript",
+        "stars": "9,607",
+        "delta": "+3,996",
+        "source": "weekly",
+        "summary": "桌面端本地 AI 工作台：聊天、图像与视频生成、编码 agent 合在一个免费开源应用里；仅 Windows/Linux，无需 Docker、终端或云端。",
+        "highlight": "周增 +3,996；本地对话、生图、生视频与 coding agent 打包成桌面客户端。"
+      },
+      {
+        "rank": 20,
+        "repo": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "lang": "Python",
+        "stars": "273,523",
+        "delta": "+3,788",
+        "source": "weekly",
+        "summary": "Nous Research 的 agent 项目，一句话定位为「The agent that grows with you」。",
+        "highlight": "周增 +3,788，总 star 27.4 万；昨日刚以日榜第 3 出现。"
+      }
+    ]
+  },
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（12-16 06:00 至 12-17 06:00，北京时间）· 官方大模型博客按「新增」判定（本次 Google DeepMind 2 条、Anthropic 1 条进入候选并保留）· 已单列「智能体/Agent」分类",
+    "sourcesUsed": [
+      "Google DeepMind",
+      "Anthropic News",
+      "GitHub Blog",
+      "Hacker News",
+      "量子位"
+    ],
+    "items": [
+      {
+        "category": "release",
+        "title": "Google DeepMind 发布 Gemini Titanium：面向漏洞发现与红队的前沿网络安全模型",
+        "summary": "Google DeepMind 推出 Gemini Titanium，官方定位为前沿网络安全模型，用于漏洞发现、补丁修复与红队测试。",
+        "why": "把前沿模型直接对准攻防两端，安全场景成为继编码之后的又一个专用模型战场。",
+        "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+        "source": "Google DeepMind / Hacker News",
+        "time": "12-17 00:00",
+        "heat": "HN 575 分 · 273 评论"
+      },
+      {
+        "category": "release",
+        "title": "Google 发布 Gemini Live 1 与 Gemini Live Duplex 1：实时全双工音视频对话",
+        "summary": "Google 推出 Gemini Live 1 与 Gemini Live Duplex 1，官方称用于支撑实时、全双工的音频与视频对话。",
+        "why": "全双工语音是语音 agent 的底座能力，延迟与打断处理直接决定对话式 agent 的可用性。",
+        "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+        "source": "Google DeepMind / Hacker News",
+        "time": "12-17 04:03",
+        "heat": "HN 127 分 · 43 评论"
+      },
+      {
+        "category": "agent",
+        "title": "Anthropic 联合 Arm、HHMI Janelia 推进 Model Hardware Standard，让 agent 操作实体设备",
+        "summary": "Anthropic 与 Arm、HHMI Janelia 合作扩展 Model Hardware Standard（MHS）：该规范让 AI agent 用统一接口安全操作传感器、机器人等实体设备，并支持跨网络的设备编队，目前处于研究预览。",
+        "why": "agent 从软件界面走向物理设备，硬件侧开始出现统一的 agent 接入标准与安全限额。",
+        "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+        "source": "Anthropic News",
+        "time": "12-16 08:00",
+        "heat": "官方发布"
+      },
+      {
+        "category": "agent",
+        "title": "GitHub Copilot 应用进入 MCP Apps 公开预览",
+        "summary": "GitHub 在 Copilot 应用中开放 MCP Apps 公开预览，可在 Copilot 内使用交互式的 Model Context Protocol 应用。",
+        "why": "MCP 从「工具调用协议」长成「带界面的应用」，agent 客户端的扩展形态开始标准化。",
+        "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+        "source": "GitHub Blog",
+        "time": "12-17 00:50",
+        "heat": "GitHub Changelog"
+      },
+      {
+        "category": "industry",
+        "title": "开放权重倡议组织致信美国国会，呼吁保护开源与开放权重 AI",
+        "summary": "Open Intelligence Foundation 发起公开信，呼吁美国国会保护开源与开放权重 AI，该贴以 1146 分登顶 Hacker News 当日讨论。",
+        "why": "开源/开放权重模型的监管走向，直接影响模型分发与本地推理生态的合法性边界。",
+        "url": "https://openintelligence.foundation/protect-open-models/",
+        "source": "Hacker News",
+        "time": "12-16 08:36",
+        "heat": "HN 1146 分 · 389 评论"
+      },
+      {
+        "category": "industry",
+        "title": "Google 与 FTC 和解：支付 10 亿美元，允许学校退出 AI 模式",
+        "summary": "据 Reuters 报道，Google 在 FTC 和解中同意支付 10 亿美元，并允许学校选择退出 AI 模式（AI mode）。",
+        "why": "AI 产品进入校园的合规成本被具体定价，教育场景的数据与默认开关成为监管抓手。",
+        "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+        "source": "Hacker News / Reuters",
+        "time": "12-16 23:54",
+        "heat": "HN 492 分 · 204 评论"
+      },
+      {
+        "category": "industry",
+        "title": "量子位：OpenAI 自研芯片推理性能超过英伟达，GPT 参与研发",
+        "summary": "量子位报道称，OpenAI 自研芯片的推理性能超过英伟达，且 GPT 参与了芯片研发工作。",
+        "why": "推理成本与算力自主是模型公司的核心变量，自研芯片若落地会改写推理定价。",
+        "url": "https://www.qbitai.com/2026/12/517511.html",
+        "source": "量子位",
+        "time": "12-16 09:18",
+        "heat": "量子位"
+      },
+      {
+        "category": "oss",
+        "title": "OpenSky：OpenAI Skydive 的开源替代，两天获 2,676 star",
+        "summary": "OpenSky 是面向 macOS/Windows/Linux 的开源桌面控制工具，可用 ChatGPT 或 Gemini Live 以语音/文字操作桌面，也支持 Ollama + Whisper 离线运行；仓库创建于 12-14，当前 2,676 star，量子位与 Hacker News 均有关注。",
+        "why": "桌面控制型 agent 的能力正在被快速复刻，「语音/文字控制电脑」从产品变成可自托管的基础件。",
+        "url": "https://github.com/saadkamal/opensky",
+        "source": "量子位 / Hacker News",
+        "time": "12-16 09:45",
+        "heat": "HN 347 分 · 95 评论"
+      }
+    ]
+  },
+  "observation": [
+    "日榜 12 条里 agent/技能相关占了一半以上：claude-code-best-practice、mattpocock/skills、Decepticon、passenger（自带 MCP server）与 production-agentic-rag-course；周榜补位的 8 条里 orca、hindsight、ponytail、context-mode、LangBot、hermes-agent 也都是 agent 生态，流量仍集中在「agent 运行时 + 技能 + 记忆」。",
+    "Google 一天内连发两件：Gemini Titanium 专攻漏洞发现、打补丁与红队，Gemini Live 1 / Duplex 1 专攻实时全双工音视频——前沿模型正在按「安全」与「实时语音」切出专用型号，而不是只做一个通用大模型。",
+    "Anthropic 把 agent 的边界推到硬件：MHS 规范让 agent 用统一接口操作传感器与机器人，Arm 负责芯片侧与组网；与此同时 GitHub 把 MCP 从工具协议做成带界面的 MCP Apps，软件侧与硬件侧的 agent 接入标准在同一天推进。",
+    "治理线两条新闻都指向「默认值」：开放权重组织致信国会（HN 1146 分），Google 以 10 亿美元和解并允许学校退出 AI 模式——前者争的是模型能不能开源分发，后者定的是教育场景里 AI 能不能默认开启。",
+    "算力与成本仍在被重写：量子位称 OpenAI 自研芯片推理性能超过英伟达且 GPT 参与研发，OpenAI Skydive 发布两天就出现开源替代 OpenSky；推理层的竞争同时发生在芯片、桌面控制与开源复刻三个方向。"
+  ]
+}
