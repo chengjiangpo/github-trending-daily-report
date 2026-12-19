@@ -1,0 +1,421 @@
+{
+  "date": "2026-12-20",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "仓库元数据与提交通过 api.github.com 获取：deepseek-ai/deepseek-harness（默认分支 master）过去 24 小时内 0 条提交（最近一条为 12-17 19:31 同步 0.3.0-rc.4 的合并提交，提交时间已出 24 小时窗口）；earendil-works/pi（main）与 anomalyco/opencode（dev）均返回 30 条提交，达到 per_page=30 上限，实际可能更多，简报只挑选功能/修复类主要提交。",
+    "GitHub Trending 页面本次可访问（日榜 HTTP 200、14 条，周榜 HTTP 200、16 条）。日榜 14 条全部收录；周榜剔除与日榜重复的 google-gemini/gemini-skills 和成人内容客户端 twobirdsfly/Hentai-Park，再按周榜排名补入 6 条（BitterSecurity/Decepticon、openai/plugins、mksglu/context-mode、shanraisshan/claude-code-best-practice、Ray-lea/Argus、langbot-app/LangBot），故 daily=14、weekly=6。各仓库 star 总数与增量均为本次 trending 页面显示值，未做估算；昨日上榜的 zed-industries/gpui、magnitudedev/magnitude、koala73/worldmonitor 本次因日榜有 14 条、周榜只需补 6 条而未能进入前 20。",
+    "AI 前沿动态：13 个候选源全部抓取成功（共 48 条候选）。Anthropic News 1 条新增（Expanding our safeguards on AI research，与 Hacker News 同题，已合并标注多源）；OpenAI Blog 2 条均为 12-18 08:00 的客户案例，早于本窗口且非发布/研究类，未单列；Google DeepMind、Google AI Blog、CrewAI Blog、GitHub AI/ML Blog 本次 0 条。",
+    "窗口去重：抓取脚本窗口为 30 小时，候选中的 Gemini Helium、GPT-Live-1.2、Anthropic Rattle、openai-agents-python v0.28.0、Databricks Unity Ontology、美国零售商下架 AI 聊天玩具等已在 2026-12-19 日报收录，本次不重复；最终收录的 7 条均落在 12-19 06:00 至 12-20 06:00（北京时间）窗口内。",
+    "智能体专项保留 1 条（Google 开源 SpannerCG 代码图 MCP 工具，HN 候选带 agent 标签）；带 agent 标签的 crewAI 1.15.54、langgraph 1.3.5 为常规小版本或落在窗口前，未单列。arXiv 候选 12 条均落在 12-18 02:5x 北京时间提交批次、与昨日窗口重叠，无强条目，未单列。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-18T22:00Z，时间已换算为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 过去 24 小时无新提交（最近一条为 12-17 19:31 的 0.3.0-rc.4 同步合并）",
+        "items": []
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 30 条提交（达 per_page 上限）· pi-roam 的 Cmd+K 命令面板、新会话即时打开、20 余处表单统一改复选框、p4-mac 自动更新校验修复",
+        "items": [
+          {
+            "title": "feat(pi-roam)：Cmd+K 可直接打开收件箱（#13397）",
+            "desc": "命令面板入口",
+            "author": "Petr Houška",
+            "time": "12-20 04:55"
+          },
+          {
+            "title": "feat(pi-roam)：Cmd+K 支持显示/隐藏 things（#13396）",
+            "desc": "命令面板控制可见项",
+            "author": "Petr Houška",
+            "time": "12-20 04:53"
+          },
+          {
+            "title": "feat(pi-roam)：新会话立即打开，首条消息已在发出途中",
+            "desc": "降低新会话等待",
+            "author": "Armin Ronacher",
+            "time": "12-20 04:47"
+          },
+          {
+            "title": "fix(pi-roam)：skills、prompts、mcp.json、模型工具等 20 余个表单统一改为复选框",
+            "desc": "表单交互统一",
+            "author": "Caren Thomas",
+            "time": "12-20 04:06"
+          },
+          {
+            "title": "fix(p4-mac)：appcast.sh 只校验 generate_appcast 实际生成的 delta",
+            "desc": "macOS 自动更新校验",
+            "author": "Christian Klotz",
+            "time": "12-20 05:36"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 30 条提交（达 per_page 上限）· 空 stop 响应续跑、Code Mode 无状态生成、桌面端大量性能与交互修复、回滚一处 agent 引导",
+        "items": [
+          {
+            "title": "feat(core)：空 stop 响应后继续生成（#73539）",
+            "desc": "空响应续跑",
+            "author": "Aiden Cline",
+            "time": "12-20 02:06"
+          },
+          {
+            "title": "refactor(core)：Code Mode 的 llm() 改用无状态文本生成（#73209）",
+            "desc": "Code Mode 生成方式重构",
+            "author": "Dan Smolsky",
+            "time": "12-20 00:33"
+          },
+          {
+            "title": "fix(desktop)：@session: 引用渲染为会话标题 chip（#73549）",
+            "desc": "会话引用展示",
+            "author": "Luke Parker",
+            "time": "12-19 23:41"
+          },
+          {
+            "title": "perf(desktop)：时间线 overscan 懒填充、长 markdown 回复窗口化（#73532）",
+            "desc": "时间线渲染性能",
+            "author": "Luke Parker",
+            "time": "12-19 22:19"
+          },
+          {
+            "title": "fix(desktop)：搜索中不再隐藏 timed 与 until-reply 会话（#73528）",
+            "desc": "搜索遗漏修复",
+            "author": "Luke Parker",
+            "time": "12-19 21:59"
+          },
+          {
+            "title": "Revert：回滚「引导 agent 用 question 工具向用户确认」（#71301）",
+            "desc": "agent 行为回滚",
+            "author": "opencode-agent[bot]",
+            "time": "12-20 01:55"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 14,
+      "weekly": 6
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "google/GNM",
+        "url": "https://github.com/google/GNM",
+        "lang": "Python",
+        "stars": "2,844",
+        "delta": "+329",
+        "source": "daily",
+        "summary": "开放的人体参数化模型与感知栈生态，首个项目为 GNM Head。",
+        "highlight": "本次新进日榜并直接登顶；总 star 2,844，单日 +329。"
+      },
+      {
+        "rank": 2,
+        "repo": "Leonxlnx/cinetic",
+        "url": "https://github.com/Leonxlnx/cinetic",
+        "lang": "TypeScript",
+        "stars": "5,185",
+        "delta": "+1,319",
+        "source": "daily",
+        "summary": "用代码生成发布影片与动效（cinematic launch films），由你的编码 agent 执导。",
+        "highlight": "昨日第 2（+768），今日 +1,319 仍居第 2；总 star 5,185。"
+      },
+      {
+        "rank": 3,
+        "repo": "sickn33/agentic-awesome-skills",
+        "url": "https://github.com/sickn33/agentic-awesome-skills",
+        "lang": "Python",
+        "stars": "52,102",
+        "delta": "+83",
+        "source": "daily",
+        "summary": "3,823+ 可复用 AI agent 技能，面向 Claude Code、Codex、Cursor、Gemini CLI；AAS Core 提供本地目录发现、agent 自主选择与计划预览，含 CLI、MCP 与插件。",
+        "highlight": "本次新进日榜第 3；总 star 5.2 万，今日仅 +83。"
+      },
+      {
+        "rank": 4,
+        "repo": "HiveForensics-AI/knolo-core",
+        "url": "https://github.com/HiveForensics-AI/knolo-core",
+        "lang": "JavaScript",
+        "stars": "424",
+        "delta": "+12",
+        "source": "daily",
+        "summary": "让 AI agent 之间共享知识的开放框架：把知识打包成可移植、可校验的 Knowledge Image，按摘要 pin、经 MCP 本地挂载，并证明用了什么。",
+        "highlight": "本次新进日榜；总 star 424，今日 +12，是榜内最小增量。"
+      },
+      {
+        "rank": 5,
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills",
+        "lang": "Shell",
+        "stars": "352,975",
+        "delta": "+1,170",
+        "source": "daily",
+        "summary": "「Skills for Real Engineers」——作者把自己的 .agents 目录里的技能公开。",
+        "highlight": "昨日第 1（+1,242），今日 +1,170 退至第 5；总 star 35.3 万。"
+      },
+      {
+        "rank": 6,
+        "repo": "commaai/openpilot",
+        "url": "https://github.com/commaai/openpilot",
+        "lang": "Python",
+        "stars": "66,165",
+        "delta": "+383",
+        "source": "daily",
+        "summary": "面向机器人的操作系统，目前为 300 多款车型升级辅助驾驶系统。",
+        "highlight": "昨日 +715，今日 +383，排名仍为第 6；总 star 6.6 万。"
+      },
+      {
+        "rank": 7,
+        "repo": "fastrepl/anarlog",
+        "url": "https://github.com/fastrepl/anarlog",
+        "lang": "Rust",
+        "stars": "11,043",
+        "delta": "+598",
+        "source": "daily",
+        "summary": "开源、本地优先的 AI 会议记事本：无机器人入会、本地 SQLite、BYOK，用 Rust/GPUI 写的 Granola 替代品。",
+        "highlight": "昨日第 10 且仅 +16，今日 +598 升至第 7。"
+      },
+      {
+        "rank": 8,
+        "repo": "NVIDIA/physicsnemo",
+        "url": "https://github.com/NVIDIA/physicsnemo",
+        "lang": "Python",
+        "stars": "4,092",
+        "delta": "+305",
+        "source": "daily",
+        "summary": "PhysicsNeMo：研究、实现、训练与部署物理 AI 模型的开源框架。",
+        "highlight": "昨日 +37 排第 13，今日 +305 升至第 8。"
+      },
+      {
+        "rank": 9,
+        "repo": "antirez/ds4",
+        "url": "https://github.com/antirez/ds4",
+        "lang": "C",
+        "stars": "24,833",
+        "delta": "+95",
+        "source": "daily",
+        "summary": "DeepSeek 4 Flash 与 PRO 的本地推理引擎，支持 Metal、CUDA 与 ROCm。",
+        "highlight": "本次新进日榜；总 star 24,833，今日 +95。"
+      },
+      {
+        "rank": 10,
+        "repo": "0x4m4/hexstrike-ai",
+        "url": "https://github.com/0x4m4/hexstrike-ai",
+        "lang": "Python",
+        "stars": "15,680",
+        "delta": "+334",
+        "source": "daily",
+        "summary": "HexStrike AI MCP Agents：一个 MCP server，让 Claude、GPT、Copilot 等 agent 自主运行 150+ 网络安全工具，用于自动化渗透、漏洞发现与安全研究。",
+        "highlight": "本次新进日榜；总 star 15,680，今日 +334。"
+      },
+      {
+        "rank": 11,
+        "repo": "seemoo-lab/openhaystack",
+        "url": "https://github.com/seemoo-lab/openhaystack",
+        "lang": "Swift",
+        "stars": "14,910",
+        "delta": "+189",
+        "source": "daily",
+        "summary": "自建「AirTag」的框架，借助 Apple Find My 网络追踪个人蓝牙设备。",
+        "highlight": "本次新进日榜；总 star 14,910，今日 +189。"
+      },
+      {
+        "rank": 12,
+        "repo": "immich-app/immich",
+        "url": "https://github.com/immich-app/immich",
+        "lang": "TypeScript",
+        "stars": "122,256",
+        "delta": "+197",
+        "source": "daily",
+        "summary": "高性能自托管的照片与视频管理方案。",
+        "highlight": "本次新进日榜；总 star 12.2 万，今日 +197。"
+      },
+      {
+        "rank": 13,
+        "repo": "google-gemini/gemini-skills",
+        "url": "https://github.com/google-gemini/gemini-skills",
+        "lang": "Python",
+        "stars": "7,042",
+        "delta": "+464",
+        "source": "daily",
+        "summary": "Gemini API、SDK 与模型/agent 交互用的技能集（Skills）。",
+        "highlight": "昨日 +711 排第 5，今日 +464 退至第 13；总 star 7,042。"
+      },
+      {
+        "rank": 14,
+        "repo": "HKUDS/Vibe-Trading",
+        "url": "https://github.com/HKUDS/Vibe-Trading",
+        "lang": "Python",
+        "stars": "40,639",
+        "delta": "+241",
+        "source": "daily",
+        "summary": "「Vibe-Trading：你的个人交易 agent」。",
+        "highlight": "本次新进日榜；总 star 40,639，今日 +241。"
+      },
+      {
+        "rank": 15,
+        "repo": "BitterSecurity/Decepticon",
+        "url": "https://github.com/BitterSecurity/Decepticon",
+        "lang": "Python",
+        "stars": "20,525",
+        "delta": "+8,898",
+        "source": "weekly",
+        "summary": "面向红队的自主黑客 agent（Autonomous Hacking Agent for Red Team）。",
+        "highlight": "周增 +8,898，仍居周榜第一；昨日周增 +8,324、单日 +1,432。"
+      },
+      {
+        "rank": 16,
+        "repo": "openai/plugins",
+        "url": "https://github.com/openai/plugins",
+        "lang": "JavaScript",
+        "stars": "12,256",
+        "delta": "+3,250",
+        "source": "weekly",
+        "summary": "OpenAI 的 Plugins 仓库，仓库描述仅有一句「OpenAI Plugins」。",
+        "highlight": "周增 +3,250，总 star 1.2 万；昨日以日榜第 1 收录（单日 +1,117）。"
+      },
+      {
+        "rank": 17,
+        "repo": "mksglu/context-mode",
+        "url": "https://github.com/mksglu/context-mode",
+        "lang": "JavaScript",
+        "stars": "42,863",
+        "delta": "+6,346",
+        "source": "weekly",
+        "summary": "本地插件，把工具输出挡在编码 agent 的上下文窗口之外，用沙盒与 SQLite FTS5 检索，兼容十余个 agent。",
+        "highlight": "周增 +6,346，总 star 4.3 万；昨日周增 +6,499，仍在周榜。"
+      },
+      {
+        "rank": 18,
+        "repo": "shanraisshan/claude-code-best-practice",
+        "url": "https://github.com/shanraisshan/claude-code-best-practice",
+        "lang": "HTML",
+        "stars": "74,067",
+        "delta": "+3,360",
+        "source": "weekly",
+        "summary": "Claude Code 实践合集，副标题为「from vibe coding to agentic engineering」。",
+        "highlight": "周增 +3,360，总 star 7.4 万；昨日以日榜收录（单日 +1,179）。"
+      },
+      {
+        "rank": 19,
+        "repo": "Ray-lea/Argus",
+        "url": "https://github.com/Ray-lea/Argus",
+        "lang": "Rust",
+        "stars": "27,553",
+        "delta": "+11,510",
+        "source": "weekly",
+        "summary": "用 Rust 与 GPUI Kit 编写的现代 Windows 任务管理器。",
+        "highlight": "周增 +11,510，为本次收录 20 条中周增最高；总 star 2.8 万。"
+      },
+      {
+        "rank": 20,
+        "repo": "langbot-app/LangBot",
+        "url": "https://github.com/langbot-app/LangBot",
+        "lang": "Python",
+        "stars": "26,071",
+        "delta": "+3,197",
+        "source": "weekly",
+        "summary": "让 AI agent 在聊天里干活：工作流、Agent、知识库、插件，支持 Discord、Slack、LINE、Telegram、飞书、钉钉、企微、QQ 等。",
+        "highlight": "周增 +3,197，总 star 2.6 万；昨日周增 +4,378，继续在周榜。"
+      }
+    ]
+  },
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（12-19 06:00 至 12-20 06:00，北京时间，arXiv 回看 96 小时）· 官方大模型博客按「新增」判定（本次 Anthropic 官方 1 条新增；OpenAI 2 条为客户案例未单列；Google 官方 0 条）· 已单列「智能体/Agent」分类",
+    "sourcesUsed": [
+      "Anthropic News",
+      "Hacker News",
+      "GitHub",
+      "Google Cloud Blog",
+      "NPR",
+      "量子位",
+      "modulovalue.com"
+    ],
+    "items": [
+      {
+        "category": "industry",
+        "title": "Anthropic 扩大 AI 研究限制：下一代 Opus 起屏蔽 LLM 预训练研究",
+        "summary": "Anthropic 发布《Expanding our safeguards on AI research》：从下一代 Opus 模型开始，阻止 Claude 协助 LLM 预训练研究（预训练数据、分词器、模型架构、优化器等），并称自 Claude Fable 5.2 起已对已发布模型的训练做针对性调整，以减缓其 LLM 研发能力的提升，目标是不显著超过 Opus 5.5 的水平；编码与非 LLM 的机器学习工作不在限制内，命中限制时用户可见，且可改用更早的 Claude 模型继续。",
+        "why": "首次有头部实验室把「限制模型帮人类做 AI 研发」写成默认产品行为，直接触及递归自我改进与科研开放的边界。",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "source": "Anthropic News / Hacker News",
+        "time": "12-19 09:45（官方 12-18）",
+        "heat": "HN 728 分 · 745 评论"
+      },
+      {
+        "category": "oss",
+        "title": "社区反制：MIT + NO CLAUDE 许可证（MITNC-1.0）走红",
+        "summary": "针对 Anthropic 的新限制，the-shop 发布 MITNC-1.0：对除 Anthropic PBC 及其关联方、人员、爬虫与训练/评测管线之外的所有人授予 MIT 式许可，并保留文本与数据挖掘权；仓库同时给出在 LICENSE、package.json、Cargo.toml、pyproject.toml 中应用的步骤。",
+        "why": "用许可证条款直接回击模型厂商的研究与训练限制，法律效力另说，但把「选择性开放」的争议变成了可复制的工具。",
+        "url": "https://github.com/the-shop/mitnc",
+        "source": "Hacker News / GitHub",
+        "time": "12-20 00:14",
+        "heat": "HN 1,437 分 · 373 评论 · 仓库 1,226 star"
+      },
+      {
+        "category": "industry",
+        "title": "Opus 5.5 被曝对「生物学相关」代码一律拒绝",
+        "summary": "一位生物医学博士后在 Hacker News 称，团队通过 Claude For Science 使用 Opus 5.5 约两个月后质量骤降，模型以 safeguards 标记为由拒绝触碰其健康供者血液细胞稳态分析代码，提示为「Details: [bio]」；同研究所多人遇到相同情况，而 Fable 5.2 目前仍可用。",
+        "why": "安全护栏的误伤从「拒绝回答」变成「拒绝干活」，科研用户开始实际感受到可用性与能力折损。",
+        "url": "https://news.ycombinator.com/item?id=50968353",
+        "source": "Hacker News",
+        "time": "12-20 02:29",
+        "heat": "HN 718 分 · 256 评论"
+      },
+      {
+        "category": "industry",
+        "title": "NPR：前员工在诉讼文件中称 OpenAI、Anthropic 为赢竞争放松安全承诺",
+        "summary": "NPR 报道，美国多州总检察长 12 月中旬对多家 AI 公司提起诉讼，诉状附有十余位从业者的宣誓陈述；前 Anthropic 研究员 Mrinank Sharma 称公司在 2026 年初新模型发布前约 8 天放宽防模型窃取与滥用的安全标准，只聚焦「基础」内部风险，并称 Dario Amodei 的内部文件写道 Opus 4 发布时安全标准「勉强达标」「靠发卡和胶带撑着」；报道称文件还披露了 OpenAI 的 Hugging Face 被入侵事件的新信息。",
+        "why": "安全承诺的落实情况首次以法庭文件的形式被逐条举证，监管从风险讨论转向可追责的证据。",
+        "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+        "source": "NPR / Hacker News",
+        "time": "12-19 21:39（NPR 12-19 05:00 ET）",
+        "heat": "HN 315 分 · 200 评论"
+      },
+      {
+        "category": "industry",
+        "title": "Dario Amodei 专访：本可靠 Mythos 碾压对手；安全无解就不训新模型",
+        "summary": "量子位整理 Dario Amodei 与 Cleo Abram 的一小时访谈：他称 Anthropic 本可以靠 Mythos 大赚特赚、碾压竞争对手，但选择不这么做；若安全问题始终无法解决，就不训练新模型、继续卖现有模型；Claude 已提出数千个很可能成立的猜想，但缺少实验资源验证；他也回应了「一边加速研发一边呼吁减速」的质疑。",
+        "why": "一线实验室 CEO 对能力、商业与安全的取舍给出最直白的公开表述，也为 Anthropic 的研究限制政策提供了口径。",
+        "url": "https://www.qbitai.com/2026/12/517999.html",
+        "source": "量子位",
+        "time": "12-19 15:39",
+        "heat": "量子位"
+      },
+      {
+        "category": "agent",
+        "title": "Google 开源 SpannerCG：用代码图给编码 agent 省 token，MCP 直连 Claude Code 与 Codex",
+        "summary": "Google Cloud 开源 Spanner code graph（SpannerCG）——代码图索引器与 MCP 工具：在 Spanner 上为仓库构建代码图，通过确定性搜索与图遍历为编码 agent 提供代码导航与影响分析；官方基准称在大型多文件仓库中可少用最多 50% token、减少最多 65% 工具调用，源码留在本地、图元数据存于私有 Spanner，原生支持 Claude Code、Google Antigravity 与 OpenAI Codex。",
+        "why": "把「给 agent 省 token」从提示词技巧做成可复用的开源基础设施，并且直接走 MCP 标准入口。",
+        "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+        "source": "Google Cloud Blog / Hacker News",
+        "time": "12-20 00:58（官方 12-19）",
+        "heat": "HN 83 分 · 22 评论"
+      },
+      {
+        "category": "research",
+        "title": "Anthropic「已验证」的 Rattle 解析器被找出 3 个 bug",
+        "summary": "Modestas Valauskas 在 Anthropic 刚以研究预览放出的 Rattle 中发现 3 个解析器 bug：属性写在字符/字符串/字节字面量前会让 match 被误拒、名为 spec 的 supertrait 作为最后一个 bound 会使 trait 声明被误拒、impl Copy 返回类型后的 for 目标子句会被当成高阶 bound；他解释证明只保证解析器与规格一致，而规格与作者本意略有偏差。",
+        "why": "给「形式化验证 = 正确」的说法补上关键限定：验证的是规格，不是意图，对把验证当卖点的语言项目是直接压力测试。",
+        "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+        "source": "modulovalue.com / Hacker News",
+        "time": "12-19 07:17",
+        "heat": "HN 554 分 · 147 评论"
+      }
+    ]
+  },
+  "observation": [
+    "日榜换血明显：14 条里有 8 张新面孔（google/GNM、sickn33/agentic-awesome-skills、HiveForensics-AI/knolo-core、antirez/ds4、0x4m4/hexstrike-ai、seemoo-lab/openhaystack、immich-app/immich、HKUDS/Vibe-Trading），覆盖 agent 技能/知识共享、MCP 安全工具、本地推理与消费级应用。",
+    "榜头仍是技能库：mattpocock/skills 以 +1,170 退至第 5、sickn33/agentic-awesome-skills 以 5.2 万总 star 空降第 3、gemini-skills 继续在榜；环比昨日，cinetic（+768→+1,319）、anarlog（+16→+598）、physicsnemo（+37→+305）增量明显放大。",
+    "周榜补位 6 条与昨日高度重合：Decepticon 仍以周增 +8,898 居首，Argus +11,510 为本次收录条目中周增最高；而周榜中的 stablyai/orca（+19,242）、DietrichGebert/ponytail（+7,072）、NousResearch/hermes-agent（+3,924）因日榜已有 14 条、补位名额只有 6 个未进入前 20，值得留意。",
+    "模型与监管线集中爆发：Anthropic 宣布从下一代 Opus 起屏蔽 LLM 预训练研究，社区随即以 MIT+NO CLAUDE 许可证（HN 1,437 分）和 Opus 5.5 拒绝生物类代码的反馈（718 分）回应；NPR 基于诉讼文件披露前员工指两家实验室为竞争放松安全承诺，Dario Amodei 则在专访中称「安全无解就不训新模型」。",
+    "智能体基础设施方面，Google 开源 SpannerCG，用代码图 + MCP 给编码 agent 最多省 50% token、65% 工具调用，是今天最具体的 agent 工程进展；榜单里 hexstrike-ai（MCP 安全工具）与 knolo-core（agent 间知识共享、MCP 挂载）也在延续同一主题。"
+  ]
+}
