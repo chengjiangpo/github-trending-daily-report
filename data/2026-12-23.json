@@ -1,0 +1,449 @@
+{
+  "date": "2026-12-23",
+  "title": "GitHub 每日情报日报",
+  "dataNotes": [
+    "仓库元数据与提交通过 api.github.com 获取：deepseek-ai/deepseek-harness（默认分支 master）过去 24 小时内 0 条提交（最近一次推送在 12-17）；earendil-works/pi（main）与 anomalyco/opencode（dev）均返回 30 条提交，达到 per_page=30 上限，实际可能更多，简报只挑选功能/修复/性能类主要提交。",
+    "GitHub Trending 页面本次可直接访问（HTTP 200，日榜 20 条），故无需周榜补位，也无需改用 Search API 口径；20 条全部收录为 source=daily。star 总数与增量（stars today）为今日页面显示值，未做估算。",
+    "AI 前沿动态：13 个候选源全部抓取成功（共 57 条候选）。官方大模型博客本次有新增：OpenAI Blog 4 条（金融服务 GPT-6.3 Astra、safety cases 更新、加拿大多伦多办公室、Hebbia 客户案例）、Anthropic News 1 条（AI 自我改进限速试点）、Google DeepMind 1 条（agent 实时安全监督）、Google AI Blog 0 条。",
+    "窗口去重：昨日日报已收录 Claude Opus 5.6 / Sonnet 5.6 发布、系统卡、GPT-6.2 Cyber、Voyager、OpenAI 叫停 agent 实验、恶意 agent skills、Anthropic 更新宪法、GPT-Ada、Frontier Model Forum 等话题；今日候选中大量 Opus 5.6 衍生讨论（数据保留、Defense Access、数论封锁等）仅选取「Opus 5.6 默认数据保留」新条目，其余同事件不重复。",
+    "智能体专项保留 4 条（category=agent）：Google DeepMind 内置安全监督 agent、commontraces 公开 agent 轨迹数据、arXiv「LLM agent 从零打败商业 EDA 工具」、openai-agents-python v0.29.0 新增 A2A Agent executor；另有 Kimi K3.2 Flash 主打 agentic 场景与 GitHub AI/ML Blog 的自我改进分析 agent 作为背景。"
+  ],
+  "commits": {
+    "title": "仓库提交简报",
+    "window": "过去 24 小时（since 2026-12-21T22:00Z，时间已换算为北京时间）",
+    "repos": [
+      {
+        "name": "deepseek-ai/deepseek-harness",
+        "meta": "master · 过去 24 小时无新提交（最近一次推送为 12-17 11:51Z）",
+        "items": []
+      },
+      {
+        "name": "earendil-works/pi",
+        "meta": "main · 24h 内 30 条提交（达 per_page 上限）· 以 pi-roam 远程访问/Radius 接入与 Windows 端修复为主，含 Google AI Ultra 登录",
+        "items": [
+          {
+            "title": "fix(env)：Windows 上启动 daemon、ssh 与 ssh-keygen 时不再弹出控制台窗口（#13537）",
+            "desc": "Windows 体验修复",
+            "author": "Petr Houška",
+            "time": "12-23 05:48"
+          },
+          {
+            "title": "fix(coding-agent, durable, env)：shell 退出后的 bash 超时改为从 spawn() 计时，Durable 记录退出码（#13526）",
+            "desc": "超时与退出码修复",
+            "author": "Petr Houška",
+            "time": "12-23 04:59"
+          },
+          {
+            "title": "feat(pi-roam)：支持用 Google AI Ultra 订阅登录",
+            "desc": "订阅接入",
+            "author": "David Brailovsky",
+            "time": "12-22 17:13"
+          },
+          {
+            "title": "feat(ai)：暴露 preferred provider ordering（首选供应商排序）",
+            "desc": "模型路由可控",
+            "author": "Vegard Stikbakke",
+            "time": "12-22 16:30"
+          },
+          {
+            "title": "feat(pi-roam)：Radius 登录后，首次打开会在原地询问是否开放远程访问",
+            "desc": "远程访问引导",
+            "author": "Armin Ronacher",
+            "time": "12-22 23:01"
+          },
+          {
+            "title": "feat(coding-agent)：明确 Radius MCP 的提供说明",
+            "desc": "MCP 接入文案",
+            "author": "Vegard Stikbakke",
+            "time": "12-22 20:23"
+          },
+          {
+            "title": "feat(roam-windows)：Windows CI 与发布合并为一条 workflow，与 Mac 对齐",
+            "desc": "Windows 发布流水线",
+            "author": "Christian Klotz",
+            "time": "12-22 08:21"
+          }
+        ]
+      },
+      {
+        "name": "anomalyco/opencode",
+        "meta": "dev · 24h 内 30 条提交（达 per_page 上限）· 延续 wasm 分包与前端性能主线：合并 split chunk、削减每帧分配、terminal.wasm 改为 JS 直编",
+        "items": [
+          {
+            "title": "perf(desktop)：把 status_toasts 拆分 chunk 折入 composer_guards，并去掉 Copy drop() 警告（#75449）",
+            "desc": "桌面端分包收拢",
+            "author": "Luke Parker",
+            "time": "12-23 05:58"
+          },
+          {
+            "title": "perf(subagents)：借用 run_time/line_cow，去掉每帧 Vec、format! 与 to_owned 分配（#75443）",
+            "desc": "子智能体渲染优化",
+            "author": "Luke Parker",
+            "time": "12-23 05:49"
+          },
+          {
+            "title": "perf(ureq-web)：把 fetch.js 从阻塞渲染的 body.js 中拆出，并裁剪 JS/Wasm 桥分配（#75437）",
+            "desc": "首屏阻塞优化",
+            "author": "Luke Parker",
+            "time": "12-23 05:39"
+          },
+          {
+            "title": "perf(terminal)：terminal.wasm 改为在 JS 中直接编译，复用 64 KiB scratch slab（#75404）",
+            "desc": "终端加载优化",
+            "author": "Luke Parker",
+            "time": "12-23 04:11"
+          },
+          {
+            "title": "fix(composer)：粘贴到纯文本 composer 时保留已复制的 mention pills（#75412）",
+            "desc": "输入框修复",
+            "author": "Luke Parker",
+            "time": "12-23 04:44"
+          },
+          {
+            "title": "fix(web)：iOS 独立 PWA 下根容器高度改为 100lvh（#75414）",
+            "desc": "iOS PWA 布局",
+            "author": "Luke Parker",
+            "time": "12-23 04:20"
+          },
+          {
+            "title": "perf(desktop)：用 3 槽 poll_fn 重叠 wasm32 Tier-0 启动读取，跳过重复 start_get（#75406）",
+            "desc": "启动并行化",
+            "author": "Luke Parker",
+            "time": "12-23 04:09"
+          }
+        ]
+      }
+    ]
+  },
+  "trending": {
+    "title": "GitHub Trending 分析",
+    "sources": {
+      "daily": 20,
+      "weekly": 0
+    },
+    "items": [
+      {
+        "rank": 1,
+        "repo": "NVIDIA/NOCA",
+        "url": "https://github.com/NVIDIA/NOCA",
+        "lang": "Python",
+        "stars": "8,471",
+        "delta": "+2,494",
+        "source": "daily",
+        "summary": "NVIDIA 开源的计算机操作 agent 工具包：从一个终端在多台隔离机器上跑桌面、浏览器与终端任务。",
+        "highlight": "README 定位为研究「安全计算机使用」的实验工具包：由 NVIDIA OpenShell 提供沙箱、目标机器与 agent 沙箱分离，可检查工具审批、操作记录与结果；附论文 arXiv 2612.29645、Apache-2.0，示例演示 8 台 VM / 8 个沙箱并行；另一篇官方博客讲「让 computer-use agent 不越界的五道控制」。"
+      },
+      {
+        "rank": 2,
+        "repo": "google/GNM",
+        "url": "https://github.com/google/GNM",
+        "lang": "Python",
+        "stars": "8,135",
+        "delta": "+2,300",
+        "source": "daily",
+        "summary": "开放的人体参数化模型与感知栈生态，首个发布为高保真 3D 头部模型 GNM Head。",
+        "highlight": "昨日第 1（+1,241），今日 +2,300、总 star 8,135，但排名退至第 2；README 称 GNM 目标是「最准确、最完整的 3D 参数化人体模型」，当前开源 GNM Shape（GNM Head + GNM Body 预览）。"
+      },
+      {
+        "rank": 3,
+        "repo": "deepseek-ai/3FS",
+        "url": "https://github.com/deepseek-ai/3FS",
+        "lang": "C++",
+        "stars": "12,086",
+        "delta": "+568",
+        "source": "daily",
+        "summary": "面向 AI 训练与推理负载的高性能分布式文件系统。",
+        "highlight": "昨日第 13（+482），今日 +568 升至第 3；总 star 12,086，昨日亦同时在周榜。"
+      },
+      {
+        "rank": 4,
+        "repo": "kalil0321/reverse-api-engineer",
+        "url": "https://github.com/kalil0321/reverse-api-engineer",
+        "lang": "Python",
+        "stars": "7,658",
+        "delta": "+457",
+        "source": "daily",
+        "summary": "把任意网站逆向成带类型的 API 客户端，可直接配合 Claude Code、Codex、Cursor、OpenCode 使用。",
+        "highlight": "README 流程：给出网站与目标（例如「抓取所有 Apple 职位」），由你或 AI agent 驱动浏览器，产出站点实际调用的端点客户端；MIT 协议、Python 3.11+，已发布 PyPI 包。"
+      },
+      {
+        "rank": 5,
+        "repo": "google/skills",
+        "url": "https://github.com/google/skills",
+        "lang": "Python",
+        "stars": "26,685",
+        "delta": "+109",
+        "source": "daily",
+        "summary": "Google 官方 Agent Skills 合集，覆盖 Google Cloud 等 Google 产品与技术。",
+        "highlight": "README 列出 Google Cloud IAM 认证、方案架构工作流、Agent Gateway 多 agent 安全等 skills；用 npx skills add google/skills 安装，可挑选 skill 与目标 agent，npx skills update 支持更新并清理废弃项。"
+      },
+      {
+        "rank": 6,
+        "repo": "HKUDS/Vibe-Trading",
+        "url": "https://github.com/HKUDS/Vibe-Trading",
+        "lang": "Python",
+        "stars": "42,358",
+        "delta": "+829",
+        "source": "daily",
+        "summary": "港大数据科学实验室的「个人交易 agent」，一条命令给 agent 装上交易能力。",
+        "highlight": "昨日第 6（+302），今日 +829、总 star 42,358；README 附技术报告 arXiv 2611.24845。"
+      },
+      {
+        "rank": 7,
+        "repo": "NVIDIA/garak",
+        "url": "https://github.com/NVIDIA/garak",
+        "lang": "Python",
+        "stars": "12,484",
+        "delta": "+1,024",
+        "source": "daily",
+        "summary": "NVIDIA 维护的 LLM 漏洞扫描器（Generative AI Red-teaming & Assessment Kit），探测越狱、提示注入等弱点。",
+        "highlight": "昨日第 7（+647），今日 +1,024；README 称已有 190+ probes，覆盖幻觉、数据泄露、提示注入、错误信息、有害内容生成与越狱等，可测从裸模型到带工具/护栏的完整应用，Apache-2.0。"
+      },
+      {
+        "rank": 8,
+        "repo": "google-research/harness2",
+        "url": "https://github.com/google-research/harness2",
+        "lang": "Python",
+        "stars": "32,314",
+        "delta": "+516",
+        "source": "daily",
+        "summary": "Google Research 开源的递归式 agent harness 框架：权重固定，自动为当前任务和未来任务改进 harness。",
+        "highlight": "README 称两层递归：任务级 Propose–Probe–Compose 与 harnessing 级持久改进记忆；在三个专业基准、四种模型–harness 配置下单步最高提升 WorkBuddy-Bench +11.5 分、JobBench +4.5 分、LAB 部分通过率 +11.8 个百分点；支持 OpenCode / Codex executor 与 JobBench、LAB、WorkBuddy-Bench。"
+      },
+      {
+        "rank": 9,
+        "repo": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "lang": "Go",
+        "stars": "59,953",
+        "delta": "+55",
+        "source": "daily",
+        "summary": "阿里开源代码评审工具：确定性流水线 + LLM Agent 的混合架构，输出行级评论。",
+        "highlight": "仓库描述称在阿里规模经过实战检验，内置 NPE、线程安全、XSS、SQL 注入等多语言规则，兼容 OpenAI 与 Anthropic 接口；支持 Claude Code、Codex、Cursor、Kimi Code，OpenSSF Best Practices 金牌。"
+      },
+      {
+        "rank": 10,
+        "repo": "openhackai/OpenHack",
+        "url": "https://github.com/openhackai/OpenHack",
+        "lang": "TypeScript",
+        "stars": "4,884",
+        "delta": "+1,088",
+        "source": "daily",
+        "summary": "自称「#1 开源渗透测试 harness」。",
+        "highlight": "昨日第 3（+1,189），今日 +1,088 退至第 10；总 star 4,884。"
+      },
+      {
+        "rank": 11,
+        "repo": "MengTo/Skills",
+        "url": "https://github.com/MengTo/Skills",
+        "lang": "HTML",
+        "stars": "13,098",
+        "delta": "+918",
+        "source": "daily",
+        "summary": "面向设计师与构建者的 agent skills 集合，适用于 Codex、Claude、Cursor 等编码 agent（DesignCode 作者维护）。",
+        "highlight": "昨日第 15（+550），今日 +918 升至第 11；总 star 13,098。"
+      },
+      {
+        "rank": 12,
+        "repo": "1jehuang/jcode",
+        "url": "https://github.com/1jehuang/jcode",
+        "lang": "Rust",
+        "stars": "23,713",
+        "delta": "+336",
+        "source": "daily",
+        "summary": "用 Rust 写的高性能编码 agent harness，面向重度多 agent 开发工作流。",
+        "highlight": "昨日第 10（+454），今日 +336 退至第 12；总 star 23,713。"
+      },
+      {
+        "rank": 13,
+        "repo": "twbs/bootstrap",
+        "url": "https://github.com/twbs/bootstrap",
+        "lang": "JavaScript",
+        "stars": "175,358",
+        "delta": "+16",
+        "source": "daily",
+        "summary": "最流行的 HTML / CSS / JS 响应式前端框架。",
+        "highlight": "老牌前端框架重回日榜；总 star 175,358，今日仅 +16，说明榜单尾部靠总热度也能进榜。"
+      },
+      {
+        "rank": 14,
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "lang": "Python",
+        "stars": "167,205",
+        "delta": "+415",
+        "source": "daily",
+        "summary": "为多平台、多框架构建专业 UI/UX 提供「设计智能」的 AI skill。",
+        "highlight": "总 star 167,205，今日 +415；提供 npm CLI（ui-ux-pro-max-cli），README 有 10 余种语言版本，官网 uupm.cc。"
+      },
+      {
+        "rank": 15,
+        "repo": "fastrepl/anarlog",
+        "url": "https://github.com/fastrepl/anarlog",
+        "lang": "Rust",
+        "stars": "13,198",
+        "delta": "+803",
+        "source": "daily",
+        "summary": "开源、本地优先的 AI 会议记事本：无机器人入会、本地 SQLite、BYOK，用 Rust/GPUI 写的 Granola 替代品。",
+        "highlight": "昨日第 5（+791），今日 +803 退至第 15；总 star 13,198。"
+      },
+      {
+        "rank": 16,
+        "repo": "earendil-works/pi",
+        "url": "https://github.com/earendil-works/pi",
+        "lang": "TypeScript",
+        "stars": "128,489",
+        "delta": "+310",
+        "source": "daily",
+        "summary": "AI agent 工具包：统一 LLM API、agent loop、TUI 与编码 agent CLI。",
+        "highlight": "总 star 128,489，今日 +310；24h 内有 30 条提交，主线是 pi-roam 远程访问 / Radius 接入与 Windows 端无控制台启动、bash 超时等修复（详见提交简报）。"
+      },
+      {
+        "rank": 17,
+        "repo": "Jakubantalik/transitions.dev",
+        "url": "https://github.com/Jakubantalik/transitions.dev",
+        "lang": "HTML",
+        "stars": "7,409",
+        "delta": "+110",
+        "source": "daily",
+        "summary": "可复用的 CSS 过渡动效合集，每张卡片都能复制一段自包含代码，并配有适配工作流的 skill。",
+        "highlight": "README 表格列出 12 种交互模式（卡片缩放、数字翻转、通知徽章、文本切换、下拉菜单、模态框、成功勾选等）；每段片段用 :root 语义变量、t-* 类名并带 prefers-reduced-motion 保护；仓库另提供 UI motion agent skill 与 43+ 过渡的库。"
+      },
+      {
+        "rank": 18,
+        "repo": "vitejs/vite",
+        "url": "https://github.com/vitejs/vite",
+        "lang": "TypeScript",
+        "stars": "84,754",
+        "delta": "+32",
+        "source": "daily",
+        "summary": "下一代前端构建工具，以快著称。",
+        "highlight": "与 bootstrap 一同回到日榜尾部；总 star 84,754，今日 +32。"
+      },
+      {
+        "rank": 19,
+        "repo": "Leonxlnx/cinetic",
+        "url": "https://github.com/Leonxlnx/cinetic",
+        "lang": "TypeScript",
+        "stars": "10,345",
+        "delta": "+1,932",
+        "source": "daily",
+        "summary": "用代码生成发布影片与动效（cinematic launch films），由你的编码 agent 执导。",
+        "highlight": "昨日第 1（+1,919），今日 +1,932、总 star 10,345，但排名落至第 19（今日榜单排序并非严格按 stars today 递减）。"
+      },
+      {
+        "rank": 20,
+        "repo": "hacksider/Deep-Live-Cam",
+        "url": "https://github.com/hacksider/Deep-Live-Cam",
+        "lang": "Python",
+        "stars": "100,595",
+        "delta": "+412",
+        "source": "daily",
+        "summary": "单张图片即可实时换脸与一键视频深伪的开源工具。",
+        "highlight": "总 star 100,595，今日 +412；README 版本 2.2，声明内置检查会拦截不适当媒体，并称面向 AI 生成媒体行业的生产力用途。"
+      }
+    ]
+  },
+  "aiNews": {
+    "title": "AI 前沿动态",
+    "window": "过去 24 小时（12-22 06:00 至 12-23 06:00，北京时间，arXiv 回看 96 小时）· 官方大模型博客按「新增」判定（本次 OpenAI / Anthropic / Google DeepMind 均有新增条目）· 已单列「智能体/Agent」分类",
+    "sourcesUsed": [
+      "Hacker News",
+      "OpenAI Blog",
+      "Google DeepMind",
+      "GitHub Releases",
+      "arXiv",
+      "commontraces.org",
+      "Kimi"
+    ],
+    "items": [
+      {
+        "category": "release",
+        "title": "Mistral 成立「Mistral Discovery」科研团队，用开放主权模型做科学发现",
+        "summary": "Mistral AI 宣布全新研究团队 Mistral Discovery，汇聚领域科学家、AI 研究者与工程师，以开放、主权、前沿模型推进科学发现，并与 CNRS、INRIA、CERN 等全球伙伴合作；HN 讨论 1,090 分 / 221 评论。",
+        "why": "欧洲主权 AI 从云与模型层延伸到科研场景，直接与实验室/大科学装置绑定。",
+        "url": "https://mistral.ai/news/mistral-discovery/",
+        "source": "Mistral / Hacker News",
+        "time": "12-22 23:58",
+        "heat": "HN 1,090 分 · 221 评论"
+      },
+      {
+        "category": "release",
+        "title": "Kimi 发布 K3.2 Flash：首个主打日常工作的 Flash 模型，1M 上下文 + 图像/视频输入",
+        "summary": "月之暗面推出 Kimi K3.2 Flash，定位更快更省的日常模型：1M 上下文、原生图像与视频输入，代码/推理/agentic 表现强，但官方承认 K3.1 Pro 在重任务上仍更强；API 定价 $0.30/百万输入、$1.20/百万输出 token，缓存输入 $0.006，未来数周开放 API 与权重，并适配华为昇腾 950DT 与平头哥真武 M890。",
+        "why": "低价长上下文模型可当 K3.1 Pro 的并行子代理执行器，直接压降大规模 agent 的成本。",
+        "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+        "source": "Kimi / Hacker News",
+        "time": "12-22 10:10",
+        "heat": "HN 877 分 · 172 评论"
+      },
+      {
+        "category": "agent",
+        "title": "Google DeepMind 公开内置于 agent 的实时安全监督 agent",
+        "summary": "DeepMind 发布早期评估与白皮书，介绍其在 agent 执行动作前检查多步工作流的「安全监督 agent」：常规操作静默放行、检测到的威胁自动阻断、高风险动作（向陌生站点发数据、删除未保存工作）暂停待批；该机制已在 Google 内部保护数千万次开发者操作，并在 Antigravity Auto 模式面向个人小范围上线。",
+        "why": "应对提示注入从「检查提示与输出」转向「行动前监督」，是目前少见的真实规模 agent 运行时防护数据。",
+        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+        "source": "Google DeepMind",
+        "time": "12-22 22:02",
+        "heat": "Google DeepMind 官方"
+      },
+      {
+        "category": "agent",
+        "title": "commontraces：把真实编码 agent 轨迹以 CC0 公开，加速开源 LLM 研究",
+        "summary": "新项目 commontraces 征集真实编码 agent 会话轨迹：上传 CLI 在本地脱敏密钥与个人信息后，以 CC0 放入公共库供任何人免费下载使用；支持匿名贡献，无需邮箱，项目本身完全开源。",
+        "why": "闭源实验室靠自家产品拥有海量真实会话，开放权重阵营几乎为零，这批数据可能改变开源 agent 模型的训练条件。",
+        "url": "https://commontraces.org/",
+        "source": "Hacker News",
+        "time": "12-22 03:52",
+        "heat": "HN 926 分 · 266 评论"
+      },
+      {
+        "category": "agent",
+        "title": "arXiv：LLM agent 从零写出布局布线工具，五项 PPA 指标全部超过 OpenROAD 与商业流程",
+        "summary": "论文在无现有 EDA 引擎的前提下，仅以 PPA 与验证反馈引导 GPT-6.3-Astra 为 7 个 RISC-V 设计生成 C++ 版图/布线工具：五个 PPA 指标全部超过 OpenROAD 与某领先商业流程，零 DRC/DRV 违例，14 例中 12 例满足建立时间（商业流程 10 例）；工具还能作为共享脚手架迁移到未见设计，实现 1.81 倍加速，五个开放权重模型也能适配产出无 DRC 版图。",
+        "why": "agent 在芯片物理设计这种高门槛工程闭环里做到可验证的超越，而不只是写代码辅助。",
+        "url": "http://arxiv.org/abs/2612.35488v1",
+        "source": "arXiv (cs.LG)",
+        "time": "12-22 02:53 提交",
+        "heat": "新论文"
+      },
+      {
+        "category": "agent",
+        "title": "openai-agents-python v0.29.0：新增可选 A2A Agent executor",
+        "summary": "OpenAI 官方 Agents SDK 发布 v0.29.0，新增可选的 A2A（Agent-to-Agent）Agent executor 能力。",
+        "why": "跨厂商 agent 互操作协议进入主流官方 SDK，多 agent 编排开始有统一接口。",
+        "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0",
+        "source": "GitHub Releases",
+        "time": "12-22 05:11",
+        "heat": "新版发布"
+      },
+      {
+        "category": "release",
+        "title": "OpenAI 升级 ChatGPT for Financial Services，换用 GPT-6.3 Astra",
+        "summary": "OpenAI 官方博客宣布金融服务版 ChatGPT 更新，接入 GPT-6.3 Astra，强化金融推理与检索、新增公司筛选工具并扩充金融数据。",
+        "why": "垂直行业产品直接跟进最新模型，金融场景成为 GPT-6.3 的能力展示窗口。",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates",
+        "source": "OpenAI Blog",
+        "time": "12-23 03:00",
+        "heat": "OpenAI 官方博客"
+      },
+      {
+        "category": "industry",
+        "title": "Claude Opus 5.6 默认要求数据保留",
+        "summary": "Anthropic 变更日志显示 Claude Opus 5.6 默认开启数据保留；HN 讨论 567 分 / 252 评论。",
+        "why": "在「预训练限制」争议尚未平息时又改默认隐私策略，开发者对企业与隐私边界的敏感度继续上升。",
+        "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+        "source": "Hacker News",
+        "time": "12-23 01:21",
+        "heat": "HN 567 分 · 252 评论"
+      }
+    ]
+  },
+  "observation": [
+    "日榜被「computer-use + harness 研究」占满：NVIDIA/NOCA（+2,494）与 google-research/harness2（+516）分列第 1 与第 8，加上 google/skills、MengTo/Skills、ui-ux-pro-max-skill，agent 的竞争点已经从模型转向「沙箱安全 + harness 自动优化 + 技能供给」。",
+    "榜单头部换血但老二未动：GNM 昨日第 1 今日被 NOCA 超越（+2,300 仍为第二高增量），3FS 从第 13 跃至第 3；而 OpenHack、jcode、anarlog、cinetic 等昨日高位项目今日排名普遍下滑，只有 cinetic 增量仍在放大（+1,932）。",
+    "基础设施与老牌项目同榜：deepseek-ai/3FS、bootstrap、vite 一起出现，说明在 agent 热潮之外，训练/推理存储与前端工具链仍有稳定关注；但 bootstrap 仅 +16、vite +32，更像长尾曝光而非新热点。",
+    "「给 agent 造数据、看住 agent」成为新赛道：commontraces 用 CC0 征集真实 agent 轨迹（HN 926 分）、DeepMind 公布内置安全监督 agent，加上 NVIDIA 的 NOCA 安全沙箱，三条线都在解决 agent 落地的数据与边界问题。",
+    "仓库侧主线延续：pi 连续第二天把精力放在 pi-roam 远程访问 / Radius 与 Windows 客户端细节，opencode 则进入「wasm 分包收拢 + 每帧分配削减」的细粒度性能阶段，两家都处在功能铺开后的稳定性与体积打磨期。"
+  ]
+}
